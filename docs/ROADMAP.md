@@ -1,0 +1,108 @@
+# Snehbandh Website Roadmap
+
+Last updated: 6 December 2026
+
+A website for an NGO in India that supports active senior citizens and offers
+them accommodation for short and long stays.
+
+## Decisions made
+
+| Topic | Decision |
+|---|---|
+| Booking model | Enquiry first, then admin approval. No instant online booking. |
+| Languages | English at launch, Marathi next. Build for multiple languages from day one. |
+| Scale | About 50 rooms in one facility today. More facilities later, so the data model must support several. |
+| Pricing | Stays are paid. |
+| Admin users | Up to 10 staff members. |
+| Existing assets | No current website. |
+| Domain | www.snehabandh.org (to be registered; spelling to be confirmed against the repository name "snehbandh"). |
+
+## Open questions
+
+- Is online payment needed at launch, or can staff record payments manually at first?
+- How comfortable are staff with software? This decides how much guidance the admin screens need.
+- Is there a logo, brand colours, and photographs of the facility and rooms?
+- Does the NGO hold 80G / 12A registration (needed for donation receipts)?
+
+## Who uses the site
+
+| User | What they need |
+|---|---|
+| Visitor (a senior or their family, often adult children living elsewhere) | Understand the NGO, see rooms, check availability, enquire |
+| Donor / volunteer | Donate, get a receipt, sign up to help |
+| Admin / staff | Manage rooms, bookings, residents, content, payments |
+| Resident and family (later phase) | See their stay, bills, and events |
+
+## Functionality
+
+### Visitor side
+
+- Home, About, and trust details (registration, annual reports) to establish credibility.
+- Room and facility listings with photos, pricing, and short-stay versus long-stay options.
+- Availability check and booking enquiry, which an admin reviews and approves.
+- Application form with basic health and emergency-contact details.
+- Schedule a visit or tour; WhatsApp and click-to-call buttons.
+- Activities and events calendar, photo gallery, testimonials.
+- Donation page, volunteer sign-up, contact page with map, FAQ.
+- Senior-friendly design: large text, high contrast, simple navigation, mobile-first.
+
+### Admin side
+
+- Room inventory: facilities, room types, individual rooms, amenities, photos, rates,
+  and status (available, occupied, under maintenance).
+- Booking pipeline: enquiry → reviewed → approved → checked in → checked out,
+  shown on an occupancy calendar.
+- Resident records: profile, emergency contacts, documents, stay history.
+- Payments and receipts for stays and donations.
+- Content management for events, gallery, announcements, and pages.
+- Roles (super admin, staff), an audit log of who changed what, and a dashboard
+  for occupancy, enquiries, and payments.
+
+### Later
+
+- Online payments (Razorpay) and automatic donation receipts.
+- Resident and family portal.
+- WhatsApp or SMS notifications.
+- Waitlist, visitor log, meal planning, staff rota.
+- Additional facilities.
+
+## Phases
+
+| Phase | Scope | Rough effort |
+|---|---|---|
+| 0. Foundations | Confirm open questions, gather content and photos, register domain, set up the project, tests, and automated checks | 1 week |
+| 1. Public site | Informational pages, room listings, enquiry and visit forms, accessible design, English with Marathi-ready structure | 2–3 weeks |
+| 2. Admin core | Staff login and roles, room inventory, enquiry and booking pipeline, occupancy calendar, content editing | 3–4 weeks |
+| 3. Residents and money | Resident records, payment tracking, Razorpay, receipts, Marathi translation | 3 weeks |
+| 4. Engagement | Events, volunteers, notifications, reports, resident and family portal, multi-facility support in the admin screens | Ongoing |
+
+Phases 1 and 2 together are the minimum useful launch.
+
+## Technology
+
+| Layer | Choice | Why |
+|---|---|---|
+| Application | Next.js (TypeScript) with Tailwind CSS | One codebase for the public site and admin, good search visibility, built-in multi-language routing |
+| Database, login, file storage | Supabase (PostgreSQL), Mumbai region | Covers authentication and photo/document storage; keeps resident data in India |
+| Hosting | Vercel | Free tier is enough to start; simple deployments with a preview link for every change |
+| Payments | Razorpay | Supports UPI and has NGO pricing |
+| Email | Resend | Simple transactional email; WhatsApp Business API can follow later |
+
+Alternative considered: a single Indian virtual server running everything.
+It is cheaper at scale but needs someone to maintain the server, so it only
+makes sense if the NGO has technical staff.
+
+## Compliance
+
+Resident health and identity data falls under India's Digital Personal Data
+Protection (DPDP) Act. Consent wording, access controls, the audit log, and
+data location must be designed in from phase 2 rather than added later.
+
+## Quality approach
+
+- Automated tests for booking and room-availability rules, plus end-to-end
+  tests of the main visitor and admin journeys.
+- Automated checks on every change: type checking, linting, tests, and
+  accessibility checks.
+- Every change is reviewed through a preview link before it goes live.
+- Error monitoring and database backups from the first production release.
