@@ -46,7 +46,7 @@ export default async function RootLayout({
         <main id="main" className="mx-auto w-full max-w-5xl px-4 py-8">
           {children}
         </main>
-        <SiteFooter dict={dict} />
+        <SiteFooter lang={lang} dict={dict} />
       </body>
     </html>
   );

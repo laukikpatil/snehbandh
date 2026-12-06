@@ -1,0 +1,26 @@
+// Real-world facts about Snehabandh that are the same in every language.
+// Anything still `null` (or an empty list) shows on the site as a clearly
+// marked "to be added" placeholder. Fill a value in here and every page,
+// the header and the footer pick it up.
+export type Organisation = {
+  /** Phone numbers with country code, e.g. "+91 98765 43210". First is the main one. */
+  phones: string[];
+  /** WhatsApp number with country code, e.g. "+91 98765 43210". */
+  whatsapp: string | null;
+  email: string | null;
+  /** Trust or society registration number. */
+  registrationNumber: string | null;
+  /** 80G registration number (tax benefit for donors). */
+  eightyG: string | null;
+  /** 12A registration number (tax-exempt status). */
+  twelveA: string | null;
+};
+
+export const organisation: Organisation = {
+  phones: [],
+  whatsapp: null,
+  email: null,
+  registrationNumber: null,
+  eightyG: null,
+  twelveA: null,
+};

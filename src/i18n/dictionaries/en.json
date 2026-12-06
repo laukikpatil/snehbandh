@@ -7,7 +7,10 @@
   "nav": {
     "skipToContent": "Skip to main content",
     "label": "Main",
-    "home": "Home"
+    "home": "Home",
+    "menu": "Menu",
+    "about": "About us",
+    "contact": "Contact"
   },
   "home": {
     "heading": "A caring home for active seniors",
@@ -35,7 +38,78 @@
     "home": "Go to the home page"
   },
   "footer": {
+    "addressHeading": "Address",
+    "linksHeading": "Pages",
+    "linksLabel": "Footer",
+    "registrationHeading": "Registration",
     "registered": "Snehabandh is a registered non-profit organisation.",
     "rights": "All rights reserved."
+  },
+  "header": {
+    "callUs": "Call us:"
+  },
+  "placeholder": {
+    "tag": "Placeholder – real text to come",
+    "toBeAdded": "To be added",
+    "phone": "phone number to be added",
+    "photo": "Photograph to be added",
+    "map": "A map showing where to find us will appear here once the address is added."
+  },
+  "address": {
+    "lines": "Address to be added"
+  },
+  "registration": {
+    "number": "Registration number",
+    "eightyG": "80G registration number",
+    "twelveA": "12A registration number"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "Snehabandh is a non-profit organisation that gives active senior citizens a caring place to stay, for a short while or for the long term.",
+    "storyHeading": "Our story",
+    "storyPlaceholder": "The story of Snehabandh will go here: when it began, who started it, and why.",
+    "missionHeading": "Our mission",
+    "missionPlaceholder": "Our mission will go here: what Snehabandh sets out to do for senior citizens and their families.",
+    "teamHeading": "Our team",
+    "teamPlaceholders": [
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      },
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      },
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      }
+    ],
+    "registrationHeading": "Registration and tax details",
+    "registrationIntro": "Snehabandh is a registered non-profit organisation. These details help you check that we are genuine."
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "We are happy to answer your questions about staying at Snehabandh. Call, message, or write to us.",
+    "detailsHeading": "How to get in touch",
+    "phone": "Phone",
+    "phoneHint": "Tap a number to call us.",
+    "whatsapp": "WhatsApp",
+    "whatsappHint": "Tap the number to send us a message.",
+    "email": "Email",
+    "emailHint": "Tap the address to write to us.",
+    "address": "Address",
+    "mapHeading": "Find us on the map",
+    "reachHeading": "How to reach us",
+    "reach": [
+      {
+        "title": "By road",
+        "placeholder": "Directions by road will go here: the nearest main road, landmarks, and bus stops."
+      },
+      {
+        "title": "By rail",
+        "placeholder": "Directions by rail will go here: the nearest railway station and how to travel from there."
+      }
+    ]
   }
 }

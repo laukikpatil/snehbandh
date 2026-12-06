@@ -23,6 +23,7 @@ planning new work; update it when a decision changes.
 |---|---|
 | `src/app/[lang]/` | Pages and layouts (every page is under a language) |
 | `src/components/` | Shared interface pieces |
+| `src/content/organisation.ts` | Phone, WhatsApp, email, registration numbers (empty values show as placeholders) |
 | `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |
