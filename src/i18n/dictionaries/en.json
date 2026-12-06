@@ -7,9 +7,11 @@
   "nav": {
     "skipToContent": "Skip to main content",
     "label": "Main",
-    "home": "Home",
     "menu": "Menu",
+    "home": "Home",
     "about": "About us",
+    "rooms": "Rooms",
+    "life": "Daily life",
     "contact": "Contact"
   },
   "home": {
@@ -115,5 +117,66 @@
         "placeholder": "Directions by rail will go here: the nearest railway station and how to travel from there."
       }
     ]
+  },
+  "rooms": {
+    "title": "Rooms and facilities",
+    "intro": "Comfortable rooms for short and long stays, with shared spaces to eat, relax, and spend time together.",
+    "typesHeading": "Our rooms",
+    "types": {
+      "room1": {
+        "name": "Room type to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      },
+      "room2": {
+        "name": "Room type to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      },
+      "room3": {
+        "name": "Room type to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      }
+    },
+    "fromPerDay": "From, per day",
+    "fromPerMonth": "From, per month",
+    "priceNote": "These are starting prices. The final price depends on the room and the length of stay, and we confirm it when you enquire.",
+    "includedHeading": "What is included",
+    "includedPlaceholder": "The list of what every stay includes will go here: for example meals, housekeeping, and laundry.",
+    "facilitiesHeading": "Shared facilities",
+    "facilities": [
+      {
+        "title": "Dining",
+        "placeholder": "Details about meals and the dining area will go here."
+      },
+      {
+        "title": "Garden",
+        "placeholder": "Details about the garden and outdoor spaces will go here."
+      },
+      {
+        "title": "Medical support",
+        "placeholder": "Details about medical support will go here."
+      }
+    ]
+  },
+  "life": {
+    "title": "Life at Snehabandh",
+    "intro": "What a day looks like, the activities and outings residents enjoy, and photographs of our home.",
+    "routineHeading": "A typical day",
+    "routine": [
+      {
+        "time": "Morning",
+        "placeholder": "The morning routine will go here."
+      },
+      {
+        "time": "Afternoon",
+        "placeholder": "The afternoon routine will go here."
+      },
+      {
+        "time": "Evening",
+        "placeholder": "The evening routine will go here."
+      }
+    ],
+    "activitiesHeading": "Activities and outings",
+    "activitiesPlaceholder": "The list of regular activities and outings will go here.",
+    "galleryHeading": "Photo gallery"
   }
 }

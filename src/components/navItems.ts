@@ -6,6 +6,8 @@ import type { Dictionary } from "@/i18n/dictionaries";
 const pages = [
   { key: "home", path: "" },
   { key: "about", path: "/about" },
+  { key: "rooms", path: "/rooms" },
+  { key: "life", path: "/life" },
   { key: "contact", path: "/contact" },
 ] as const satisfies readonly { key: keyof Dictionary["nav"]; path: string }[];
 

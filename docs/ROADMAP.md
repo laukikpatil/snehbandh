@@ -26,6 +26,9 @@ them accommodation for short and long stays.
 - For the About and Contact pages: phone numbers, WhatsApp number,
   directions by road and rail, our story and mission, team names and
   roles.
+- For the Rooms and Daily life pages: room types with descriptions and
+  "from" prices, what every stay includes, the list of shared facilities,
+  a typical daily schedule, the activity list, and photographs.
 
 ## Who uses the site
 
@@ -83,7 +86,13 @@ them accommodation for short and long stays.
     address and email are real (from the public listing, confirmed by the
     owner). Phone and WhatsApp numbers, directions, the story, mission, team, and registration numbers are
     marked placeholders until the owner supplies them.
-  - Next: step 2, Rooms and facilities and Life at Snehabandh.
+  - Step 2 is done (6 December 2026): Rooms and facilities (room types with
+    "from" prices per day and per month, what is included, shared
+    facilities) and Life at Snehabandh (typical day, activities, photo
+    gallery). All content on both pages is marked placeholder. The menu now
+    has five entries and uses the "Menu" button on phones and tablets.
+  - Next: step 3, the database for enquiries (Supabase, Mumbai) and email
+    (Resend). This needs the owner's Supabase and Resend accounts.
 
 ## Phases
 

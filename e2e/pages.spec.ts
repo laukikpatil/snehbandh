@@ -5,6 +5,8 @@ const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 const pages = [
   { path: "/en/about", heading: "About us" },
+  { path: "/en/rooms", heading: "Rooms and facilities" },
+  { path: "/en/life", heading: "Life at Snehabandh" },
   { path: "/en/contact", heading: "Contact us" },
 ];
 
@@ -82,4 +84,20 @@ test("contact page shows the address and a working email link", async ({ page })
     "href",
     "mailto:info@snehabandh.org",
   );
+});
+
+test("visitor can reach the rooms and daily life pages from the menu", async ({ page }) => {
+  await page.goto("/en");
+  const menu = page.getByRole("navigation", { name: "Main" });
+
+  await openMenuIfHidden(page);
+  await menu.getByRole("link", { name: "Rooms" }).click();
+  await expect(page).toHaveURL(/\/en\/rooms$/);
+  await expect(page.getByRole("heading", { name: "Our rooms" })).toBeVisible();
+  await expect(page.getByText("From, per month").first()).toBeVisible();
+
+  await openMenuIfHidden(page);
+  await menu.getByRole("link", { name: "Daily life" }).click();
+  await expect(page).toHaveURL(/\/en\/life$/);
+  await expect(page.getByRole("heading", { name: "Photo gallery" })).toBeVisible();
 });

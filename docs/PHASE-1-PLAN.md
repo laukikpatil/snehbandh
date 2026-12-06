@@ -1,6 +1,6 @@
 # Phase 1 plan: public site
 
-Status: approved by the owner on 6 December 2026; step 1 of the build order is done. English only; built so Marathi can be added
+Status: approved by the owner on 6 December 2026; steps 1 and 2 of the build order are done. English only; built so Marathi can be added
 without rework.
 
 ## Decisions
@@ -31,7 +31,7 @@ Every page has the shared header (logo, menu, phone number) and footer
 ## Build order
 
 1. Shared menu, footer, and page template; Contact and About (text only). **Done, with placeholder content.**
-2. Rooms and facilities; Life at Snehabandh with gallery.
+2. Rooms and facilities; Life at Snehabandh with gallery. **Done, with placeholder content.**
 3. Database for enquiries (Supabase, Mumbai) and email (Resend).
 4. Enquiry and visit forms with confirmation screen and WhatsApp button.
 5. Home page assembled from the finished parts; FAQ.

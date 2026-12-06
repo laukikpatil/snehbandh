@@ -20,7 +20,7 @@ export function SiteNav({ items, label, menuLabel }: Props) {
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(!open)}
-        className="flex min-h-12 items-center gap-2 rounded-lg border-2 border-leaf px-4 font-semibold text-leaf md:hidden"
+        className="flex min-h-12 items-center gap-2 rounded-lg border-2 border-leaf px-4 font-semibold text-leaf lg:hidden"
       >
         <span aria-hidden="true">{open ? "✕" : "☰"}</span>
         {menuLabel}
@@ -28,9 +28,9 @@ export function SiteNav({ items, label, menuLabel }: Props) {
       <nav
         id="site-menu"
         aria-label={label}
-        className={`${open ? "block" : "hidden"} w-full md:block md:w-auto`}
+        className={`${open ? "block" : "hidden"} w-full lg:block lg:w-auto`}
       >
-        <ul className="flex flex-col gap-1 pb-2 md:flex-row md:gap-2 md:pb-0">
+        <ul className="flex flex-col gap-1 pb-2 lg:flex-row lg:gap-2 lg:pb-0">
           {items.map((item) => {
             const current = pathname === item.href;
             return (
