@@ -14,13 +14,14 @@ them accommodation for short and long stays.
 | Scale | About 50 rooms in one facility today. More facilities later, so the data model must support several. |
 | Pricing and payments | Stays are paid. At launch, residents pay as they do today (UPI, bank transfer, cash); staff record the payment and the system issues a receipt. Online payment through Razorpay comes in phase 3. |
 | Admin users | Up to 10 staff members with basic phone and WhatsApp skills. Admin screens must be very simple, phone-friendly, and step-by-step. |
-| Existing assets | No current website. |
+| Existing assets | No current website. Logos and photographs exist but are not yet available; build with placeholders that are easy to swap. |
+| Tax registration | Assumed: the NGO holds 80G and 12A registration, so donation receipts can carry 80G details. Registration numbers to be supplied. |
 | Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org (to be registered). |
 
-## Open questions
+## Waiting on
 
-- Is there a logo, brand colours, and photographs of the facility and rooms?
-- Does the NGO hold 80G / 12A registration (needed for donation receipts)?
+- Logo, brand colours, and photographs to be supplied by the owner.
+- 80G and 12A registration numbers and certificate details, for the trust page and receipts.
 
 ## Who uses the site
 
