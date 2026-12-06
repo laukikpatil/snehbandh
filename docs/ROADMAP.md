@@ -16,14 +16,15 @@ them accommodation for short and long stays.
 | Admin users | Up to 10 staff members with basic phone and WhatsApp skills. Admin screens must be very simple, phone-friendly, and step-by-step. |
 | Existing assets | No current website. Logos and photographs exist but are not yet available; build with placeholders that are easy to swap. |
 | Tax registration | Assumed: the NGO holds 80G and 12A registration, so donation receipts can carry 80G details. Registration numbers to be supplied. |
-| Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org (to be registered). |
+| Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org. A site is already live at that address and the owner is not sure who controls it; ownership must be confirmed before launch. |
 
 ## Waiting on
 
 - Logo, brand colours, and photographs to be supplied by the owner.
 - 80G and 12A registration numbers and certificate details, for the trust page and receipts.
-- For the About and Contact pages: address, phone numbers, WhatsApp number,
-  email, directions by road and rail, our story and mission, team names and
+- Confirm who controls the snehabandh.org domain and its existing website.
+- For the About and Contact pages: phone numbers, WhatsApp number,
+  directions by road and rail, our story and mission, team names and
   roles.
 
 ## Who uses the site
@@ -78,8 +79,9 @@ them accommodation for short and long stays.
 
 - Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building is under way.
   - Step 1 is done (6 December 2026): shared menu (with a "Menu" button on
-    phones), footer, page template, and the About and Contact pages. All
-    contact details, the story, mission, team, and registration numbers are
+    phones), footer, page template, and the About and Contact pages. The
+    address and email are real (from the public listing, confirmed by the
+    owner). Phone and WhatsApp numbers, directions, the story, mission, team, and registration numbers are
     marked placeholders until the owner supplies them.
   - Next: step 2, Rooms and facilities and Life at Snehabandh.
 

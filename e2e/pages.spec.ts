@@ -61,6 +61,7 @@ test("footer shows the address, registration details and page links", async ({ p
   await page.goto("/en");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("heading", { name: "Address" })).toBeVisible();
+  await expect(footer.getByText("Kolhapur 416216")).toBeVisible();
   await expect(footer.getByText("80G registration number")).toBeVisible();
   await footer.getByRole("link", { name: "Contact" }).click();
   await expect(page).toHaveURL(/\/en\/contact$/);
@@ -71,4 +72,14 @@ test("content not yet supplied is clearly marked as a placeholder", async ({ pag
   await expect(page.getByText("Placeholder – real text to come").first()).toBeVisible();
   await page.goto("/en/contact");
   await expect(page.getByRole("main").getByText("To be added").first()).toBeVisible();
+});
+
+test("contact page shows the address and a working email link", async ({ page }) => {
+  await page.goto("/en/contact");
+  const main = page.getByRole("main");
+  await expect(main.getByText("Mattivade Road")).toBeVisible();
+  await expect(main.getByRole("link", { name: "info@snehabandh.org" })).toHaveAttribute(
+    "href",
+    "mailto:info@snehabandh.org",
+  );
 });

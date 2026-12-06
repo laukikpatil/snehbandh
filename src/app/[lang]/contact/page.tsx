@@ -72,8 +72,12 @@ export default async function ContactPage({
             )}
           </ContactCard>
           <ContactCard title={contact.address}>
-            <p className="font-semibold">{dict.site.name}</p>
-            <Missing text={dict.address.lines} />
+            <address className="not-italic">
+              <p className="font-semibold">{dict.site.name}</p>
+              {dict.address.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </address>
           </ContactCard>
         </ul>
       </PageSection>

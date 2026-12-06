@@ -53,10 +53,14 @@
     "toBeAdded": "To be added",
     "phone": "phone number to be added",
     "photo": "Photograph to be added",
-    "map": "A map showing where to find us will appear here once the address is added."
+    "map": "A map showing where to find us will appear here."
   },
   "address": {
-    "lines": "Address to be added"
+    "lines": [
+      "Mattivade Road, Tal. Karnur, Kagal",
+      "Kolhapur 416216, Maharashtra",
+      "Beyond Kognoli Toll Plaza"
+    ]
   },
   "registration": {
     "number": "Registration number",

@@ -17,8 +17,12 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-3">
         <div>
           <h2 className="text-xl font-bold">{footer.addressHeading}</h2>
-          <p className="mt-2 font-semibold">{dict.site.name}</p>
-          <p className="italic">{dict.address.lines}</p>
+          <address className="mt-2 not-italic">
+          <p className="font-semibold">{dict.site.name}</p>
+          {dict.address.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          </address>
         </div>
         <nav aria-label={footer.linksLabel}>
           <h2 className="text-xl font-bold">{footer.linksHeading}</h2>

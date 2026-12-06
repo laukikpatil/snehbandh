@@ -19,7 +19,7 @@ export type Organisation = {
 export const organisation: Organisation = {
   phones: [],
   whatsapp: null,
-  email: null,
+  email: "info@snehabandh.org",
   registrationNumber: null,
   eightyG: null,
   twelveA: null,
