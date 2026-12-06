@@ -1,4 +1,4 @@
-# Snehbandh Website Roadmap
+# Snehabandh Website Roadmap
 
 Last updated: 6 December 2026
 
@@ -12,15 +12,13 @@ them accommodation for short and long stays.
 | Booking model | Enquiry first, then admin approval. No instant online booking. |
 | Languages | English at launch, Marathi next. Build for multiple languages from day one. |
 | Scale | About 50 rooms in one facility today. More facilities later, so the data model must support several. |
-| Pricing | Stays are paid. |
-| Admin users | Up to 10 staff members. |
+| Pricing and payments | Stays are paid. At launch, residents pay as they do today (UPI, bank transfer, cash); staff record the payment and the system issues a receipt. Online payment through Razorpay comes in phase 3. |
+| Admin users | Up to 10 staff members with basic phone and WhatsApp skills. Admin screens must be very simple, phone-friendly, and step-by-step. |
 | Existing assets | No current website. |
-| Domain | www.snehabandh.org (to be registered; spelling to be confirmed against the repository name "snehbandh"). |
+| Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org (to be registered). |
 
 ## Open questions
 
-- Is online payment needed at launch, or can staff record payments manually at first?
-- How comfortable are staff with software? This decides how much guidance the admin screens need.
 - Is there a logo, brand colours, and photographs of the facility and rooms?
 - Does the NGO hold 80G / 12A registration (needed for donation receipts)?
 
@@ -72,8 +70,8 @@ them accommodation for short and long stays.
 |---|---|---|
 | 0. Foundations | Confirm open questions, gather content and photos, register domain, set up the project, tests, and automated checks | 1 week |
 | 1. Public site | Informational pages, room listings, enquiry and visit forms, accessible design, English with Marathi-ready structure | 2–3 weeks |
-| 2. Admin core | Staff login and roles, room inventory, enquiry and booking pipeline, occupancy calendar, content editing | 3–4 weeks |
-| 3. Residents and money | Resident records, payment tracking, Razorpay, receipts, Marathi translation | 3 weeks |
+| 2. Admin core | Staff login and roles, room inventory, enquiry and booking pipeline, occupancy calendar, manual payment recording with receipts, content editing | 3–4 weeks |
+| 3. Residents and money | Resident records, Razorpay online payments, Marathi translation | 3 weeks |
 | 4. Engagement | Events, volunteers, notifications, reports, resident and family portal, multi-facility support in the admin screens | Ongoing |
 
 Phases 1 and 2 together are the minimum useful launch.
