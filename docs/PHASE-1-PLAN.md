@@ -1,6 +1,6 @@
 # Phase 1 plan: public site
 
-Status: awaiting owner approval. English only; built so Marathi can be added
+Status: approved by the owner on 6 December 2026; building not yet started. English only; built so Marathi can be added
 without rework.
 
 ## Decisions

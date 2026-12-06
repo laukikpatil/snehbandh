@@ -73,7 +73,7 @@ them accommodation for short and long stays.
 - Still open in phase 0: register the domain, create the Supabase and Vercel
   accounts, and receive the logo, photographs, and 80G/12A details.
 
-- Phase 1 is planned in `docs/PHASE-1-PLAN.md`, awaiting approval.
+- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building has not started.
 
 ## Phases
 
