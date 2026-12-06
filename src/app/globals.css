@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Placeholder brand: warm and calm. Change these values when the real
+   logo and colours arrive; every screen picks them up from here. */
+@theme {
+  --color-cream: #fbf6ec;
+  --color-sand: #f1e6d0;
+  --color-ink: #2b2118;
+  --color-ink-soft: #54463a;
+  --color-leaf: #2f5d3a;
+  --color-leaf-dark: #234a2d;
+  --color-saffron: #e08a1e;
+  --font-sans: system-ui, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif;
+}
+
+html {
+  /* 18px base so all text is comfortable for older eyes. */
+  font-size: 112.5%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 3px;
+}

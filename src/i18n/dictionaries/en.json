@@ -1,0 +1,41 @@
+{
+  "site": {
+    "name": "Snehabandh",
+    "tagline": "A caring home for active seniors",
+    "description": "Snehabandh is a non-profit organisation in India offering short and long stays, companionship, and an active community for senior citizens."
+  },
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "label": "Main",
+    "home": "Home"
+  },
+  "home": {
+    "heading": "A caring home for active seniors",
+    "intro": "Snehabandh offers comfortable short and long stays for senior citizens who want to stay active, independent, and among friends.",
+    "notice": "Our full website is being prepared. Room details and enquiries will be available here soon.",
+    "offerHeading": "What we offer",
+    "offers": [
+      {
+        "title": "Short stays",
+        "body": "A few days or a few weeks, for a change of scene or while family is away."
+      },
+      {
+        "title": "Long stays",
+        "body": "A settled home with your own room, daily meals, and people who know you."
+      },
+      {
+        "title": "An active community",
+        "body": "Daily activities, outings, and companionship to keep body and mind engaged."
+      }
+    ]
+  },
+  "notFound": {
+    "heading": "We could not find that page",
+    "body": "The page may have moved, or the address may be mistyped.",
+    "home": "Go to the home page"
+  },
+  "footer": {
+    "registered": "Snehabandh is a registered non-profit organisation.",
+    "rights": "All rights reserved."
+  }
+}

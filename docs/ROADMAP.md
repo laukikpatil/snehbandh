@@ -65,6 +65,14 @@ them accommodation for short and long stays.
 - Waitlist, visitor log, meal planning, staff rota.
 - Additional facilities.
 
+## Status
+
+- Phase 0 project setup is done: app skeleton with a placeholder home page in
+  the "warm and calm" style, language-ready structure, unit and browser tests
+  with accessibility checks, automated GitHub checks, and the Claude setup.
+- Still open in phase 0: register the domain, create the Supabase and Vercel
+  accounts, and receive the logo, photographs, and 80G/12A details.
+
 ## Phases
 
 | Phase | Scope | Rough effort |
