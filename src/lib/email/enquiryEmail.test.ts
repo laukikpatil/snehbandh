@@ -31,7 +31,7 @@ describe("buildEnquiryEmail", () => {
         "Stay is for: A parent or relative",
         "Length of stay: Short stay",
         "Preferred dates: From 10 January, for two weeks",
-        "Room type: Room type to be added",
+        "Room type: Room type 1 – name to be added",
         "",
         "Message:",
         "My mother uses a walking stick.",

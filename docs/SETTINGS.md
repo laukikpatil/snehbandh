@@ -37,6 +37,12 @@ other way round), the visitor is still told their enquiry was sent, because
 it reached the NGO. Only when both fail is the visitor asked to try again or
 to phone instead.
 
+## Browser tests only
+
+`RESEND_API_URL` points email at a stand-in service during browser tests
+(`e2e/support/stand-in-services.mjs`, which also stands in for Supabase).
+Never set it on the live site.
+
 ## In the Claude cloud workspace
 
 The Resend key, the Supabase secret key and a temporary Supabase access

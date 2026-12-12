@@ -28,6 +28,8 @@ them accommodation for short and long stays.
 - For the About and Contact pages: phone numbers, WhatsApp number,
   directions by road and rail, our story and mission, team names and
   roles.
+- For the visit form: visiting days and hours, and whether morning,
+  afternoon and evening are the right time slots.
 - For the Rooms and Daily life pages: room types with descriptions and
   "from" prices, what every stay includes, the list of shared facilities,
   a typical daily schedule, the activity list, and photographs.
@@ -101,9 +103,18 @@ them accommodation for short and long stays.
     neither read nor add them, and staff access comes with staff login in
     phase 2. A sample enquiry went through end to end and was then deleted.
     Settings are listed in `docs/SETTINGS.md`.
-  - Next: step 4, the enquiry and visit forms with the confirmation screen
-    and WhatsApp button. The visit form needs a database table of its own.
-    The temporary Supabase access token can be deleted once step 4 is done.
+  - Step 4 is done (12 December 2026): the "Enquire about a stay" and
+    "Book a visit" forms, both in the menu. Mistakes are listed in plain
+    words at the top of the form and nothing typed is lost; if sending fails
+    the visitor is asked to try again or call. After sending, a confirmation
+    shows the phone number and a WhatsApp button with the details typed in
+    (both placeholders until the numbers are supplied). Visit requests are
+    saved in a second locked table. Spam is caught by a hidden field. Browser
+    tests use a stand-in for Supabase and Resend, so they never touch real
+    data. Visit times offered: morning, afternoon, evening; up to 10 people.
+  - Next: step 5, the home page assembled from the finished parts, and the
+    FAQ. The temporary Supabase access token can now be deleted; a new one
+    is needed only for the next database change (phase 2).
 
 ## Phases
 

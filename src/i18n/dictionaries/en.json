@@ -12,6 +12,8 @@
     "about": "About us",
     "rooms": "Rooms",
     "life": "Daily life",
+    "enquire": "Enquire",
+    "visit": "Book a visit",
     "contact": "Contact"
   },
   "home": {
@@ -124,15 +126,15 @@
     "typesHeading": "Our rooms",
     "types": {
       "room1": {
-        "name": "Room type to be added",
+        "name": "Room type 1 – name to be added",
         "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
       },
       "room2": {
-        "name": "Room type to be added",
+        "name": "Room type 2 – name to be added",
         "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
       },
       "room3": {
-        "name": "Room type to be added",
+        "name": "Room type 3 – name to be added",
         "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
       }
     },
@@ -190,15 +192,7 @@
       "short": "Short stay",
       "long": "Long stay"
     },
-    "roomNotSure": "Not sure yet",
-    "errors": {
-      "required": "Please fill in this field.",
-      "tooShort": "Please enter at least 2 letters.",
-      "tooLong": "This is too long. Please shorten it.",
-      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example +91 98765 43210.",
-      "choose": "Please choose one of the options.",
-      "consent": "Please tick the box to agree, so that we can contact you about your enquiry."
-    }
+    "roomNotSure": "Not sure yet"
   },
   "enquiryEmail": {
     "subject": "New stay enquiry from {name}",
@@ -212,5 +206,88 @@
     "message": "Message",
     "notGiven": "Not given",
     "consent": "The visitor agreed to be contacted about this enquiry."
+  },
+  "forms": {
+    "optional": "(optional)",
+    "phoneHint": "If you live outside India, please include the country code.",
+    "errorSummary": "Please check the following:",
+    "failed": "Sorry, we could not send this just now. Please try again in a few minutes. Everything you typed is still here.",
+    "failedCall": "You can also call us:",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "sentCall": "If you would like to speak to us sooner, please call:",
+    "sentWhatsapp": "You can also send us these details on WhatsApp:",
+    "whatsappButton": "Send on WhatsApp",
+    "phoneMissing": "Phone number to be added",
+    "whatsappMissing": "WhatsApp number to be added",
+    "consentShort": "Agreeing to be contacted",
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooShort": "Please enter at least 2 letters.",
+      "tooLong": "This is too long. Please shorten it.",
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example +91 98765 43210.",
+      "choose": "Please choose one of the options.",
+      "consent": "Please tick the box to agree, so that we can contact you about your enquiry.",
+      "dateInvalid": "Please choose a date.",
+      "datePast": "Please choose a date from today onwards.",
+      "dateTooFar": "Please choose a date within the next 12 months.",
+      "visitorsInvalid": "Please enter a number from 1 to 10."
+    }
+  },
+  "enquire": {
+    "title": "Enquire about a stay",
+    "intro": "Tell us a little about the stay you have in mind and we will call you back to talk it through. It only takes a minute.",
+    "laterNote": "We will ask about health needs and emergency contacts later, by phone or when you visit.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "stayFor": "Who is the stay for?",
+    "stayLength": "Is it a short or a long stay?",
+    "stayLengthHints": {
+      "short": "A few days or weeks",
+      "long": "Months or more"
+    },
+    "preferredDates": "When would the stay start?",
+    "preferredDatesHint": "For example: from 10 January, for two weeks.",
+    "roomType": "Which room would you like?",
+    "message": "Anything else we should know?",
+    "submit": "Send enquiry",
+    "sentHeading": "Thank you. We have received your enquiry.",
+    "sentBody": "Our team will call you back on the number you gave us to talk about the stay."
+  },
+  "visit": {
+    "title": "Book a visit",
+    "intro": "Come and see Snehabandh for yourself, meet the residents and staff, and look around. Choose a day and time that suits you and we will call to confirm.",
+    "hoursHeading": "Visiting days and hours",
+    "hoursPlaceholder": "Our visiting days and hours will be listed here.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "date": "Which day would you like to visit?",
+    "dateHint": "We will call to confirm this day, or suggest another.",
+    "timeOfDay": "What time of day suits you?",
+    "times": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "visitors": "How many people will come?",
+    "visitorsHint": "Including yourself, up to 10.",
+    "consent": "I agree that Snehabandh may contact me by phone or WhatsApp about this visit, and may keep these details for that purpose.",
+    "submit": "Request a visit",
+    "sentHeading": "Thank you. We have received your visit request.",
+    "sentBody": "Our team will call you on the number you gave us to confirm the day and time."
+  },
+  "visitEmail": {
+    "subject": "New visit request from {name}",
+    "intro": "A new request to visit has come in through the website.",
+    "name": "Name",
+    "phone": "Phone",
+    "date": "Preferred date",
+    "timeOfDay": "Time of day",
+    "visitors": "Number of visitors",
+    "consent": "The visitor agreed to be contacted about this visit."
+  },
+  "whatsapp": {
+    "enquiry": "Hello Snehabandh, I have just sent a stay enquiry through your website.",
+    "visit": "Hello Snehabandh, I have just asked to visit through your website."
   }
 }

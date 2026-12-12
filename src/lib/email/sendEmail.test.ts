@@ -31,6 +31,12 @@ describe("sendToInbox", () => {
     });
   });
 
+  it("can be pointed at a stand-in service for browser tests", async () => {
+    const send = answer(200, { id: "abc" });
+    await sendToInbox(message, { ...settings, RESEND_API_URL: "http://localhost:3199/emails" }, send);
+    expect(send.mock.calls[0][0]).toBe("http://localhost:3199/emails");
+  });
+
   it.each(["RESEND_API_KEY", "ENQUIRY_INBOX", "EMAIL_FROM"])(
     "does not try to send when %s is missing",
     async (missing) => {

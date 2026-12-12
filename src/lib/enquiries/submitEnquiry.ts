@@ -1,42 +1,42 @@
 import "server-only";
 import { organisation } from "@/content/organisation";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { deliver } from "@/lib/delivery";
 import { buildEnquiryEmail } from "@/lib/email/enquiryEmail";
-import { sendToInbox } from "@/lib/email/sendEmail";
-import { parseEnquiry, type EnquiryErrorCode, type EnquiryField } from "@/lib/enquiry";
-import { markAlertSent, saveEnquiry } from "./saveEnquiry";
+import { parseEnquiry } from "@/lib/enquiry";
+import type { SubmitResult } from "@/lib/forms/formState";
+import { enquiryWhatsAppText } from "@/lib/whatsappText";
 
-export type SubmitResult =
-  | { status: "sent" }
-  | { status: "invalid"; errors: Partial<Record<EnquiryField, EnquiryErrorCode>> }
-  | { status: "failed" };
+const defaultSteps = { deliver, now: () => new Date() };
+export type SubmitEnquirySteps = typeof defaultSteps;
 
-const defaultSteps = { saveEnquiry, sendToInbox, markAlertSent, now: () => new Date() };
-export type SubmitSteps = typeof defaultSteps;
-
-/**
- * Handles a stay enquiry from the website: checks it, saves it, and emails
- * the NGO inbox. The visitor is told it was sent if it reached the NGO by
- * either route, so one service being down does not lose the enquiry.
- * If both fail, the visitor is asked to try again or to phone instead.
- */
+/** Checks a stay enquiry, then saves it and emails the NGO inbox. */
 export async function submitEnquiry(
   input: unknown,
   dict: Dictionary,
-  steps: SubmitSteps = defaultSteps,
+  steps: SubmitEnquirySteps = defaultSteps,
 ): Promise<SubmitResult> {
   const parsed = parseEnquiry(input);
   if (!parsed.ok) return { status: "invalid", errors: parsed.errors };
   const { enquiry } = parsed;
 
-  const saved = await steps.saveEnquiry({
-    enquiry,
-    facilityId: organisation.facilityId,
-    consentAt: steps.now(),
-    consentText: dict.enquiry.consent,
+  const delivered = await steps.deliver({
+    table: "enquiries",
+    row: {
+      facility_id: organisation.facilityId,
+      name: enquiry.name,
+      phone: enquiry.phone,
+      stay_for: enquiry.stayFor,
+      stay_length: enquiry.stayLength,
+      preferred_dates: enquiry.preferredDates ?? null,
+      room_type: enquiry.roomType,
+      message: enquiry.message ?? null,
+      consent_at: steps.now().toISOString(),
+      consent_text: dict.enquiry.consent,
+    },
+    email: buildEnquiryEmail(enquiry, dict),
   });
-  const emailed = await steps.sendToInbox(buildEnquiryEmail(enquiry, dict));
-
-  if (saved.ok && emailed.ok) await steps.markAlertSent(saved.id);
-  return saved.ok || emailed.ok ? { status: "sent" } : { status: "failed" };
+  return delivered
+    ? { status: "sent", whatsappText: enquiryWhatsAppText(enquiry, dict) }
+    : { status: "failed" };
 }

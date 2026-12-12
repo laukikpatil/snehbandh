@@ -8,6 +8,8 @@ const pages = [
   { key: "about", path: "/about" },
   { key: "rooms", path: "/rooms" },
   { key: "life", path: "/life" },
+  { key: "enquire", path: "/enquire" },
+  { key: "visit", path: "/visit" },
   { key: "contact", path: "/contact" },
 ] as const satisfies readonly { key: keyof Dictionary["nav"]; path: string }[];
 

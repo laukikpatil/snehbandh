@@ -36,13 +36,18 @@ const optionalText = (max: number) =>
     .optional()
     .transform((value) => value || undefined);
 
+/** Name and phone rules, shared with the visit form. */
+export const nameField = z
+  .string("required")
+  .trim()
+  .min(1, "required")
+  .min(2, "tooShort")
+  .max(100, "tooLong");
+export const phoneField = z.string("required").trim().min(1, "required").refine(isPhone, "phoneInvalid");
+
 const schema = z.object({
-  name: z.string("required").trim().min(1, "required").min(2, "tooShort").max(100, "tooLong"),
-  phone: z
-    .string("required")
-    .trim()
-    .min(1, "required")
-    .refine(isPhone, "phoneInvalid"),
+  name: nameField,
+  phone: phoneField,
   stayFor: z.enum(stayForOptions, "choose"),
   stayLength: z.enum(stayLengthOptions, "choose"),
   preferredDates: optionalText(200),

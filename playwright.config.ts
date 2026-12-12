@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3100;
+export const servicesPort = 3199;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -18,11 +19,28 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
   ],
-  webServer: {
-    command: `npm run build && npm run start -- --port ${port}`,
-    url: `http://localhost:${port}/en`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-    stdout: "ignore",
-  },
+  webServer: [
+    {
+      // Stand-in for Supabase and Resend (see e2e/support/stand-in-services.mjs).
+      command: `node e2e/support/stand-in-services.mjs`,
+      url: `http://localhost:${servicesPort}/health`,
+      env: { PORT: String(servicesPort) },
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: `npm run build && npm run start -- --port ${port}`,
+      url: `http://localhost:${port}/en`,
+      env: {
+        SUPABASE_URL: `http://localhost:${servicesPort}`,
+        SUPABASE_SECRET_KEY: "test-secret-key",
+        RESEND_API_KEY: "test-resend-key",
+        RESEND_API_URL: `http://localhost:${servicesPort}/emails`,
+        ENQUIRY_INBOX: "inbox@example.org",
+        EMAIL_FROM: "Snehabandh website <website@example.org>",
+      },
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      stdout: "ignore",
+    },
+  ],
 });

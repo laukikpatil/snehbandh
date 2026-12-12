@@ -10,6 +10,7 @@ export type SendResult =
 
 type Settings = Record<string, string | undefined>;
 
+// RESEND_API_URL is only set by the browser tests, to point at a stand-in.
 const RESEND_URL = "https://api.resend.com/emails";
 const TIMEOUT_MS = 10_000;
 
@@ -28,7 +29,7 @@ export async function sendToInbox(
 
   let response: Response;
   try {
-    response = await send(RESEND_URL, {
+    response = await send(settings.RESEND_API_URL || RESEND_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], subject: message.subject, text: message.text }),
