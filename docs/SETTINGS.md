@@ -1,5 +1,12 @@
 # Website settings
 
+## Where to enter them on Vercel
+
+Vercel project → Settings → Environment Variables. Tick both "Production"
+and "Preview". Also set Settings → Functions → Function Region to
+"Mumbai, India (bom1)", so enquiries are handled in India next to the
+database.
+
 Secret keys and addresses are never written into the code. They are entered
 as settings ("environment variables") where the site runs: in Vercel for the
 live site, and in the Claude cloud workspace while building.

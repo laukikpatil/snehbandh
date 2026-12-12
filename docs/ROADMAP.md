@@ -16,6 +16,7 @@ them accommodation for short and long stays.
 | Admin users | Up to 10 staff members with basic phone and WhatsApp skills. Admin screens must be very simple, phone-friendly, and step-by-step. |
 | Existing assets | No current website. Logos and photographs exist but are not yet available; build with placeholders that are easy to swap. |
 | Tax registration | Assumed: the NGO holds 80G and 12A registration, so donation receipts can carry 80G details. Registration numbers to be supplied. |
+| Hosting | Vercel's free plan for trying the site. Its terms allow only personal or non-commercial use, so before launch choose between Vercel Pro (about $20/month) and AWS Amplify's free "Basic" plan in Mumbai (needs a test deployment first, as support for this Next.js version is unconfirmed). Cloudflare set aside: the site would need changes. Checked 12 December 2026. |
 | Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org. A site is already live at that address and the owner is not sure who controls it; ownership must be confirmed before launch. |
 
 ## Waiting on
@@ -124,8 +125,10 @@ them accommodation for short and long stays.
     engines get a sitemap (www.snehabandh.org/sitemap.xml) and a robots
     file; shared links show the page title and description. Each page
     already lists its language versions, ready for Marathi.
-  - Next: the launch. It needs a Vercel account and control of the
-    snehabandh.org domain. The site address used for search engines is set
+  - Next: the launch. The owner is creating a Vercel account (free plan,
+    for trying the site); the paid hosting choice is made before launch
+    (see "Hosting" above). Launch also needs control of the snehabandh.org
+    domain. The site address used for search engines is set
     in `src/content/site.ts` and must change if the domain does. The
     temporary Supabase access token can be deleted now.
 
