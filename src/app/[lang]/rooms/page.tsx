@@ -9,6 +9,7 @@ import {
 import { roomTypes } from "@/content/rooms";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { formatRupees } from "@/lib/money";
 
 export async function generateMetadata({
@@ -16,8 +17,12 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/rooms">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { rooms } = await getDictionary(lang);
-  return { title: rooms.title, description: rooms.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/rooms", {
+    title: dict.rooms.title,
+    description: dict.rooms.intro,
+    siteName: dict.site.name,
+  });
 }
 
 export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) {

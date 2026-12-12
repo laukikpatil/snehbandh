@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -5,9 +6,17 @@ import { PageSection } from "@/components/PageTemplate";
 import { PlaceholderImage } from "@/components/Placeholder";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { HomeContact } from "./HomeContact";
 
 const textLink = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "", { description: dict.site.description, siteName: dict.site.name });
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

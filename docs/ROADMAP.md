@@ -119,11 +119,15 @@ them accommodation for short and long stays.
     daily life highlights) and a "Questions" page with seven draft answers.
     Every draft answer is marked "to be checked", and facts not yet known
     are written as "[To be confirmed: ...]". The menu now has eight items.
-  - Next: step 6, search-engine basics (page titles, descriptions, sitemap)
-    and the launch on www.snehabandh.org. Launch needs the Vercel account
-    and control of the snehabandh.org domain. The temporary Supabase access
-    token can now be deleted; a new one is needed only for the next
-    database change (phase 2).
+  - Step 6 is half done (12 December 2026): search-engine basics. Every
+    page has a title, a short description and its main address; search
+    engines get a sitemap (www.snehabandh.org/sitemap.xml) and a robots
+    file; shared links show the page title and description. Each page
+    already lists its language versions, ready for Marathi.
+  - Next: the launch. It needs a Vercel account and control of the
+    snehabandh.org domain. The site address used for search engines is set
+    in `src/content/site.ts` and must change if the domain does. The
+    temporary Supabase access token can be deleted now.
 
 ## Phases
 

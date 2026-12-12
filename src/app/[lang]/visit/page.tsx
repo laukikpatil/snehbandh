@@ -5,6 +5,7 @@ import { PlaceholderBlock } from "@/components/Placeholder";
 import { organisation } from "@/content/organisation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { MAX_VISITORS, timeOfDayOptions } from "@/lib/visits/visit";
 import { VisitForm } from "./VisitForm";
 
@@ -13,8 +14,12 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/visit">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { visit } = await getDictionary(lang);
-  return { title: visit.title, description: visit.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/visit", {
+    title: dict.visit.title,
+    description: dict.visit.intro,
+    siteName: dict.site.name,
+  });
 }
 
 export default async function VisitPage({ params }: PageProps<"/[lang]/visit">) {

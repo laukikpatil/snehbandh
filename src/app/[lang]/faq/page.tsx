@@ -5,12 +5,17 @@ import { PageTemplate } from "@/components/PageTemplate";
 import { PlaceholderBlock } from "@/components/Placeholder";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/faq">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { faq } = await getDictionary(lang);
-  return { title: faq.title, description: faq.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/faq", {
+    title: dict.faq.title,
+    description: dict.faq.intro,
+    siteName: dict.site.name,
+  });
 }
 
 type Item = { question: string; answer: string; link?: string; path?: string };

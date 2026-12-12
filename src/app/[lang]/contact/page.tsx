@@ -10,6 +10,7 @@ import {
 import { organisation } from "@/content/organisation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { mailHref, telHref, whatsappHref } from "@/lib/contactLinks";
 
 export async function generateMetadata({
@@ -17,8 +18,12 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { contact } = await getDictionary(lang);
-  return { title: contact.title, description: contact.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/contact", {
+    title: dict.contact.title,
+    description: dict.contact.intro,
+    siteName: dict.site.name,
+  });
 }
 
 const linkClass =

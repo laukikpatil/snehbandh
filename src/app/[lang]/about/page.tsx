@@ -9,14 +9,19 @@ import {
 import { organisation } from "@/content/organisation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { about } = await getDictionary(lang);
-  return { title: about.title, description: about.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/about", {
+    title: dict.about.title,
+    description: dict.about.intro,
+    siteName: dict.site.name,
+  });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {

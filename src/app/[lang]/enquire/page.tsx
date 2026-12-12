@@ -5,6 +5,7 @@ import { organisation } from "@/content/organisation";
 import { roomTypes } from "@/content/rooms";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { NOT_SURE, stayForOptions, stayLengthOptions } from "@/lib/enquiry";
 import { EnquiryForm } from "./EnquiryForm";
 
@@ -13,8 +14,12 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/enquire">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { enquire } = await getDictionary(lang);
-  return { title: enquire.title, description: enquire.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/enquire", {
+    title: dict.enquire.title,
+    description: dict.enquire.intro,
+    siteName: dict.site.name,
+  });
 }
 
 export default async function EnquirePage({ params }: PageProps<"/[lang]/enquire">) {

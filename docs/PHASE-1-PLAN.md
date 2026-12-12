@@ -1,6 +1,6 @@
 # Phase 1 plan: public site
 
-Status: approved by the owner on 6 December 2026; steps 1 to 5 of the build order are done. English only; built so Marathi can be added
+Status: approved by the owner on 6 December 2026; steps 1 to 5 are done and step 6 is half done (search-engine basics built; launch not yet). English only; built so Marathi can be added
 without rework.
 
 ## Decisions
@@ -36,7 +36,8 @@ Every page has the shared header (logo, menu, phone number) and footer
 4. Enquiry and visit forms with confirmation screen and WhatsApp button. **Done.**
 5. Home page assembled from the finished parts; FAQ. **Done, with placeholder content and draft answers.**
 6. Search-engine basics (titles, descriptions, sitemap), then launch on
-   www.snehabandh.org.
+   www.snehabandh.org. **Search-engine basics done; launch waiting for Vercel
+   and the domain.**
 
 Until real content arrives, pages use clearly marked placeholder text and
 images, so nothing invented is mistaken for fact.

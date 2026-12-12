@@ -4,6 +4,7 @@ import { PageSection, PageTemplate } from "@/components/PageTemplate";
 import { PlaceholderBlock, PlaceholderImage } from "@/components/Placeholder";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 // Number of empty picture frames shown until real photographs arrive.
 const GALLERY_PLACEHOLDERS = 6;
@@ -13,8 +14,12 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/life">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { life } = await getDictionary(lang);
-  return { title: life.title, description: life.intro };
+  const dict = await getDictionary(lang);
+  return pageMetadata(lang, "/life", {
+    title: dict.life.title,
+    description: dict.life.intro,
+    siteName: dict.site.name,
+  });
 }
 
 export default async function LifePage({ params }: PageProps<"/[lang]/life">) {
