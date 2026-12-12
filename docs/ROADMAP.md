@@ -84,8 +84,9 @@ them accommodation for short and long stays.
 - Phase 0 project setup is done: app skeleton with a placeholder home page in
   the "warm and calm" style, language-ready structure, unit and browser tests
   with accessibility checks, automated GitHub checks, and the Claude setup.
-- Still open in phase 0: register the domain, create the Supabase and Vercel
-  accounts, and receive the logo, photographs, and 80G/12A details.
+- Still open in phase 0: confirm control of the domain, and receive the
+  logo, photographs, and 80G/12A details. The Supabase, Resend and Vercel
+  accounts exist.
 
 - Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building is under way.
   - Step 1 is done (6 December 2026): shared menu (with a "Menu" button on
@@ -125,11 +126,15 @@ them accommodation for short and long stays.
     engines get a sitemap (www.snehabandh.org/sitemap.xml) and a robots
     file; shared links show the page title and description. Each page
     already lists its language versions, ready for Marathi.
-  - Next: the launch. The owner is creating a Vercel account (free plan,
-    for trying the site); the paid hosting choice is made before launch
-    (see "Hosting" above). Launch also needs control of the snehabandh.org
-    domain. The site address used for search engines is set
-    in `src/content/site.ts` and must change if the domain does. The
+  - Test site live (12 December 2026) at snehabandh.vercel.app on
+    Vercel's free plan (team "Snehabandh", project "snehabandh"), with
+    enquiries handled in Mumbai. Waiting on the owner: enter the two secret
+    keys and the receiving inbox in Vercel, then redeploy; connect GitHub to
+    the Vercel account so each change deploys itself.
+  - Next: the launch. The paid hosting choice is made before launch (see
+    "Hosting" above). Launch also needs control of the snehabandh.org
+    domain. The site address used for search engines is set in
+    `src/content/site.ts` and must change if the domain does. The
     temporary Supabase access token can be deleted now.
 
 ## Phases

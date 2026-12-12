@@ -36,8 +36,9 @@ Every page has the shared header (logo, menu, phone number) and footer
 4. Enquiry and visit forms with confirmation screen and WhatsApp button. **Done.**
 5. Home page assembled from the finished parts; FAQ. **Done, with placeholder content and draft answers.**
 6. Search-engine basics (titles, descriptions, sitemap), then launch on
-   www.snehabandh.org. **Search-engine basics done; launch waiting for Vercel
-   and the domain.**
+   www.snehabandh.org. **Search-engine basics done; test site live at
+   snehabandh.vercel.app; launch waiting for the domain and the hosting
+   plan choice.**
 
 Until real content arrives, pages use clearly marked placeholder text and
 images, so nothing invented is mistaken for fact.

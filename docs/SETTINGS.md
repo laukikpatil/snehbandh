@@ -6,10 +6,16 @@ live site, and in the Claude cloud workspace while building.
 
 ## Where to enter them on Vercel
 
-Vercel project → Settings → Environment Variables. Tick both "Production"
-and "Preview". Also set Settings → Functions → Function Region to
-"Mumbai, India (bom1)", so enquiries are handled in India next to the
-database.
+Vercel team "Snehabandh" → project "snehabandh" → Settings → Environment
+Variables. Tick both "Production" and "Preview". After adding or changing a
+setting, redeploy (Deployments → latest → Redeploy) so the site picks it up.
+
+Already entered: `SUPABASE_URL` and `EMAIL_FROM`. The owner enters the two
+secret keys and `ENQUIRY_INBOX`.
+
+The Mumbai region ("bom1") is set in `vercel.json`, so every deployment
+handles enquiries in India next to the database; nothing to set in the
+dashboard. `.vercelignore` keeps local secret files out of uploads.
 
 ## Email (Resend)
 
