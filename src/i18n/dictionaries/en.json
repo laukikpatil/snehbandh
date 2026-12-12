@@ -14,12 +14,17 @@
     "life": "Daily life",
     "enquire": "Enquire",
     "visit": "Book a visit",
+    "faq": "Questions",
     "contact": "Contact"
   },
   "home": {
     "heading": "A caring home for active seniors",
     "intro": "Snehabandh offers comfortable short and long stays for senior citizens who want to stay active, independent, and among friends.",
-    "notice": "Our full website is being prepared. Room details and enquiries will be available here soon.",
+    "enquire": "Enquire about a stay",
+    "visit": "Book a visit",
+    "talk": "Prefer to talk? Call us or send a WhatsApp message:",
+    "whatsapp": "WhatsApp",
+    "heroPhoto": "Photograph of Snehabandh to be added",
     "offerHeading": "What we offer",
     "offers": [
       {
@@ -34,7 +39,16 @@
         "title": "An active community",
         "body": "Daily activities, outings, and companionship to keep body and mind engaged."
       }
-    ]
+    ],
+    "roomsHeading": "Rooms and facilities",
+    "roomsBody": "Comfortable rooms for short and long stays, with shared spaces for meals, rest and time together.",
+    "roomsLink": "See rooms and prices",
+    "lifeHeading": "Life at Snehabandh",
+    "lifeBody": "Days with routine and company: activities, outings, and people to share them with.",
+    "lifeLink": "See a typical day",
+    "visitHeading": "Come and see us",
+    "visitBody": "The best way to decide is to visit, meet the residents and staff, and look around.",
+    "faqLink": "Read common questions"
   },
   "notFound": {
     "heading": "We could not find that page",
@@ -289,5 +303,44 @@
   "whatsapp": {
     "enquiry": "Hello Snehabandh, I have just sent a stay enquiry through your website.",
     "visit": "Hello Snehabandh, I have just asked to visit through your website."
+  },
+  "faq": {
+    "title": "Common questions",
+    "intro": "Answers to the questions families ask most often. If yours is not here, please call or send an enquiry.",
+    "draftTag": "Draft answer – to be checked by Snehabandh",
+    "items": [
+      {
+        "question": "Who can stay at Snehabandh?",
+        "answer": "Snehabandh is for senior citizens who are active and want to live among friends. [To be confirmed: any age limit, and what level of independence or health is needed.]"
+      },
+      {
+        "question": "What is the shortest and longest stay?",
+        "answer": "Both short stays (a few days or weeks) and long stays (months or more) are welcome. [To be confirmed: the minimum and maximum length of stay.]"
+      },
+      {
+        "question": "Are meals included?",
+        "answer": "[To be confirmed: how many meals a day, whether food is vegetarian, and whether special diets can be catered for.]"
+      },
+      {
+        "question": "What medical care is available?",
+        "answer": "[To be confirmed: doctor visits, help with medicines, the nearest hospital, and what happens in an emergency.]"
+      },
+      {
+        "question": "Can family and friends visit?",
+        "answer": "Yes, family and friends are welcome. [To be confirmed: visiting days and hours.] You can also book a visit to see Snehabandh before deciding.",
+        "link": "Book a visit",
+        "path": "/visit"
+      },
+      {
+        "question": "How do I pay?",
+        "answer": "You can pay by UPI, bank transfer or cash, and you receive a receipt for every payment. [To be confirmed: whether an advance or deposit is needed.]"
+      },
+      {
+        "question": "How do I arrange a stay?",
+        "answer": "Send a short enquiry and our team will call you back to talk it through. Health needs and emergency contacts are discussed later, by phone or in person.",
+        "link": "Enquire about a stay",
+        "path": "/enquire"
+      }
+    ]
   }
 }

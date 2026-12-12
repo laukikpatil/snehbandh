@@ -10,6 +10,7 @@ const pages = [
   { key: "life", path: "/life" },
   { key: "enquire", path: "/enquire" },
   { key: "visit", path: "/visit" },
+  { key: "faq", path: "/faq" },
   { key: "contact", path: "/contact" },
 ] as const satisfies readonly { key: keyof Dictionary["nav"]; path: string }[];
 

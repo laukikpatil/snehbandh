@@ -30,6 +30,8 @@ them accommodation for short and long stays.
   roles.
 - For the visit form: visiting days and hours, and whether morning,
   afternoon and evening are the right time slots.
+- For the home page: a tagline and welcome text, and 2–3 photographs.
+- For the Questions page: corrections to the seven draft answers.
 - For the Rooms and Daily life pages: room types with descriptions and
   "from" prices, what every stay includes, the list of shared facilities,
   a typical daily schedule, the activity list, and photographs.
@@ -112,9 +114,16 @@ them accommodation for short and long stays.
     saved in a second locked table. Spam is caught by a hidden field. Browser
     tests use a stand-in for Supabase and Resend, so they never touch real
     data. Visit times offered: morning, afternoon, evening; up to 10 people.
-  - Next: step 5, the home page assembled from the finished parts, and the
-    FAQ. The temporary Supabase access token can now be deleted; a new one
-    is needed only for the next database change (phase 2).
+  - Step 5 is done (12 December 2026): the home page (welcome, buttons to
+    enquire and book a visit, phone and WhatsApp, what we offer, rooms and
+    daily life highlights) and a "Questions" page with seven draft answers.
+    Every draft answer is marked "to be checked", and facts not yet known
+    are written as "[To be confirmed: ...]". The menu now has eight items.
+  - Next: step 6, search-engine basics (page titles, descriptions, sitemap)
+    and the launch on www.snehabandh.org. Launch needs the Vercel account
+    and control of the snehabandh.org domain. The temporary Supabase access
+    token can now be deleted; a new one is needed only for the next
+    database change (phase 2).
 
 ## Phases
 

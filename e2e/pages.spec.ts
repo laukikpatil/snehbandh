@@ -9,6 +9,7 @@ const pages = [
   { path: "/en/life", heading: "Life at Snehabandh" },
   { path: "/en/enquire", heading: "Enquire about a stay" },
   { path: "/en/visit", heading: "Book a visit" },
+  { path: "/en/faq", heading: "Common questions" },
   { path: "/en/contact", heading: "Contact us" },
 ];
 
@@ -102,4 +103,31 @@ test("visitor can reach the rooms and daily life pages from the menu", async ({ 
   await menu.getByRole("link", { name: "Daily life" }).click();
   await expect(page).toHaveURL(/\/en\/life$/);
   await expect(page.getByRole("heading", { name: "Photo gallery" })).toBeVisible();
+});
+
+test("the home page leads straight to an enquiry or a visit", async ({ page }) => {
+  await page.goto("/en");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "Enquire about a stay" }).click();
+  await expect(page).toHaveURL(/\/en\/enquire$/);
+
+  await page.goto("/en");
+  await main.getByRole("link", { name: "Book a visit" }).first().click();
+  await expect(page).toHaveURL(/\/en\/visit$/);
+
+  await page.goto("/en");
+  await main.getByRole("link", { name: "See rooms and prices" }).click();
+  await expect(page).toHaveURL(/\/en\/rooms$/);
+});
+
+test("a visitor can open a question to read its answer", async ({ page }) => {
+  await page.goto("/en/faq");
+  const answer = page.getByText(/UPI, bank transfer or cash/);
+  await expect(answer).toBeHidden();
+  await page.getByText("How do I pay?").click();
+  await expect(answer).toBeVisible();
+  const opened = page.locator("details", { hasText: "How do I pay?" });
+  await expect(opened.getByText("Draft answer – to be checked by Snehabandh")).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
+  expect(results.violations).toEqual([]);
 });
