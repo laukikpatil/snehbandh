@@ -150,7 +150,7 @@ Phases 1 and 2 together are the minimum useful launch.
 |---|---|---|
 | Application | Next.js (TypeScript) with Tailwind CSS | One codebase for the public site and admin, good search visibility, built-in multi-language routing |
 | Database, login, file storage | Supabase (PostgreSQL), Mumbai region | Covers authentication and photo/document storage; keeps resident data in India |
-| Hosting | Vercel | Free tier is enough to start; simple deployments with a preview link for every change |
+| Hosting | Vercel (AWS Amplify in Mumbai as the alternative) | Free plan for trying the site; a paid plan or Amplify before launch (see "Hosting" decision); preview link for every change |
 | Payments | Razorpay | Supports UPI and has NGO pricing |
 | Email | Resend | Simple transactional email; WhatsApp Business API can follow later |
 
