@@ -25,6 +25,8 @@ planning new work; update it when a decision changes.
 | `src/components/` | Shared interface pieces |
 | `src/content/organisation.ts` | Phone, WhatsApp, email, registration numbers (empty values show as placeholders) |
 | `src/content/rooms.ts` | "From" prices per room type (empty values show as placeholders) |
+| `src/lib/enquiry.ts`, `src/lib/email/` | Enquiry rules and the email alert to the NGO inbox (Resend) |
+| `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
 | `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |

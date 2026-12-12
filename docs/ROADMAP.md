@@ -23,6 +23,9 @@ them accommodation for short and long stays.
 - Logo, brand colours, and photographs to be supplied by the owner.
 - 80G and 12A registration numbers and certificate details, for the trust page and receipts.
 - Confirm who controls the snehabandh.org domain and its existing website.
+  Resend can only send from a snehabandh.org address once the domain is
+  verified there.
+- A Supabase account (project in the Mumbai region).
 - For the About and Contact pages: phone numbers, WhatsApp number,
   directions by road and rail, our story and mission, team names and
   roles.
@@ -91,8 +94,14 @@ them accommodation for short and long stays.
     facilities) and Life at Snehabandh (typical day, activities, photo
     gallery). All content on both pages is marked placeholder. The menu now
     has five entries and uses the "Menu" button on phones and tablets.
-  - Next: step 3, the database for enquiries (Supabase, Mumbai) and email
-    (Resend). This needs the owner's Supabase and Resend accounts.
+  - Step 3 is half done (12 December 2026): the email alert is built and
+    tested. The website checks each enquiry (required fields, a phone
+    number of 10 to 15 digits, consent to be contacted) and emails the
+    details to the NGO inbox through Resend. A sample enquiry was sent
+    successfully to Resend's test address. The owner's Resend account and
+    a sending-only key are set up; settings are listed in `docs/SETTINGS.md`.
+  - Next: the database half of step 3 (Supabase, Mumbai), once the owner has
+    created the Supabase account.
 
 ## Phases
 

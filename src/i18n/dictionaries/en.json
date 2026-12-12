@@ -178,5 +178,38 @@
     "activitiesHeading": "Activities and outings",
     "activitiesPlaceholder": "The list of regular activities and outings will go here.",
     "galleryHeading": "Photo gallery"
+  },
+  "enquiry": {
+    "stayFor": {
+      "self": "Myself",
+      "relative": "A parent or relative",
+      "other": "Someone else"
+    },
+    "stayLength": {
+      "short": "Short stay",
+      "long": "Long stay"
+    },
+    "roomNotSure": "Not sure yet",
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooShort": "Please enter at least 2 letters.",
+      "tooLong": "This is too long. Please shorten it.",
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example +91 98765 43210.",
+      "choose": "Please choose one of the options.",
+      "consent": "Please tick the box to agree, so that we can contact you about your enquiry."
+    }
+  },
+  "enquiryEmail": {
+    "subject": "New stay enquiry from {name}",
+    "intro": "A new stay enquiry has come in through the website.",
+    "name": "Name",
+    "phone": "Phone",
+    "stayFor": "Stay is for",
+    "stayLength": "Length of stay",
+    "preferredDates": "Preferred dates",
+    "roomType": "Room type",
+    "message": "Message",
+    "notGiven": "Not given",
+    "consent": "The visitor agreed to be contacted about this enquiry."
   }
 }
