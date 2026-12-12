@@ -25,7 +25,6 @@ them accommodation for short and long stays.
 - Confirm who controls the snehabandh.org domain and its existing website.
   Resend can only send from a snehabandh.org address once the domain is
   verified there.
-- A Supabase account (project in the Mumbai region).
 - For the About and Contact pages: phone numbers, WhatsApp number,
   directions by road and rail, our story and mission, team names and
   roles.
@@ -94,14 +93,17 @@ them accommodation for short and long stays.
     facilities) and Life at Snehabandh (typical day, activities, photo
     gallery). All content on both pages is marked placeholder. The menu now
     has five entries and uses the "Menu" button on phones and tablets.
-  - Step 3 is half done (12 December 2026): the email alert is built and
-    tested. The website checks each enquiry (required fields, a phone
-    number of 10 to 15 digits, consent to be contacted) and emails the
-    details to the NGO inbox through Resend. A sample enquiry was sent
-    successfully to Resend's test address. The owner's Resend account and
-    a sending-only key are set up; settings are listed in `docs/SETTINGS.md`.
-  - Next: the database half of step 3 (Supabase, Mumbai), once the owner has
-    created the Supabase account.
+  - Step 3 is done (12 December 2026). Each enquiry is checked (required
+    fields, a phone number of 10 to 15 digits, consent to be contacted),
+    saved in the Supabase database in Mumbai, and emailed to the NGO inbox
+    through Resend. The database records the consent wording and whether
+    the email went out. Enquiries are locked: the public website key can
+    neither read nor add them, and staff access comes with staff login in
+    phase 2. A sample enquiry went through end to end and was then deleted.
+    Settings are listed in `docs/SETTINGS.md`.
+  - Next: step 4, the enquiry and visit forms with the confirmation screen
+    and WhatsApp button. The visit form needs a database table of its own.
+    The temporary Supabase access token can be deleted once step 4 is done.
 
 ## Phases
 

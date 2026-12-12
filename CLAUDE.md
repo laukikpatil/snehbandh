@@ -25,7 +25,10 @@ planning new work; update it when a decision changes.
 | `src/components/` | Shared interface pieces |
 | `src/content/organisation.ts` | Phone, WhatsApp, email, registration numbers (empty values show as placeholders) |
 | `src/content/rooms.ts` | "From" prices per room type (empty values show as placeholders) |
-| `src/lib/enquiry.ts`, `src/lib/email/` | Enquiry rules and the email alert to the NGO inbox (Resend) |
+| `src/lib/enquiry.ts` | Enquiry rules |
+| `src/lib/enquiries/` | Saving an enquiry (Supabase) and emailing the inbox; `submitEnquiry` does both |
+| `src/lib/email/` | Email text and sending (Resend) |
+| `supabase/migrations/` | Database changes; how they are applied is in `supabase/README.md` |
 | `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
 | `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |

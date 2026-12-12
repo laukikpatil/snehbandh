@@ -22,9 +22,26 @@ If any of the three is missing, the site does not try to send. It records
 "Email not sent" in its log (without the visitor's details) and the enquiry
 is still kept once the database is in place.
 
+## Database (Supabase)
+
+| Setting | What to enter | Secret? |
+|---|---|---|
+| `SUPABASE_URL` | `https://hbpofutiimxwgwtuugzw.supabase.co` | No |
+| `SUPABASE_SECRET_KEY` | The project's secret key (starts with `sb_secret_`), from Project Settings → API Keys | Yes |
+
+The secret key lets the website's server save enquiries. It must never be
+shown in a web page or shared. Visitors' browsers never receive it.
+
+If the database cannot be reached but the email alert goes through (or the
+other way round), the visitor is still told their enquiry was sent, because
+it reached the NGO. Only when both fail is the visitor asked to try again or
+to phone instead.
+
 ## In the Claude cloud workspace
 
-The Resend key is stored as a workspace network secret, not as a variable.
-To send real email from the code there, run the command with
-`RESEND_API_KEY=proxy-injected NODE_USE_ENV_PROXY=1`; the workspace adds
-the real key on the way out.
+The Resend key, the Supabase secret key and a temporary Supabase access
+token (for database changes) are stored as workspace network secrets, not
+as variables. To reach the real services from the code there, run the
+command with `RESEND_API_KEY=proxy-injected SUPABASE_SECRET_KEY=proxy-injected
+NODE_USE_ENV_PROXY=1` plus the non-secret settings above; the workspace
+adds the real keys on the way out.

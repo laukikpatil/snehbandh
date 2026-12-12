@@ -3,6 +3,8 @@
 // marked "to be added" placeholder. Fill a value in here and every page,
 // the header and the footer pick it up.
 export type Organisation = {
+  /** Which facility enquiries belong to (matches the facilities table in the database). */
+  facilityId: string;
   /** Phone numbers with country code, e.g. "+91 98765 43210". First is the main one. */
   phones: string[];
   /** WhatsApp number with country code, e.g. "+91 98765 43210". */
@@ -17,6 +19,7 @@ export type Organisation = {
 };
 
 export const organisation: Organisation = {
+  facilityId: "kagal",
   phones: [],
   whatsapp: null,
   email: "info@snehabandh.org",
