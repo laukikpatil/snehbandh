@@ -33,6 +33,7 @@ export default defineConfig({
       env: {
         SUPABASE_URL: `http://localhost:${servicesPort}`,
         SUPABASE_SECRET_KEY: "test-secret-key",
+        SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
         RESEND_API_KEY: "test-resend-key",
         RESEND_API_URL: `http://localhost:${servicesPort}/emails`,
         ENQUIRY_INBOX: "inbox@example.org",

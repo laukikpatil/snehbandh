@@ -1,0 +1,65 @@
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { StaffShell } from "@/components/admin/StaffShell";
+import { isLocale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { describeChange } from "@/lib/staff/changeLog";
+import { requireStaff } from "@/lib/staff/requireStaff";
+import { canManageStaff } from "@/lib/staff/roles";
+import { listChanges, listStaff } from "@/lib/staff/staffData";
+
+export default async function ChangesPage({ params }: PageProps<"/[lang]/admin/changes">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  return (
+    <Suspense fallback={<p>{dict.admin.loading}</p>}>
+      <ChangesScreen lang={lang} dict={dict.admin} />
+    </Suspense>
+  );
+}
+
+async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["admin"] }) {
+  const me = await requireStaff(lang);
+  const text = dict.changes;
+  if (!canManageStaff(me.role)) {
+    return (
+      <StaffShell lang={lang} dict={dict} staff={me} current="changes">
+        <h1 className="text-3xl font-bold text-leaf-dark">{text.heading}</h1>
+        <p className="mt-3 text-lg">{text.onlySuperAdmins}</p>
+      </StaffShell>
+    );
+  }
+  const [rows, staff] = await Promise.all([listChanges(), listStaff()]);
+  const names = Object.fromEntries(staff.map((s) => [s.id, s.name]));
+  const wording = { ...text, empty: text.emptyValue };
+  const entries = rows.map((row) => describeChange(row, wording, names));
+
+  return (
+    <StaffShell lang={lang} dict={dict} staff={me} current="changes">
+      <h1 className="text-3xl font-bold text-leaf-dark">{text.heading}</h1>
+      <p className="mt-3 text-lg">{text.intro}</p>
+      {entries.length === 0 ? (
+        <p className="mt-6">{text.empty}</p>
+      ) : (
+        <ol className="mt-6 space-y-4">
+          {entries.map((entry) => (
+            <li key={entry.id} className="rounded-xl border-2 border-sand bg-white p-4">
+              <p className="font-bold">{entry.summary}</p>
+              {entry.lines.length > 0 ? (
+                <ul className="mt-1">
+                  {entry.lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="mt-2 text-ink-soft">
+                {entry.when} · {text.by} <span className="break-all">{entry.who}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </StaffShell>
+  );
+}

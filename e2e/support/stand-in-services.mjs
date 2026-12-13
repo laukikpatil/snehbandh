@@ -5,9 +5,12 @@
 // - PATCH /rest/v1/<table> marks a row as emailed         -> 204
 // - POST /emails           "sends" an email (like Resend) -> 200 { id }
 // - GET /records           everything received, for tests to check
+// - /auth/v1/..., /rest/v1/staff, /rest/v1/change_log: sign-in and the
+//   staff list (see stand-in-auth.mjs)
 // A request mentioning "Service Down" is refused, to test the failure screen.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
+import { handleAuth } from "./stand-in-auth.mjs";
 
 const port = Number(process.env.PORT ?? 3199);
 const records = [];
@@ -20,8 +23,17 @@ createServer((request, response) => {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(data === undefined ? undefined : JSON.stringify(data));
     };
+    const redirect = (location) => {
+      response.writeHead(302, { Location: location });
+      response.end();
+    };
+    const html = (page) => {
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      response.end(page);
+    };
     const { method, url = "" } = request;
     if (method === "GET" && url === "/health") return reply(200, { ok: true });
+    if (handleAuth({ method, url, body, headers: request.headers }, reply, redirect, html) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });
 

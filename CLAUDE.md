@@ -30,13 +30,17 @@ planning new work; update it when a decision changes.
 | `src/lib/enquiries/`, `src/lib/visits/` | Checking, saving and emailing each enquiry or visit request (`submitEnquiry`, `submitVisit`) |
 | `src/lib/forms/`, `src/components/forms/` | Shared form handling and form pieces (fields, error box, confirmation) |
 | `src/lib/email/` | Email text and sending (Resend) |
+| `src/app/[lang]/(site)/` | Public pages (menu and footer) |
+| `src/app/[lang]/admin/`, `src/components/admin/` | Staff screens (sign-in with Google, Today, Staff, Change log) |
+| `src/lib/staff/`, `src/lib/supabase/` | Who is signed in, roles, staff list, change log wording; Supabase connections |
+| `src/test/testDatabase.ts` | In-memory Postgres with all migrations, for testing database access rules |
 | `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |
 | `supabase/migrations/` | Database changes; how they are applied is in `supabase/README.md` |
 | `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
 | `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |
-| `e2e/` | Browser tests (Playwright + axe), run at phone and desktop width; `e2e/support/` stands in for Supabase and Resend |
+| `e2e/` | Browser tests (Playwright + axe), run at phone and desktop width; `e2e/support/` stands in for Supabase (including Google sign-in) and Resend |
 | `src/**/*.test.ts` | Unit tests (Vitest), next to the code they test |
 | `.claude/rules/` | Detailed rules, loaded automatically for matching files |
 

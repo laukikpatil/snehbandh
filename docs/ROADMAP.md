@@ -139,7 +139,14 @@ them accommodation for short and long stays.
     `src/content/site.ts` and must change if the domain does. The
     temporary Supabase access token can be deleted now.
 - Phase 2 (staff tools) is planned in `docs/PHASE-2-PLAN.md` and approved
-  (13 December 2026); step 1 is under way. Decided so far: Sign in with Google, beds rather than
+  (13 December 2026).
+  - Step 1 is built (13 December 2026): staff sign in with Google at
+    /en/admin; only people on the staff list get in (Supabase refuses any
+    other account before it is created). Super admins add staff, change
+    roles and remove access on the "Staff" screen, and read every change on
+    the "Change log" screen. The database enforces all of this, and the
+    rules are tested. Waiting on the owner: the Google setup and the first
+    super admin's Gmail address. Decided so far: Sign in with Google, beds rather than
   whole rooms, receipts shared as PDF, staff edit all public content.
 
 ## Phases

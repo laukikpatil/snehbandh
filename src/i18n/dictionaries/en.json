@@ -342,5 +342,125 @@
         "path": "/enquire"
       }
     ]
+  },
+  "admin": {
+    "title": "Snehabandh staff",
+    "metaTitle": "Staff",
+    "loading": "Loading…",
+    "nav": {
+      "label": "Staff menu",
+      "today": "Today",
+      "staff": "Staff",
+      "changes": "Change log",
+      "signOut": "Sign out",
+      "signedInAs": "Signed in as {name}"
+    },
+    "roles": {
+      "super_admin": "Super admin",
+      "staff": "Staff"
+    },
+    "signIn": {
+      "heading": "Staff sign-in",
+      "intro": "For Snehabandh staff only. Sign in with the Google account that a super admin added for you.",
+      "button": "Sign in with Google",
+      "pending": "Opening Google…",
+      "problems": {
+        "refused": "This Google account is not on the Snehabandh staff list. Ask a super admin to add you, or sign in with a different Google account.",
+        "notStaff": "This Google account is not on the Snehabandh staff list. Ask a super admin to add you, or sign in with a different Google account.",
+        "failed": "Sign-in did not work. Please try again.",
+        "signedOut": "You have signed out."
+      },
+      "otherAccount": "Sign out and use a different Google account",
+      "backToSite": "Back to the public website"
+    },
+    "today": {
+      "heading": "Today",
+      "greeting": "Namaste, {name}.",
+      "intro": "This is where each day starts. New enquiries, visits, arrivals and free beds will appear here as the staff screens are built.",
+      "comingHeading": "Coming next",
+      "coming": [
+        "New enquiries and visit requests, with one-tap call and WhatsApp",
+        "Bookings, check-in and check-out",
+        "Beds free tonight, and today's arrivals and departures"
+      ],
+      "manageStaff": "Manage staff",
+      "readChanges": "Read the change log"
+    },
+    "staff": {
+      "heading": "Staff",
+      "intro": "People who can sign in to the staff screens with their Google account.",
+      "onlySuperAdmins": "Only super admins can manage staff. Ask a super admin if something needs changing.",
+      "addHeading": "Add a staff member",
+      "name": "Name",
+      "email": "Gmail address",
+      "emailHint": "The Google account they will sign in with, for example name@gmail.com.",
+      "role": "Role",
+      "roleHints": {
+        "super_admin": "Everything, plus adding and removing staff and reading the change log",
+        "staff": "Enquiries, visits, bookings, payments and website content"
+      },
+      "add": "Add staff member",
+      "adding": "Adding…",
+      "added": "{name} has been added and can now sign in.",
+      "listHeading": "Everyone on the staff list",
+      "you": "(you)",
+      "noAccess": "Cannot sign in",
+      "makeSuperAdmin": "Make super admin",
+      "makeStaff": "Make staff",
+      "removeAccess": "Remove access",
+      "giveAccessBack": "Give access back",
+      "saving": "Saving…",
+      "results": {
+        "duplicate": "This email address is already on the staff list.",
+        "lastSuperAdmin": "There must always be at least one super admin. Make someone else a super admin first.",
+        "notAllowed": "Only super admins can do this.",
+        "failed": "That did not save. Please try again."
+      }
+    },
+    "changes": {
+      "heading": "Change log",
+      "intro": "Who changed what, and when, with the newest first. Entries cannot be edited or deleted.",
+      "onlySuperAdmins": "Only super admins can read the change log.",
+      "empty": "No changes yet.",
+      "by": "by",
+      "actions": {
+        "added": "Added",
+        "changed": "Changed",
+        "removed": "Removed"
+      },
+      "tables": {
+        "staff": "staff member"
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "active": "Access"
+      },
+      "values": {
+        "role": {
+          "super_admin": "Super admin",
+          "staff": "Staff"
+        },
+        "active": {
+          "true": "Can sign in",
+          "false": "Cannot sign in"
+        }
+      },
+      "hidden": "changed (personal details not shown)",
+      "emptyValue": "–"
+    },
+    "errorSummary": "Please check the following:",
+    "errors": {
+      "required": "Please fill in this field.",
+      "nameTooShort": "Please enter at least 2 letters.",
+      "tooLong": "This is too long. Please shorten it.",
+      "emailInvalid": "Please enter an email address, for example name@gmail.com."
+    },
+    "problem": {
+      "heading": "This screen could not load",
+      "body": "Please try again. If it keeps happening, tell a super admin.",
+      "retry": "Try again"
+    }
   }
 }

@@ -11,3 +11,6 @@ applied with Supabase's management interface
 then the file is renamed to the version Supabase returns in its history.
 
 Rules for every change are in `.claude/rules/data.md`.
+
+Access rules are tested against all migrations in an in-memory database
+(`src/test/testDatabase.ts`, e.g. `src/lib/db/staffAccess.test.ts`).

@@ -8,3 +8,16 @@ export function longDate(isoDate: string): string {
     timeZone: "UTC",
   }).format(new Date(`${isoDate}T00:00:00Z`));
 }
+
+/** A moment shown in India time, e.g. "13 Dec 2026, 7:40 pm". */
+export function dateTimeInIndia(isoTimestamp: string): string {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(isoTimestamp));
+}
