@@ -138,8 +138,8 @@ them accommodation for short and long stays.
     domain. The site address used for search engines is set in
     `src/content/site.ts` and must change if the domain does. The
     temporary Supabase access token can be deleted now.
-- Phase 2 (staff tools) is drafted in `docs/PHASE-2-PLAN.md` and waits for the
-  owner's approval. Decided so far: Sign in with Google, beds rather than
+- Phase 2 (staff tools) is planned in `docs/PHASE-2-PLAN.md` and approved
+  (13 December 2026); step 1 is under way. Decided so far: Sign in with Google, beds rather than
   whole rooms, receipts shared as PDF, staff edit all public content.
 
 ## Phases
