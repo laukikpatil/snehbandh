@@ -1,0 +1,5 @@
+# Never upload local secrets or test leftovers when deploying from a computer.
+.env*
+/test-results/
+/playwright-report/
+/.claude/

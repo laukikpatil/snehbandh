@@ -16,12 +16,26 @@ them accommodation for short and long stays.
 | Admin users | Up to 10 staff members with basic phone and WhatsApp skills. Admin screens must be very simple, phone-friendly, and step-by-step. |
 | Existing assets | No current website. Logos and photographs exist but are not yet available; build with placeholders that are easy to swap. |
 | Tax registration | Assumed: the NGO holds 80G and 12A registration, so donation receipts can carry 80G details. Registration numbers to be supplied. |
-| Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org (to be registered). |
+| Hosting | Vercel's free plan for trying the site. Its terms allow only personal or non-commercial use, so before launch choose between Vercel Pro (about $20/month) and AWS Amplify's free "Basic" plan in Mumbai (needs a test deployment first, as support for this Next.js version is unconfirmed). Cloudflare set aside: the site would need changes. Checked 12 December 2026. |
+| Name and domain | The NGO is spelled "Snehabandh". Domain: www.snehabandh.org. A site is already live at that address and the owner is not sure who controls it; ownership must be confirmed before launch. |
 
 ## Waiting on
 
 - Logo, brand colours, and photographs to be supplied by the owner.
 - 80G and 12A registration numbers and certificate details, for the trust page and receipts.
+- Confirm who controls the snehabandh.org domain and its existing website.
+  Resend can only send from a snehabandh.org address once the domain is
+  verified there.
+- For the About and Contact pages: phone numbers, WhatsApp number,
+  directions by road and rail, our story and mission, team names and
+  roles.
+- For the visit form: visiting days and hours, and whether morning,
+  afternoon and evening are the right time slots.
+- For the home page: a tagline and welcome text, and 2–3 photographs.
+- For the Questions page: corrections to the seven draft answers.
+- For the Rooms and Daily life pages: room types with descriptions and
+  "from" prices, what every stay includes, the list of shared facilities,
+  a typical daily schedule, the activity list, and photographs.
 
 ## Who uses the site
 
@@ -70,10 +84,60 @@ them accommodation for short and long stays.
 - Phase 0 project setup is done: app skeleton with a placeholder home page in
   the "warm and calm" style, language-ready structure, unit and browser tests
   with accessibility checks, automated GitHub checks, and the Claude setup.
-- Still open in phase 0: register the domain, create the Supabase and Vercel
-  accounts, and receive the logo, photographs, and 80G/12A details.
+- Still open in phase 0: confirm control of the domain, and receive the
+  logo, photographs, and 80G/12A details. The Supabase, Resend and Vercel
+  accounts exist.
 
-- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building has not started.
+- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building is under way.
+  - Step 1 is done (6 December 2026): shared menu (with a "Menu" button on
+    phones), footer, page template, and the About and Contact pages. The
+    address and email are real (from the public listing, confirmed by the
+    owner). Phone and WhatsApp numbers, directions, the story, mission, team, and registration numbers are
+    marked placeholders until the owner supplies them.
+  - Step 2 is done (6 December 2026): Rooms and facilities (room types with
+    "from" prices per day and per month, what is included, shared
+    facilities) and Life at Snehabandh (typical day, activities, photo
+    gallery). All content on both pages is marked placeholder. The menu now
+    has five entries and uses the "Menu" button on phones and tablets.
+  - Step 3 is done (12 December 2026). Each enquiry is checked (required
+    fields, a phone number of 10 to 15 digits, consent to be contacted),
+    saved in the Supabase database in Mumbai, and emailed to the NGO inbox
+    through Resend. The database records the consent wording and whether
+    the email went out. Enquiries are locked: the public website key can
+    neither read nor add them, and staff access comes with staff login in
+    phase 2. A sample enquiry went through end to end and was then deleted.
+    Settings are listed in `docs/SETTINGS.md`.
+  - Step 4 is done (12 December 2026): the "Enquire about a stay" and
+    "Book a visit" forms, both in the menu. Mistakes are listed in plain
+    words at the top of the form and nothing typed is lost; if sending fails
+    the visitor is asked to try again or call. After sending, a confirmation
+    shows the phone number and a WhatsApp button with the details typed in
+    (both placeholders until the numbers are supplied). Visit requests are
+    saved in a second locked table. Spam is caught by a hidden field. Browser
+    tests use a stand-in for Supabase and Resend, so they never touch real
+    data. Visit times offered: morning, afternoon, evening; up to 10 people.
+  - Step 5 is done (12 December 2026): the home page (welcome, buttons to
+    enquire and book a visit, phone and WhatsApp, what we offer, rooms and
+    daily life highlights) and a "Questions" page with seven draft answers.
+    Every draft answer is marked "to be checked", and facts not yet known
+    are written as "[To be confirmed: ...]". The menu now has eight items.
+  - Step 6 is half done (12 December 2026): search-engine basics. Every
+    page has a title, a short description and its main address; search
+    engines get a sitemap (www.snehabandh.org/sitemap.xml) and a robots
+    file; shared links show the page title and description. Each page
+    already lists its language versions, ready for Marathi.
+  - Test site live (12 December 2026) at snehabandh.vercel.app on
+    Vercel's free plan (team "Snehabandh", project "snehabandh"), with
+    enquiries handled in Mumbai. The secret keys and receiving inbox are
+    entered (Production only), and on 13 December 2026 a test enquiry sent
+    through the live site was saved and its email alert reached the owner's
+    inbox (the test was then deleted). Waiting on the owner: give Vercel's
+    GitHub app access to the repository so each change deploys itself.
+  - Next: the launch. The paid hosting choice is made before launch (see
+    "Hosting" above). Launch also needs control of the snehabandh.org
+    domain. The site address used for search engines is set in
+    `src/content/site.ts` and must change if the domain does. The
+    temporary Supabase access token can be deleted now.
 
 ## Phases
 
@@ -93,7 +157,7 @@ Phases 1 and 2 together are the minimum useful launch.
 |---|---|---|
 | Application | Next.js (TypeScript) with Tailwind CSS | One codebase for the public site and admin, good search visibility, built-in multi-language routing |
 | Database, login, file storage | Supabase (PostgreSQL), Mumbai region | Covers authentication and photo/document storage; keeps resident data in India |
-| Hosting | Vercel | Free tier is enough to start; simple deployments with a preview link for every change |
+| Hosting | Vercel (AWS Amplify in Mumbai as the alternative) | Free plan for trying the site; a paid plan or Amplify before launch (see "Hosting" decision); preview link for every change |
 | Payments | Razorpay | Supports UPI and has NGO pricing |
 | Email | Resend | Simple transactional email; WhatsApp Business API can follow later |
 

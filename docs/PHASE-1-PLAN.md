@@ -1,6 +1,6 @@
 # Phase 1 plan: public site
 
-Status: approved by the owner on 6 December 2026; building not yet started. English only; built so Marathi can be added
+Status: approved by the owner on 6 December 2026; steps 1 to 5 are done and step 6 is half done (search-engine basics built; launch not yet). English only; built so Marathi can be added
 without rework.
 
 ## Decisions
@@ -30,13 +30,15 @@ Every page has the shared header (logo, menu, phone number) and footer
 
 ## Build order
 
-1. Shared menu, footer, and page template; Contact and About (text only).
-2. Rooms and facilities; Life at Snehabandh with gallery.
-3. Database for enquiries (Supabase, Mumbai) and email (Resend).
-4. Enquiry and visit forms with confirmation screen and WhatsApp button.
-5. Home page assembled from the finished parts; FAQ.
+1. Shared menu, footer, and page template; Contact and About (text only). **Done, with placeholder content.**
+2. Rooms and facilities; Life at Snehabandh with gallery. **Done, with placeholder content.**
+3. Database for enquiries (Supabase, Mumbai) and email (Resend). **Done.**
+4. Enquiry and visit forms with confirmation screen and WhatsApp button. **Done.**
+5. Home page assembled from the finished parts; FAQ. **Done, with placeholder content and draft answers.**
 6. Search-engine basics (titles, descriptions, sitemap), then launch on
-   www.snehabandh.org.
+   www.snehabandh.org. **Search-engine basics done; test site live at
+   snehabandh.vercel.app; launch waiting for the domain and the hosting
+   plan choice.**
 
 Until real content arrives, pages use clearly marked placeholder text and
 images, so nothing invented is mistaken for fact.

@@ -7,12 +7,24 @@
   "nav": {
     "skipToContent": "Skip to main content",
     "label": "Main",
-    "home": "Home"
+    "menu": "Menu",
+    "home": "Home",
+    "about": "About us",
+    "rooms": "Rooms",
+    "life": "Daily life",
+    "enquire": "Enquire",
+    "visit": "Book a visit",
+    "faq": "Questions",
+    "contact": "Contact"
   },
   "home": {
     "heading": "A caring home for active seniors",
     "intro": "Snehabandh offers comfortable short and long stays for senior citizens who want to stay active, independent, and among friends.",
-    "notice": "Our full website is being prepared. Room details and enquiries will be available here soon.",
+    "enquire": "Enquire about a stay",
+    "visit": "Book a visit",
+    "talk": "Prefer to talk? Call us or send a WhatsApp message:",
+    "whatsapp": "WhatsApp",
+    "heroPhoto": "Photograph of Snehabandh to be added",
     "offerHeading": "What we offer",
     "offers": [
       {
@@ -27,7 +39,16 @@
         "title": "An active community",
         "body": "Daily activities, outings, and companionship to keep body and mind engaged."
       }
-    ]
+    ],
+    "roomsHeading": "Rooms and facilities",
+    "roomsBody": "Comfortable rooms for short and long stays, with shared spaces for meals, rest and time together.",
+    "roomsLink": "See rooms and prices",
+    "lifeHeading": "Life at Snehabandh",
+    "lifeBody": "Days with routine and company: activities, outings, and people to share them with.",
+    "lifeLink": "See a typical day",
+    "visitHeading": "Come and see us",
+    "visitBody": "The best way to decide is to visit, meet the residents and staff, and look around.",
+    "faqLink": "Read common questions"
   },
   "notFound": {
     "heading": "We could not find that page",
@@ -35,7 +56,291 @@
     "home": "Go to the home page"
   },
   "footer": {
+    "addressHeading": "Address",
+    "linksHeading": "Pages",
+    "linksLabel": "Footer",
+    "registrationHeading": "Registration",
     "registered": "Snehabandh is a registered non-profit organisation.",
     "rights": "All rights reserved."
+  },
+  "header": {
+    "callUs": "Call us:"
+  },
+  "placeholder": {
+    "tag": "Placeholder – real text to come",
+    "toBeAdded": "To be added",
+    "phone": "phone number to be added",
+    "photo": "Photograph to be added",
+    "map": "A map showing where to find us will appear here."
+  },
+  "address": {
+    "lines": [
+      "Mattivade Road, Tal. Karnur, Kagal",
+      "Kolhapur 416216, Maharashtra",
+      "Beyond Kognoli Toll Plaza"
+    ]
+  },
+  "registration": {
+    "number": "Registration number",
+    "eightyG": "80G registration number",
+    "twelveA": "12A registration number"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "Snehabandh is a non-profit organisation that gives active senior citizens a caring place to stay, for a short while or for the long term.",
+    "storyHeading": "Our story",
+    "storyPlaceholder": "The story of Snehabandh will go here: when it began, who started it, and why.",
+    "missionHeading": "Our mission",
+    "missionPlaceholder": "Our mission will go here: what Snehabandh sets out to do for senior citizens and their families.",
+    "teamHeading": "Our team",
+    "teamPlaceholders": [
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      },
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      },
+      {
+        "name": "Name to be added",
+        "role": "Role to be added"
+      }
+    ],
+    "registrationHeading": "Registration and tax details",
+    "registrationIntro": "Snehabandh is a registered non-profit organisation. These details help you check that we are genuine."
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "We are happy to answer your questions about staying at Snehabandh. Call, message, or write to us.",
+    "detailsHeading": "How to get in touch",
+    "phone": "Phone",
+    "phoneHint": "Tap a number to call us.",
+    "whatsapp": "WhatsApp",
+    "whatsappHint": "Tap the number to send us a message.",
+    "email": "Email",
+    "emailHint": "Tap the address to write to us.",
+    "address": "Address",
+    "mapHeading": "Find us on the map",
+    "reachHeading": "How to reach us",
+    "reach": [
+      {
+        "title": "By road",
+        "placeholder": "Directions by road will go here: the nearest main road, landmarks, and bus stops."
+      },
+      {
+        "title": "By rail",
+        "placeholder": "Directions by rail will go here: the nearest railway station and how to travel from there."
+      }
+    ]
+  },
+  "rooms": {
+    "title": "Rooms and facilities",
+    "intro": "Comfortable rooms for short and long stays, with shared spaces to eat, relax, and spend time together.",
+    "typesHeading": "Our rooms",
+    "types": {
+      "room1": {
+        "name": "Room type 1 – name to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      },
+      "room2": {
+        "name": "Room type 2 – name to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      },
+      "room3": {
+        "name": "Room type 3 – name to be added",
+        "description": "A short description of this room will go here: its size, beds, bathroom, and furnishings."
+      }
+    },
+    "fromPerDay": "From, per day",
+    "fromPerMonth": "From, per month",
+    "priceNote": "These are starting prices. The final price depends on the room and the length of stay, and we confirm it when you enquire.",
+    "includedHeading": "What is included",
+    "includedPlaceholder": "The list of what every stay includes will go here: for example meals, housekeeping, and laundry.",
+    "facilitiesHeading": "Shared facilities",
+    "facilities": [
+      {
+        "title": "Dining",
+        "placeholder": "Details about meals and the dining area will go here."
+      },
+      {
+        "title": "Garden",
+        "placeholder": "Details about the garden and outdoor spaces will go here."
+      },
+      {
+        "title": "Medical support",
+        "placeholder": "Details about medical support will go here."
+      }
+    ]
+  },
+  "life": {
+    "title": "Life at Snehabandh",
+    "intro": "What a day looks like, the activities and outings residents enjoy, and photographs of our home.",
+    "routineHeading": "A typical day",
+    "routine": [
+      {
+        "time": "Morning",
+        "placeholder": "The morning routine will go here."
+      },
+      {
+        "time": "Afternoon",
+        "placeholder": "The afternoon routine will go here."
+      },
+      {
+        "time": "Evening",
+        "placeholder": "The evening routine will go here."
+      }
+    ],
+    "activitiesHeading": "Activities and outings",
+    "activitiesPlaceholder": "The list of regular activities and outings will go here.",
+    "galleryHeading": "Photo gallery"
+  },
+  "enquiry": {
+    "consent": "I agree that Snehabandh may contact me by phone or WhatsApp about this enquiry, and may keep these details for that purpose.",
+    "stayFor": {
+      "self": "Myself",
+      "relative": "A parent or relative",
+      "other": "Someone else"
+    },
+    "stayLength": {
+      "short": "Short stay",
+      "long": "Long stay"
+    },
+    "roomNotSure": "Not sure yet"
+  },
+  "enquiryEmail": {
+    "subject": "New stay enquiry from {name}",
+    "intro": "A new stay enquiry has come in through the website.",
+    "name": "Name",
+    "phone": "Phone",
+    "stayFor": "Stay is for",
+    "stayLength": "Length of stay",
+    "preferredDates": "Preferred dates",
+    "roomType": "Room type",
+    "message": "Message",
+    "notGiven": "Not given",
+    "consent": "The visitor agreed to be contacted about this enquiry."
+  },
+  "forms": {
+    "optional": "(optional)",
+    "phoneHint": "If you live outside India, please include the country code.",
+    "errorSummary": "Please check the following:",
+    "failed": "Sorry, we could not send this just now. Please try again in a few minutes. Everything you typed is still here.",
+    "failedCall": "You can also call us:",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "sentCall": "If you would like to speak to us sooner, please call:",
+    "sentWhatsapp": "You can also send us these details on WhatsApp:",
+    "whatsappButton": "Send on WhatsApp",
+    "phoneMissing": "Phone number to be added",
+    "whatsappMissing": "WhatsApp number to be added",
+    "consentShort": "Agreeing to be contacted",
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooShort": "Please enter at least 2 letters.",
+      "tooLong": "This is too long. Please shorten it.",
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example +91 98765 43210.",
+      "choose": "Please choose one of the options.",
+      "consent": "Please tick the box to agree, so that we can contact you about your enquiry.",
+      "dateInvalid": "Please choose a date.",
+      "datePast": "Please choose a date from today onwards.",
+      "dateTooFar": "Please choose a date within the next 12 months.",
+      "visitorsInvalid": "Please enter a number from 1 to 10."
+    }
+  },
+  "enquire": {
+    "title": "Enquire about a stay",
+    "intro": "Tell us a little about the stay you have in mind and we will call you back to talk it through. It only takes a minute.",
+    "laterNote": "We will ask about health needs and emergency contacts later, by phone or when you visit.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "stayFor": "Who is the stay for?",
+    "stayLength": "Is it a short or a long stay?",
+    "stayLengthHints": {
+      "short": "A few days or weeks",
+      "long": "Months or more"
+    },
+    "preferredDates": "When would the stay start?",
+    "preferredDatesHint": "For example: from 10 January, for two weeks.",
+    "roomType": "Which room would you like?",
+    "message": "Anything else we should know?",
+    "submit": "Send enquiry",
+    "sentHeading": "Thank you. We have received your enquiry.",
+    "sentBody": "Our team will call you back on the number you gave us to talk about the stay."
+  },
+  "visit": {
+    "title": "Book a visit",
+    "intro": "Come and see Snehabandh for yourself, meet the residents and staff, and look around. Choose a day and time that suits you and we will call to confirm.",
+    "hoursHeading": "Visiting days and hours",
+    "hoursPlaceholder": "Our visiting days and hours will be listed here.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "date": "Which day would you like to visit?",
+    "dateHint": "We will call to confirm this day, or suggest another.",
+    "timeOfDay": "What time of day suits you?",
+    "times": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "visitors": "How many people will come?",
+    "visitorsHint": "Including yourself, up to 10.",
+    "consent": "I agree that Snehabandh may contact me by phone or WhatsApp about this visit, and may keep these details for that purpose.",
+    "submit": "Request a visit",
+    "sentHeading": "Thank you. We have received your visit request.",
+    "sentBody": "Our team will call you on the number you gave us to confirm the day and time."
+  },
+  "visitEmail": {
+    "subject": "New visit request from {name}",
+    "intro": "A new request to visit has come in through the website.",
+    "name": "Name",
+    "phone": "Phone",
+    "date": "Preferred date",
+    "timeOfDay": "Time of day",
+    "visitors": "Number of visitors",
+    "consent": "The visitor agreed to be contacted about this visit."
+  },
+  "whatsapp": {
+    "enquiry": "Hello Snehabandh, I have just sent a stay enquiry through your website.",
+    "visit": "Hello Snehabandh, I have just asked to visit through your website."
+  },
+  "faq": {
+    "title": "Common questions",
+    "intro": "Answers to the questions families ask most often. If yours is not here, please call or send an enquiry.",
+    "draftTag": "Draft answer – to be checked by Snehabandh",
+    "items": [
+      {
+        "question": "Who can stay at Snehabandh?",
+        "answer": "Snehabandh is for senior citizens who are active and want to live among friends. [To be confirmed: any age limit, and what level of independence or health is needed.]"
+      },
+      {
+        "question": "What is the shortest and longest stay?",
+        "answer": "Both short stays (a few days or weeks) and long stays (months or more) are welcome. [To be confirmed: the minimum and maximum length of stay.]"
+      },
+      {
+        "question": "Are meals included?",
+        "answer": "[To be confirmed: how many meals a day, whether food is vegetarian, and whether special diets can be catered for.]"
+      },
+      {
+        "question": "What medical care is available?",
+        "answer": "[To be confirmed: doctor visits, help with medicines, the nearest hospital, and what happens in an emergency.]"
+      },
+      {
+        "question": "Can family and friends visit?",
+        "answer": "Yes, family and friends are welcome. [To be confirmed: visiting days and hours.] You can also book a visit to see Snehabandh before deciding.",
+        "link": "Book a visit",
+        "path": "/visit"
+      },
+      {
+        "question": "How do I pay?",
+        "answer": "You can pay by UPI, bank transfer or cash, and you receive a receipt for every payment. [To be confirmed: whether an advance or deposit is needed.]"
+      },
+      {
+        "question": "How do I arrange a stay?",
+        "answer": "Send a short enquiry and our team will call you back to talk it through. Health needs and emergency contacts are discussed later, by phone or in person.",
+        "link": "Enquire about a stay",
+        "path": "/enquire"
+      }
+    ]
   }
 }

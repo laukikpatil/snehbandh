@@ -23,10 +23,20 @@ planning new work; update it when a decision changes.
 |---|---|
 | `src/app/[lang]/` | Pages and layouts (every page is under a language) |
 | `src/components/` | Shared interface pieces |
+| `src/content/site.ts` | Site address and the list of pages (menu, footer and sitemap all use it) |
+| `src/content/organisation.ts` | Phone, WhatsApp, email, registration numbers (empty values show as placeholders) |
+| `src/content/rooms.ts` | "From" prices per room type (empty values show as placeholders) |
+| `src/lib/enquiry.ts` | Enquiry rules |
+| `src/lib/enquiries/`, `src/lib/visits/` | Checking, saving and emailing each enquiry or visit request (`submitEnquiry`, `submitVisit`) |
+| `src/lib/forms/`, `src/components/forms/` | Shared form handling and form pieces (fields, error box, confirmation) |
+| `src/lib/email/` | Email text and sending (Resend) |
+| `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |
+| `supabase/migrations/` | Database changes; how they are applied is in `supabase/README.md` |
+| `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
 | `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |
-| `e2e/` | Browser tests (Playwright + axe), run at phone and desktop width |
+| `e2e/` | Browser tests (Playwright + axe), run at phone and desktop width; `e2e/support/` stands in for Supabase and Resend |
 | `src/**/*.test.ts` | Unit tests (Vitest), next to the code they test |
 | `.claude/rules/` | Detailed rules, loaded automatically for matching files |
 
