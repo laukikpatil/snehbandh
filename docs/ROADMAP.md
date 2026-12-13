@@ -128,9 +128,11 @@ them accommodation for short and long stays.
     already lists its language versions, ready for Marathi.
   - Test site live (12 December 2026) at snehabandh.vercel.app on
     Vercel's free plan (team "Snehabandh", project "snehabandh"), with
-    enquiries handled in Mumbai. Waiting on the owner: enter the two secret
-    keys and the receiving inbox in Vercel, then redeploy; connect GitHub to
-    the Vercel account so each change deploys itself.
+    enquiries handled in Mumbai. The secret keys and receiving inbox are
+    entered (Production only), and on 13 December 2026 a test enquiry sent
+    through the live site was saved and its email alert reached the owner's
+    inbox (the test was then deleted). Waiting on the owner: give Vercel's
+    GitHub app access to the repository so each change deploys itself.
   - Next: the launch. The paid hosting choice is made before launch (see
     "Hosting" above). Launch also needs control of the snehabandh.org
     domain. The site address used for search engines is set in
