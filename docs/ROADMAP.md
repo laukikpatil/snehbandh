@@ -88,7 +88,10 @@ them accommodation for short and long stays.
   logo, photographs, and 80G/12A details. The Supabase, Resend and Vercel
   accounts exist.
 
-- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building is under way.
+- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; built and merged (13 December 2026); launch waits on content, the domain and the hosting choice.
+- Phase 2 (staff tools) is drafted in `docs/PHASE-2-PLAN.md` and waits for the
+  owner's approval. Decided so far: Sign in with Google, beds rather than
+  whole rooms, receipts shared as PDF, staff edit all public content.
   - Step 1 is done (6 December 2026): shared menu (with a "Menu" button on
     phones), footer, page template, and the About and Contact pages. The
     address and email are real (from the public listing, confirmed by the
