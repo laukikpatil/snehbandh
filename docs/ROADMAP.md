@@ -178,6 +178,13 @@ them accommodation for short and long stays.
     on the owner: the trust's legal name, PAN and registration number for
     the receipt, confirmation of the "SB" prefix, and whether the
     accountant says stay receipts need GST details.
+  - Step 6 is built (14 December 2026): a "Website" screen where staff
+    change the phone, WhatsApp and email, visiting hours, directions, the
+    home welcome text, story and mission, the questions and answers, team
+    members, and photographs (home page, gallery, each room type, team).
+    Photos are shrunk on the phone before upload and stored in Supabase.
+    Anything not yet filled in keeps showing the placeholder. Phase 2 is
+    fully built and waits for the owner's Google setup and merge.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
 

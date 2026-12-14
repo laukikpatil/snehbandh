@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageTemplate } from "@/components/PageTemplate";
-import { organisation } from "@/content/organisation";
+import { siteContent } from "@/lib/content/publicContent";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
@@ -26,6 +26,7 @@ export default async function EnquirePage({ params }: PageProps<"/[lang]/enquire
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const content = await siteContent();
   const { enquire, enquiry } = dict;
   const rooms = await publicRoomTypes(dict);
 
@@ -53,8 +54,8 @@ export default async function EnquirePage({ params }: PageProps<"/[lang]/enquire
         forms={dict.forms}
         consent={enquiry.consent}
         options={options}
-        phone={organisation.phones[0] ?? null}
-        whatsapp={organisation.whatsapp}
+        phone={content.phones[0] ?? null}
+        whatsapp={content.whatsapp}
       />
     </PageTemplate>
   );

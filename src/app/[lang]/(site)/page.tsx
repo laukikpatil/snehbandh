@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
 import { PageSection } from "@/components/PageTemplate";
 import { PlaceholderImage } from "@/components/Placeholder";
+import { SitePhoto } from "@/components/SitePhoto";
+import { siteContent } from "@/lib/content/publicContent";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
@@ -23,16 +25,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const { home, placeholder } = dict;
+  const content = await siteContent();
+  const intro = content.text.home_intro;
+  const cardPhotos = { rooms: Object.values(content.roomPhotos)[0], life: content.gallery[0] };
 
   return (
     <>
       <section className="grid gap-6 rounded-2xl bg-sand px-6 py-8 sm:px-10 sm:py-12 md:grid-cols-2 md:items-center">
         <div>
-          <p className="mb-3 inline-block rounded bg-white px-2 font-semibold">{placeholder.tag}</p>
+          {intro ? null : <p className="mb-3 inline-block rounded bg-white px-2 font-semibold">{placeholder.tag}</p>}
           <h1 className="text-3xl font-bold leading-tight text-leaf-dark sm:text-5xl">
             {home.heading}
           </h1>
-          <p className="mt-4 text-xl text-ink-soft">{home.intro}</p>
+          <p className="mt-4 whitespace-pre-line text-xl text-ink-soft">{intro ?? home.intro}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={`/${lang}/enquire`}>{home.enquire}</ButtonLink>
             <ButtonLink href={`/${lang}/visit`} variant="secondary">
@@ -41,7 +46,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
           <HomeContact dict={dict} />
         </div>
-        <PlaceholderImage text={home.heroPhoto} className="h-56 bg-white sm:h-80" />
+        {content.homePhoto ? (
+          <SitePhoto photo={content.homePhoto} className="h-56 sm:h-80" priority />
+        ) : (
+          <PlaceholderImage text={home.heroPhoto} className="h-56 bg-white sm:h-80" />
+        )}
       </section>
 
       <PageSection id="offer" heading={home.offerHeading}>
@@ -61,7 +70,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           { id: "life", heading: home.lifeHeading, body: home.lifeBody, link: home.lifeLink },
         ].map((part) => (
           <section key={part.id} aria-labelledby={`${part.id}-heading`} className="rounded-xl bg-white p-5">
-            <PlaceholderImage text={placeholder.photo} className="h-48" />
+            {cardPhotos[part.id as keyof typeof cardPhotos] ? (
+              <SitePhoto photo={cardPhotos[part.id as keyof typeof cardPhotos]!} className="h-48" />
+            ) : (
+              <PlaceholderImage text={placeholder.photo} className="h-48" />
+            )}
             <h2 id={`${part.id}-heading`} className="mt-4 text-2xl font-bold text-leaf-dark">
               {part.heading}
             </h2>

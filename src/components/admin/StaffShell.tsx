@@ -8,7 +8,7 @@ type Props = {
   lang: string;
   dict: Dictionary["admin"];
   staff: StaffMember;
-  current: "today" | "inbox" | "bookings" | "calendar" | "payments" | "rooms" | "staff" | "changes";
+  current: "today" | "inbox" | "bookings" | "calendar" | "payments" | "rooms" | "website" | "staff" | "changes";
   children: ReactNode;
 };
 
@@ -21,6 +21,7 @@ export function StaffShell({ lang, dict, staff, current, children }: Props) {
     { key: "calendar", href: `/${lang}/admin/calendar`, label: dict.nav.calendar },
     { key: "payments", href: `/${lang}/admin/payments`, label: dict.nav.payments },
     { key: "rooms", href: `/${lang}/admin/rooms`, label: dict.nav.rooms },
+    { key: "website", href: `/${lang}/admin/website`, label: dict.nav.website },
     ...(canManageStaff(staff.role)
       ? [
           { key: "staff", href: `/${lang}/admin/staff`, label: dict.nav.staff },

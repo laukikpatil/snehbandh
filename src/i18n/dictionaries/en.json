@@ -132,7 +132,9 @@
         "title": "By rail",
         "placeholder": "Directions by rail will go here: the nearest railway station and how to travel from there."
       }
-    ]
+    ],
+    "visitingHours": "Visiting hours",
+    "visitingHoursHint": "Please call before you come."
   },
   "rooms": {
     "title": "Rooms and facilities",
@@ -358,7 +360,8 @@
       "inbox": "Inbox",
       "bookings": "Bookings",
       "calendar": "Calendar",
-      "payments": "Payments"
+      "payments": "Payments",
+      "website": "Website"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -382,10 +385,6 @@
       "heading": "Today",
       "greeting": "Namaste, {name}.",
       "intro": "This is where each day starts: who arrives, who leaves, and what is waiting in the inbox.",
-      "comingHeading": "Coming next",
-      "coming": [
-        "Editing the website's text and photographs"
-      ],
       "manageStaff": "Manage staff",
       "readChanges": "Read the change log",
       "manageRooms": "Rooms and beds",
@@ -470,7 +469,11 @@
         "enquiries": "enquiry",
         "visit_requests": "visit request",
         "bookings": "booking",
-        "payments": "payment"
+        "payments": "payment",
+        "site_text": "website text",
+        "faq_items": "question",
+        "team_members": "team member",
+        "photos": "photo"
       },
       "fields": {
         "name": "Name",
@@ -502,7 +505,16 @@
         "receipt_number": "Receipt no.",
         "payments.status": "Status",
         "cancel_reason": "Reason for cancelling",
-        "booking_id": "Booking"
+        "booking_id": "Booking",
+        "key": "Part",
+        "value": "Text",
+        "question": "Question",
+        "answer": "Answer",
+        "faq_items.active": "On the website",
+        "team_members.active": "On the website",
+        "photos.active": "On the website",
+        "alt_text": "Description",
+        "place": "Where"
       },
       "values": {
         "role": {
@@ -559,6 +571,36 @@
         "payments.status": {
           "issued": "Issued",
           "cancelled": "Cancelled"
+        },
+        "key": {
+          "phone_main": "Main phone number",
+          "phone_other": "Second phone number",
+          "whatsapp": "WhatsApp number",
+          "email": "Email address",
+          "visiting_hours": "Visiting hours",
+          "directions_road": "Directions by road",
+          "directions_rail": "Directions by rail",
+          "home_intro": "Welcome text on the home page",
+          "about_story": "Our story",
+          "about_mission": "Our mission"
+        },
+        "faq_items.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "team_members.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "photos.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "place": {
+          "home": "Home page",
+          "gallery": "Gallery",
+          "room": "Room type",
+          "team": "Team member"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -583,7 +625,10 @@
       "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example 98765 43210.",
       "amountInvalid": "Please enter whole rupees from 1 to 10,00,000, using numbers only, for example 12,500.",
       "paidInFuture": "The payment date cannot be after today.",
-      "reasonTooShort": "Please write at least 3 letters."
+      "reasonTooShort": "Please write at least 3 letters.",
+      "textTooShort": "Please write at least 3 letters.",
+      "photoMissing": "Please choose a photograph.",
+      "photoNotImage": "That file is not a photograph that can be used. Please choose a JPEG or PNG photo from your phone or computer."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -923,6 +968,159 @@
       "notDonation": "This is a receipt for accommodation. It is not a donation receipt and carries no tax benefit under section 80G.",
       "signatory": "Authorised signatory",
       "cancelled": "CANCELLED"
+    },
+    "website": {
+      "heading": "Website",
+      "intro": "Change what visitors see on the website. Changes show on the website straight away.",
+      "sections": {
+        "contact": {
+          "title": "Contact details",
+          "body": "Phone numbers, WhatsApp, email, visiting hours and directions."
+        },
+        "text": {
+          "title": "Home and About text",
+          "body": "The welcome on the home page, our story and our mission."
+        },
+        "questions": {
+          "title": "Questions and answers",
+          "body": "The Common questions page."
+        },
+        "team": {
+          "title": "Our team",
+          "body": "Names, roles and photographs on the About page."
+        },
+        "photos": {
+          "title": "Photographs",
+          "body": "Photos for the home page, the gallery and each room type."
+        }
+      },
+      "back": "Back to Website",
+      "viewPage": "See this page on the website",
+      "optional": "(optional)",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved. The website now shows the change.",
+      "blankHint": "Leave a field blank to show \"To be added\" on the website.",
+      "results": {
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again.",
+        "notFound": "This could not be found. It may have been changed by someone else."
+      },
+      "fields": {
+        "phone_main": {
+          "label": "Main phone number",
+          "hint": "For example 98765 43210. India's code +91 is added for you."
+        },
+        "phone_other": {
+          "label": "Second phone number",
+          "hint": "Shown under the main number on the Contact page."
+        },
+        "whatsapp": {
+          "label": "WhatsApp number",
+          "hint": "The number families can message on WhatsApp."
+        },
+        "email": {
+          "label": "Email address",
+          "hint": "For example info@snehabandh.org."
+        },
+        "visiting_hours": {
+          "label": "Visiting hours",
+          "hint": "For example: Every day, 10 am to 6 pm."
+        },
+        "directions_road": {
+          "label": "Directions by road",
+          "hint": "Landmarks, the nearest bus stop, and where to turn. Leave an empty line to start a new paragraph."
+        },
+        "directions_rail": {
+          "label": "Directions by rail",
+          "hint": "The nearest station and how to travel from there."
+        },
+        "home_intro": {
+          "label": "Welcome text on the home page",
+          "hint": "One or two sentences under the main heading."
+        },
+        "about_story": {
+          "label": "Our story",
+          "hint": "When Snehabandh began, who started it, and why. Leave an empty line to start a new paragraph."
+        },
+        "about_mission": {
+          "label": "Our mission",
+          "hint": "What Snehabandh sets out to do for senior citizens and their families."
+        }
+      },
+      "questions": {
+        "heading": "Questions and answers",
+        "intro": "These appear on the Common questions page, in the order of their position numbers.",
+        "add": "Add a question",
+        "none": "No questions yet. The website is showing the draft answers, marked as drafts.",
+        "startFromDrafts": "Start from the draft answers",
+        "startHint": "Copies the draft questions and answers here so you can correct them. They then show on the website without the \"draft\" mark.",
+        "starting": "Copying…",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change the question: {name}",
+        "newHeading": "Add a question",
+        "editHeading": "Change a question",
+        "question": "Question",
+        "answer": "Answer",
+        "answerHint": "Leave an empty line to start a new paragraph.",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this question without deleting it.",
+        "save": "Save question"
+      },
+      "team": {
+        "heading": "Our team",
+        "intro": "Team members appear on the About page, in the order of their position numbers.",
+        "add": "Add a team member",
+        "none": "No team members yet. The website is showing placeholders.",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change {name}",
+        "newHeading": "Add a team member",
+        "editHeading": "Change a team member",
+        "name": "Name",
+        "role": "Role",
+        "roleHint": "For example Founder, Manager or Nurse.",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this person without deleting them.",
+        "save": "Save team member",
+        "photoHeading": "Photograph",
+        "noPhoto": "No photograph yet.",
+        "photoAlt": "Photograph of {name}"
+      },
+      "photos": {
+        "heading": "Photographs",
+        "intro": "Add photographs for the home page, the gallery and each room type. Photos show in order of their position numbers; where there is room for only one, the lowest number shows.",
+        "uploadHeading": "Add a photograph",
+        "file": "Photograph",
+        "fileHint": "Choose a photo from your phone or computer. Large photos are made smaller before they are sent.",
+        "altText": "Describe the photo",
+        "altTextHint": "For people who cannot see it, for example \"Residents playing carrom in the hall\".",
+        "where": "Where should it appear?",
+        "places": {
+          "home": "Top of the home page",
+          "gallery": "Photo gallery (Daily life page)",
+          "room": "Room type: {name}",
+          "team": "Team member: {name}"
+        },
+        "upload": "Add photograph",
+        "uploading": "Sending the photograph…",
+        "uploaded": "Photograph added. It now shows on the website.",
+        "none": "No photographs yet. The website is showing photo placeholders.",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change the photo: {name}",
+        "editHeading": "Change a photograph",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this photo without deleting it.",
+        "save": "Save photograph"
+      }
     }
   }
 }

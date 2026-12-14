@@ -11,11 +11,13 @@
 // - staff reading and handling enquiries, visits and notes (stand-in-inbox.mjs)
 // - bookings, check-in and check-out, free beds (stand-in-bookings.mjs)
 // - payments and receipts (stand-in-payments.mjs)
+// - website text, questions, team, photos and photo files (stand-in-content.mjs)
 // A request mentioning "Service Down" is refused, to test the failure screen.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { handleAuth } from "./stand-in-auth.mjs";
 import { handleBookings } from "./stand-in-bookings.mjs";
+import { handleContent } from "./stand-in-content.mjs";
 import { handleInbox } from "./stand-in-inbox.mjs";
 import { handlePayments } from "./stand-in-payments.mjs";
 import { handleRooms } from "./stand-in-rooms.mjs";
@@ -24,9 +26,11 @@ const port = Number(process.env.PORT ?? 3199);
 const records = [];
 
 createServer((request, response) => {
-  let body = "";
-  request.on("data", (chunk) => (body += chunk));
+  const chunks = [];
+  request.on("data", (chunk) => chunks.push(chunk));
   request.on("end", () => {
+    const raw = Buffer.concat(chunks);
+    const body = raw.toString("utf8");
     const reply = (status, data) => {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(data === undefined ? undefined : JSON.stringify(data));
@@ -41,16 +45,17 @@ createServer((request, response) => {
     };
     const { method, url = "" } = request;
     if (method === "GET" && url === "/health") return reply(200, { ok: true });
-    const req = { method, url, body, headers: request.headers };
+    const req = { method, url, body, raw, headers: request.headers };
     if (handleAuth(req, reply, redirect, html) !== false) return;
     if (handleRooms(req, reply) !== false) return;
-    const send = (status, headers) => {
+    const send = (status, headers, data) => {
       response.writeHead(status, headers);
-      response.end();
+      response.end(data);
     };
     if (handleInbox(req, reply, send, records) !== false) return;
     if (handleBookings(req, reply) !== false) return;
     if (handlePayments(req, reply) !== false) return;
+    if (handleContent(req, reply, send) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });
 

@@ -1,18 +1,18 @@
 import { CallLink } from "@/components/forms/CallLink";
 import { Missing } from "@/components/Placeholder";
-import { organisation } from "@/content/organisation";
+import { siteContent } from "@/lib/content/publicContent";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { whatsappHref } from "@/lib/contactLinks";
 
 /** "Prefer to talk?" line with the phone and WhatsApp numbers, or marked placeholders. */
-export function HomeContact({ dict }: { dict: Dictionary }) {
+export async function HomeContact({ dict }: { dict: Dictionary }) {
   const { home, forms } = dict;
-  const whatsapp = organisation.whatsapp;
+  const { phones, whatsapp } = await siteContent();
   return (
     <div className="mt-6">
       <p>{home.talk}</p>
       <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <CallLink phone={organisation.phones[0] ?? null} missingText={forms.phoneMissing} />
+        <CallLink phone={phones[0] ?? null} missingText={forms.phoneMissing} />
         {whatsapp ? (
           <a
             href={whatsappHref(whatsapp)}

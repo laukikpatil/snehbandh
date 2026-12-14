@@ -7,8 +7,9 @@ import {
   PlaceholderBlock,
   PlaceholderImage,
 } from "@/components/Placeholder";
-import { organisation } from "@/content/organisation";
+import { Paragraphs } from "@/components/Paragraphs";
 import { isLocale } from "@/i18n/config";
+import { siteContent } from "@/lib/content/publicContent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { mailHref, telHref, whatsappHref } from "@/lib/contactLinks";
@@ -36,7 +37,8 @@ export default async function ContactPage({
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const { contact, placeholder } = dict;
-  const { phones, whatsapp, email } = organisation;
+  const { phones, whatsapp, email, text } = await siteContent();
+  const directions = [text.directions_road, text.directions_rail];
   const missing = <Missing text={placeholder.toBeAdded} />;
 
   return (
@@ -76,6 +78,9 @@ export default async function ContactPage({
               missing
             )}
           </ContactCard>
+          <ContactCard title={contact.visitingHours} hint={contact.visitingHoursHint}>
+            {text.visiting_hours ? <p>{text.visiting_hours}</p> : missing}
+          </ContactCard>
           <ContactCard title={contact.address}>
             <address className="not-italic">
               <p className="font-semibold">{dict.site.name}</p>
@@ -93,14 +98,21 @@ export default async function ContactPage({
 
       <PageSection id="reach" heading={contact.reachHeading}>
         <div className="grid gap-4 sm:grid-cols-2">
-          {contact.reach.map((way) => (
-            <div key={way.title}>
-              <h3 className="mb-2 text-xl font-semibold text-leaf">{way.title}</h3>
-              <PlaceholderBlock tag={placeholder.tag}>
-                <p>{way.placeholder}</p>
-              </PlaceholderBlock>
-            </div>
-          ))}
+          {contact.reach.map((way, index) => {
+            const given = directions[index];
+            return (
+              <div key={way.title}>
+                <h3 className="mb-2 text-xl font-semibold text-leaf">{way.title}</h3>
+                {given ? (
+                  <Paragraphs text={given} />
+                ) : (
+                  <PlaceholderBlock tag={placeholder.tag}>
+                    <p>{way.placeholder}</p>
+                  </PlaceholderBlock>
+                )}
+              </div>
+            );
+          })}
         </div>
       </PageSection>
     </PageTemplate>

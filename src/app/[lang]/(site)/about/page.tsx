@@ -7,7 +7,10 @@ import {
   PlaceholderImage,
 } from "@/components/Placeholder";
 import { organisation } from "@/content/organisation";
+import { Paragraphs } from "@/components/Paragraphs";
+import { SitePhoto } from "@/components/SitePhoto";
 import { isLocale } from "@/i18n/config";
+import { siteContent } from "@/lib/content/publicContent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,6 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { about, placeholder, registration } = await getDictionary(lang);
+  const { text, team } = await siteContent();
   const numbers = [
     [registration.number, organisation.registrationNumber],
     [registration.eightyG, organisation.eightyG],
@@ -37,31 +41,55 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   return (
     <PageTemplate title={about.title} intro={about.intro}>
       <PageSection id="story" heading={about.storyHeading}>
-        <PlaceholderBlock tag={placeholder.tag}>
-          <p>{about.storyPlaceholder}</p>
-        </PlaceholderBlock>
+        {text.about_story ? (
+          <Paragraphs text={text.about_story} className="max-w-2xl text-lg" />
+        ) : (
+          <PlaceholderBlock tag={placeholder.tag}>
+            <p>{about.storyPlaceholder}</p>
+          </PlaceholderBlock>
+        )}
       </PageSection>
 
       <PageSection id="mission" heading={about.missionHeading}>
-        <PlaceholderBlock tag={placeholder.tag}>
-          <p>{about.missionPlaceholder}</p>
-        </PlaceholderBlock>
+        {text.about_mission ? (
+          <Paragraphs text={text.about_mission} className="max-w-2xl text-lg" />
+        ) : (
+          <PlaceholderBlock tag={placeholder.tag}>
+            <p>{about.missionPlaceholder}</p>
+          </PlaceholderBlock>
+        )}
       </PageSection>
 
       <PageSection id="team" heading={about.teamHeading}>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {about.teamPlaceholders.map((member, index) => (
-            <li key={index}>
-              <PlaceholderBlock tag={placeholder.tag}>
-                <PlaceholderImage text={placeholder.photo} className="h-40" />
-                <h3 className="mt-3 text-xl font-semibold text-leaf">
-                  {member.name}
-                </h3>
+        {team ? (
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {team.map((member) => (
+              <li key={member.id} className="rounded-xl border border-sand bg-white p-4">
+                {member.photo ? (
+                  <SitePhoto photo={member.photo} className="h-56" />
+                ) : (
+                  <PlaceholderImage text={placeholder.photo} className="h-40" />
+                )}
+                <h3 className="mt-3 text-xl font-semibold text-leaf">{member.name}</h3>
                 <p className="text-ink-soft">{member.role}</p>
-              </PlaceholderBlock>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {about.teamPlaceholders.map((member, index) => (
+              <li key={index}>
+                <PlaceholderBlock tag={placeholder.tag}>
+                  <PlaceholderImage text={placeholder.photo} className="h-40" />
+                  <h3 className="mt-3 text-xl font-semibold text-leaf">
+                    {member.name}
+                  </h3>
+                  <p className="text-ink-soft">{member.role}</p>
+                </PlaceholderBlock>
+              </li>
+            ))}
+          </ul>
+        )}
       </PageSection>
 
       <PageSection id="registration" heading={about.registrationHeading}>

@@ -67,16 +67,6 @@ async function Today({ lang, dict }: { lang: string; dict: Dictionary["admin"] }
           {text.openInbox}
         </Link>
       </section>
-      <section aria-labelledby="coming-heading" className="mt-8 rounded-2xl bg-sand p-6">
-        <h2 id="coming-heading" className="text-2xl font-bold text-leaf-dark">
-          {text.comingHeading}
-        </h2>
-        <ul className="mt-3 list-disc space-y-1 pl-6 text-lg">
-          {text.coming.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
       <ul className="mt-6 space-y-1">
         <li>
           <Link href={`/${lang}/admin/rooms`} className={link}>

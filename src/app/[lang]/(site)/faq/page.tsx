@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTemplate } from "@/components/PageTemplate";
 import { PlaceholderBlock } from "@/components/Placeholder";
+import { Paragraphs } from "@/components/Paragraphs";
 import { isLocale } from "@/i18n/config";
+import { siteContent } from "@/lib/content/publicContent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,7 +26,11 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { faq } = await getDictionary(lang);
-  const items: Item[] = faq.items;
+  const { faq: saved } = await siteContent();
+  // Until staff add their own questions, the draft answers are shown, marked as drafts.
+  const items: (Item & { checked?: boolean })[] = saved
+    ? saved.map((q) => ({ question: q.question, answer: q.answer, checked: true }))
+    : faq.items;
 
   // Each question opens and closes on its own (no script needed), so the
   // page stays short and a visitor can open only what they care about.
@@ -40,17 +46,21 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
               </span>
             </summary>
             <div className="px-5 pb-5">
-              <PlaceholderBlock tag={faq.draftTag}>
-                <p>{item.answer}</p>
-                {item.link && item.path ? (
-                  <Link
-                    href={`/${lang}${item.path}`}
-                    className="mt-2 inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4"
-                  >
-                    {item.link}
-                  </Link>
-                ) : null}
-              </PlaceholderBlock>
+              {item.checked ? (
+                <Paragraphs text={item.answer} className="text-lg" />
+              ) : (
+                <PlaceholderBlock tag={faq.draftTag}>
+                  <p>{item.answer}</p>
+                  {item.link && item.path ? (
+                    <Link
+                      href={`/${lang}${item.path}`}
+                      className="mt-2 inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4"
+                    >
+                      {item.link}
+                    </Link>
+                  ) : null}
+                </PlaceholderBlock>
+              )}
             </div>
           </details>
         ))}

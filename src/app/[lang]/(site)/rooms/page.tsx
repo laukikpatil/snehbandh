@@ -7,7 +7,9 @@ import {
   PlaceholderBlock,
   PlaceholderImage,
 } from "@/components/Placeholder";
+import { SitePhoto } from "@/components/SitePhoto";
 import { isLocale } from "@/i18n/config";
+import { siteContent } from "@/lib/content/publicContent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { publicRoomTypes, type PublicRoomType } from "@/lib/rooms/publicRoomTypes";
 import { pageMetadata } from "@/lib/seo";
@@ -31,7 +33,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const { rooms, placeholder } = dict;
-  const roomTypes = await publicRoomTypes(dict);
+  const [roomTypes, { roomPhotos }] = await Promise.all([publicRoomTypes(dict), siteContent()]);
   const price = (amount: number | null) =>
     amount === null ? <Missing text={placeholder.toBeAdded} /> : formatRupees(amount);
 
@@ -42,7 +44,11 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
           {roomTypes.map((room) => (
             <li key={room.id}>
               <RoomCard room={room} tag={placeholder.tag}>
-                <PlaceholderImage text={placeholder.photo} className="h-40" />
+                {roomPhotos[room.id] ? (
+                  <SitePhoto photo={roomPhotos[room.id]} className="h-48" />
+                ) : (
+                  <PlaceholderImage text={placeholder.photo} className="h-40" />
+                )}
                 <h3 className="mt-3 text-xl font-semibold text-leaf">{room.name}</h3>
                 {room.description ? <p className="text-ink-soft">{room.description}</p> : null}
                 <dl className="mt-3 border-t border-sand pt-3">

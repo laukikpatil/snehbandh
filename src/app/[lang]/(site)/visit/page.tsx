@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageTemplate } from "@/components/PageTemplate";
 import { PlaceholderBlock } from "@/components/Placeholder";
-import { organisation } from "@/content/organisation";
+import { siteContent } from "@/lib/content/publicContent";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
@@ -26,6 +26,7 @@ export default async function VisitPage({ params }: PageProps<"/[lang]/visit">) 
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const content = await siteContent();
   const { visit } = dict;
 
   return (
@@ -44,8 +45,8 @@ export default async function VisitPage({ params }: PageProps<"/[lang]/visit">) 
         forms={dict.forms}
         times={timeOfDayOptions.map((value) => ({ value, label: visit.times[value] }))}
         maxVisitors={MAX_VISITORS}
-        phone={organisation.phones[0] ?? null}
-        whatsapp={organisation.whatsapp}
+        phone={content.phones[0] ?? null}
+        whatsapp={content.whatsapp}
       />
     </PageTemplate>
   );

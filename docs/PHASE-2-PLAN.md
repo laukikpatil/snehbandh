@@ -1,6 +1,6 @@
 # Phase 2 plan: staff tools
 
-Status: approved by the owner on 13 December 2026; steps 1 to 5 built, waiting for the owner's Google setup. English
+Status: approved by the owner on 13 December 2026; steps 1 to 6 built, waiting for the owner's Google setup. English
 only for staff screens; public content stays ready for Marathi.
 
 Phase 2 gives up to 10 staff members simple, phone-friendly screens to run

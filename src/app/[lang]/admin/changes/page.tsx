@@ -8,6 +8,7 @@ import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
 import { listBookings } from "@/lib/bookings/bookingData";
 import { listRecentPayments } from "@/lib/payments/paymentData";
+import { listFaq, listPhotos, listTeam, listTextIds } from "@/lib/content/contentData";
 import { listEnquiries, listVisits } from "@/lib/inbox/inboxData";
 import { listRooms, listRoomTypes } from "@/lib/rooms/roomData";
 import { listChanges, listStaff } from "@/lib/staff/staffData";
@@ -34,7 +35,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
       </StaffShell>
     );
   }
-  const [rows, staff, types, rooms, enquiries, visits, bookings, payments] = await Promise.all([
+  const [rows, staff, types, rooms, enquiries, visits, bookings, payments, texts, faq, team, photos] = await Promise.all([
     listChanges(),
     listStaff(),
     listRoomTypes(),
@@ -43,7 +44,12 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     listVisits(false),
     listBookings("2000-01-01", "2100-01-01"),
     listRecentPayments("2000-01-01"),
+    listTextIds(),
+    listFaq(),
+    listTeam(),
+    listPhotos(),
   ]);
+  const textLabels: Record<string, string> = text.values.key;
   const roomName = (label: string) => text.roomName.replace("{label}", label);
   const typeNames = Object.fromEntries(types.map((t) => [t.id, t.name]));
   const roomNames = Object.fromEntries(rooms.map((r) => [r.id, roomName(r.label)]));
@@ -58,6 +64,10 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     ...Object.fromEntries([...enquiries, ...visits].map((item) => [item.id, item.name])),
     ...Object.fromEntries(bookings.map((b) => [b.id, b.guest_name])),
     ...Object.fromEntries(payments.map((p) => [p.id, p.receipt_number])),
+    ...Object.fromEntries(texts.map((t) => [t.id, textLabels[t.key] ?? t.key])),
+    ...Object.fromEntries(faq.map((q) => [q.id, q.question])),
+    ...Object.fromEntries(team.map((m) => [m.id, m.name])),
+    ...Object.fromEntries(photos.map((p) => [p.id, p.alt_text])),
   };
   const bookingNames = Object.fromEntries(bookings.map((b) => [b.id, b.guest_name]));
   const wording = {
