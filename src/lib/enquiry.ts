@@ -18,7 +18,8 @@ export type EnquiryErrorCode =
   | "choose"
   | "consent";
 
-const roomChoices: readonly string[] = [...roomTypes.map((room) => room.id), NOT_SURE];
+/** The placeholder room types, used until staff add real ones. */
+const placeholderRoomIds: readonly string[] = roomTypes.map((room) => room.id);
 
 /** 10 to 15 digits, allowing spaces, dashes, brackets and a leading +. Fits Indian and overseas numbers. */
 function isPhone(value: string): boolean {
@@ -45,31 +46,35 @@ export const nameField = z
   .max(100, "tooLong");
 export const phoneField = z.string("required").trim().min(1, "required").refine(isPhone, "phoneInvalid");
 
-const schema = z.object({
-  name: nameField,
-  phone: phoneField,
-  stayFor: z.enum(stayForOptions, "choose"),
-  stayLength: z.enum(stayLengthOptions, "choose"),
-  preferredDates: optionalText(200),
-  roomType: z
-    .string()
-    .optional()
-    .transform((value) => value || NOT_SURE)
-    .refine((value) => roomChoices.includes(value), "choose"),
-  message: optionalText(1000),
-  consent: z.literal(true, "consent"),
-});
+const schemaFor = (roomIds: readonly string[]) =>
+  z.object({
+    name: nameField,
+    phone: phoneField,
+    stayFor: z.enum(stayForOptions, "choose"),
+    stayLength: z.enum(stayLengthOptions, "choose"),
+    preferredDates: optionalText(200),
+    roomType: z
+      .string()
+      .optional()
+      .transform((value) => value || NOT_SURE)
+      .refine((value) => value === NOT_SURE || roomIds.includes(value), "choose"),
+    message: optionalText(1000),
+    consent: z.literal(true, "consent"),
+  });
 
-export type Enquiry = z.output<typeof schema>;
+export type Enquiry = z.output<ReturnType<typeof schemaFor>>;
 export type EnquiryField = keyof Enquiry;
 
 export type EnquiryResult =
   | { ok: true; enquiry: Enquiry }
   | { ok: false; errors: Partial<Record<EnquiryField, EnquiryErrorCode>> };
 
-/** Checks an enquiry. On failure, gives the first problem with each field. */
-export function parseEnquiry(input: unknown): EnquiryResult {
-  const result = schema.safeParse(input);
+/**
+ * Checks an enquiry against the room types visitors can choose from. On
+ * failure, gives the first problem with each field.
+ */
+export function parseEnquiry(input: unknown, roomIds: readonly string[] = placeholderRoomIds): EnquiryResult {
+  const result = schemaFor(roomIds).safeParse(input);
   if (result.success) return { ok: true, enquiry: result.data };
 
   const errors: Partial<Record<EnquiryField, EnquiryErrorCode>> = {};

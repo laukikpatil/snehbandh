@@ -88,7 +88,7 @@ them accommodation for short and long stays.
   logo, photographs, and 80G/12A details. The Supabase, Resend and Vercel
   accounts exist.
 
-- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; building is under way.
+- Phase 1 is planned in `docs/PHASE-1-PLAN.md` and approved; built and merged (13 December 2026); launch waits on content, the domain and the hosting choice.
   - Step 1 is done (6 December 2026): shared menu (with a "Menu" button on
     phones), footer, page template, and the About and Contact pages. The
     address and email are real (from the public listing, confirmed by the
@@ -138,6 +138,65 @@ them accommodation for short and long stays.
     domain. The site address used for search engines is set in
     `src/content/site.ts` and must change if the domain does. The
     temporary Supabase access token can be deleted now.
+- Phase 2 (staff tools) is planned in `docs/PHASE-2-PLAN.md` and approved
+  (13 December 2026).
+  - Step 1 is built (13 December 2026): staff sign in with Google at
+    /en/admin; only people on the staff list get in (Supabase refuses any
+    other account before it is created). Super admins add staff, change
+    roles and remove access on the "Staff" screen, and read every change on
+    the "Change log" screen. The database enforces all of this, and the
+    rules are tested. Waiting on the owner: the Google setup and the first
+    super admin's Gmail address.
+  - Step 2 is built (14 December 2026): the "Rooms" staff screen lists room
+    types with their "from" prices, and each room with its beds (A, B, C…).
+    Super admins add and change room types and rooms; anyone on the staff
+    can mark a room as under maintenance. The public Rooms page and the
+    enquiry form show the room types staff entered (the placeholders until
+    there are any). Nothing is ever deleted, only taken out of use, and
+    every change is in the change log.
+  - Step 3 is built (14 December 2026): the "Inbox" staff screen lists stay
+    enquiries and visit requests that need attention, with one-tap Call and
+    WhatsApp buttons. Staff add notes (kept, never edited) and mark what
+    happened: an enquiry is reviewed, approved or declined (with an optional
+    private reason); a visit is confirmed, visited or cancelled. "Today"
+    shows how many new ones are waiting. Status changes are in the change
+    log without the visitor's personal details.
+  - Step 4 is built (14 December 2026): from an approved enquiry (or on its
+    own), staff choose the dates, pick from the beds that are free for every
+    night, and save a booking. Each booking has Call, WhatsApp, Check in,
+    Check out and Cancel buttons; checking out early frees the bed from that
+    night. The "Calendar" shows every bed night by night, and "Today" shows
+    arrivals, departures, guests staying tonight and beds free tonight. The
+    database itself refuses two bookings for the same bed on the same night.
+  - Step 5 is built (14 December 2026): on a booking, staff choose "Record a
+    payment" (amount, UPI, bank transfer or cash, reference, date, payer)
+    and the database issues the next receipt number for the financial year,
+    e.g. SB/2026-27/0001. The receipt opens ready to "Save as PDF or print"
+    and share on WhatsApp. Receipts are never edited; a super admin cancels
+    a wrong one with a reason and staff record it again. The "Payments"
+    screen lists recent receipts and the total received this month. Waiting
+    on the owner: the trust's legal name, PAN and registration number for
+    the receipt, confirmation of the "SB" prefix, and whether the
+    accountant says stay receipts need GST details.
+  - Step 6 is built (14 December 2026): a "Website" screen where staff
+    change the phone, WhatsApp and email, visiting hours, directions, the
+    home welcome text, story and mission, the questions and answers, team
+    members, and photographs (home page, gallery, each room type, team).
+    Photos are shrunk on the phone before upload and stored in Supabase.
+    Anything not yet filled in keeps showing the placeholder. Phase 2 is
+    fully built and waits for the owner's Google setup and merge.
+  - Review of phase 2 (14 December 2026), with the owner's decisions: a
+    bed or room with a guest booked cannot be taken out of use or put under
+    maintenance; a guest is checked in only from their arrival day; no
+    payment is recorded for a cancelled booking; a receipt keeps the stay it
+    was issued for; impossible dates are refused with a plain message.
+  - Decided so far: Sign in with Google, beds rather than whole rooms,
+    receipts shared as PDF, staff edit all public content.
+- Phase 3 (residents and money) is drafted in `docs/PHASE-3-PLAN.md` and waits
+  for the owner's approval. Decided: resident records with contacts, health
+  notes and consent (no ID copies); a care staff role for health notes;
+  Razorpay payment links for stays; Marathi drafted by Claude and checked by
+  a volunteer.
 
 ## Phases
 

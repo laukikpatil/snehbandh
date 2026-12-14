@@ -10,6 +10,10 @@ export type Organisation = {
   /** WhatsApp number with country code, e.g. "+91 98765 43210". */
   whatsapp: string | null;
   email: string | null;
+  /** The trust's legal name, as printed on receipts. */
+  legalName: string | null;
+  /** The trust's PAN, as printed on receipts. */
+  pan: string | null;
   /** Trust or society registration number. */
   registrationNumber: string | null;
   /** 80G registration number (tax benefit for donors). */
@@ -23,6 +27,8 @@ export const organisation: Organisation = {
   phones: [],
   whatsapp: null,
   email: "info@snehabandh.org",
+  legalName: null,
+  pan: null,
   registrationNumber: null,
   eightyG: null,
   twelveA: null,

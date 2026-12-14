@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { organisation } from "@/content/organisation";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { telHref } from "@/lib/contactLinks";
+import { siteContent } from "@/lib/content/publicContent";
 import { getNavItems } from "./navItems";
 import { SiteNav } from "./SiteNav";
 
-export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const phone = organisation.phones[0];
+export async function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const phone = (await siteContent()).phones[0];
   return (
     <header className="border-b-4 border-saffron bg-white">
       <div className="bg-leaf-dark text-white">

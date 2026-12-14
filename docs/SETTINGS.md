@@ -41,6 +41,7 @@ is still kept once the database is in place.
 |---|---|---|
 | `SUPABASE_URL` | `https://hbpofutiimxwgwtuugzw.supabase.co` | No |
 | `SUPABASE_SECRET_KEY` | The project's secret key (starts with `sb_secret_`), from Project Settings → API Keys | Yes |
+| `SUPABASE_PUBLISHABLE_KEY` | The project's publishable key (starts with `sb_publishable_`), same page. Used for staff sign-in; the database's own rules decide what each staff member may see | No |
 
 The secret key lets the website's server save enquiries. It must never be
 shown in a web page or shared. Visitors' browsers never receive it.
@@ -49,6 +50,24 @@ If the database cannot be reached but the email alert goes through (or the
 other way round), the visitor is still told their enquiry was sent, because
 it reached the NGO. Only when both fail is the visitor asked to try again or
 to phone instead.
+
+## Staff sign-in (Google through Supabase)
+
+Set in Supabase, not in Vercel:
+
+- Authentication → Sign In / Providers → Google: switched on, with the
+  Client ID and Client secret from Google Cloud (project "Snehabandh",
+  client "Snehabandh website"). Email sign-up is switched off.
+- Authentication → URL Configuration: site address
+  `https://snehabandh.vercel.app`; allowed return addresses
+  `https://snehabandh.vercel.app/**`, `https://*-snehabandh.vercel.app/**`
+  (test links) and `http://localhost:3000/**`. Add the real domain at launch.
+- Authentication → Hooks: "Before user created" runs
+  `public.hook_before_user_created`, which refuses any Google account that
+  is not on the active staff list.
+
+In Google Cloud the client's redirect address is
+`https://hbpofutiimxwgwtuugzw.supabase.co/auth/v1/callback`.
 
 ## Browser tests only
 

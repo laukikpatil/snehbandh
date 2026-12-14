@@ -132,7 +132,9 @@
         "title": "By rail",
         "placeholder": "Directions by rail will go here: the nearest railway station and how to travel from there."
       }
-    ]
+    ],
+    "visitingHours": "Visiting hours",
+    "visitingHoursHint": "Please call before you come."
   },
   "rooms": {
     "title": "Rooms and facilities",
@@ -342,5 +344,788 @@
         "path": "/enquire"
       }
     ]
+  },
+  "admin": {
+    "title": "Snehabandh staff",
+    "metaTitle": "Staff",
+    "loading": "Loading…",
+    "nav": {
+      "label": "Staff menu",
+      "today": "Today",
+      "staff": "Staff",
+      "changes": "Change log",
+      "signOut": "Sign out",
+      "signedInAs": "Signed in as {name}",
+      "rooms": "Rooms",
+      "inbox": "Inbox",
+      "bookings": "Bookings",
+      "calendar": "Calendar",
+      "payments": "Payments",
+      "website": "Website"
+    },
+    "roles": {
+      "super_admin": "Super admin",
+      "staff": "Staff"
+    },
+    "signIn": {
+      "heading": "Staff sign-in",
+      "intro": "For Snehabandh staff only. Sign in with the Google account that a super admin added for you.",
+      "button": "Sign in with Google",
+      "pending": "Opening Google…",
+      "problems": {
+        "refused": "This Google account is not on the Snehabandh staff list. Ask a super admin to add you, or sign in with a different Google account.",
+        "notStaff": "This Google account is not on the Snehabandh staff list. Ask a super admin to add you, or sign in with a different Google account.",
+        "failed": "Sign-in did not work. Please try again.",
+        "signedOut": "You have signed out."
+      },
+      "otherAccount": "Sign out and use a different Google account",
+      "backToSite": "Back to the public website"
+    },
+    "today": {
+      "heading": "Today",
+      "greeting": "Namaste, {name}.",
+      "intro": "This is where each day starts: who arrives, who leaves, and what is waiting in the inbox.",
+      "manageStaff": "Manage staff",
+      "readChanges": "Read the change log",
+      "manageRooms": "Rooms and beds",
+      "newEnquiries": {
+        "zero": "No new enquiries.",
+        "one": "1 new enquiry",
+        "other": "{count} new enquiries"
+      },
+      "newVisits": {
+        "zero": "No new visit requests.",
+        "one": "1 new visit request",
+        "other": "{count} new visit requests"
+      },
+      "openInbox": "Open the inbox",
+      "inboxHeading": "Waiting for you",
+      "bedsHeading": "Tonight",
+      "stayingTonight": {
+        "zero": "No guests staying tonight.",
+        "one": "1 guest staying tonight",
+        "other": "{count} guests staying tonight"
+      },
+      "freeTonight": {
+        "zero": "No beds free tonight.",
+        "one": "1 bed free tonight",
+        "other": "{count} beds free tonight"
+      },
+      "arrivalsHeading": "Arriving",
+      "departuresHeading": "Leaving",
+      "noArrivals": "Nobody is due to arrive.",
+      "noDepartures": "Nobody is due to leave.",
+      "dueSince": "due since {date}",
+      "openBookings": "All bookings",
+      "openCalendar": "Open the calendar"
+    },
+    "staff": {
+      "heading": "Staff",
+      "intro": "People who can sign in to the staff screens with their Google account.",
+      "onlySuperAdmins": "Only super admins can manage staff. Ask a super admin if something needs changing.",
+      "addHeading": "Add a staff member",
+      "name": "Name",
+      "email": "Gmail address",
+      "emailHint": "The Google account they will sign in with, for example name@gmail.com.",
+      "role": "Role",
+      "roleHints": {
+        "super_admin": "Everything, plus adding and removing staff and reading the change log",
+        "staff": "Enquiries, visits, bookings, payments and website content"
+      },
+      "add": "Add staff member",
+      "adding": "Adding…",
+      "added": "{name} has been added and can now sign in.",
+      "listHeading": "Everyone on the staff list",
+      "you": "(you)",
+      "noAccess": "Cannot sign in",
+      "makeSuperAdmin": "Make super admin",
+      "makeStaff": "Make staff",
+      "removeAccess": "Remove access",
+      "giveAccessBack": "Give access back",
+      "saving": "Saving…",
+      "results": {
+        "duplicate": "This email address is already on the staff list.",
+        "lastSuperAdmin": "There must always be at least one super admin. Make someone else a super admin first.",
+        "notAllowed": "Only super admins can do this.",
+        "failed": "That did not save. Please try again."
+      }
+    },
+    "changes": {
+      "heading": "Change log",
+      "intro": "Who changed what, and when, with the newest first. Entries cannot be edited or deleted.",
+      "onlySuperAdmins": "Only super admins can read the change log.",
+      "empty": "No changes yet.",
+      "by": "by",
+      "actions": {
+        "added": "Added",
+        "changed": "Changed",
+        "removed": "Removed"
+      },
+      "tables": {
+        "staff": "staff member",
+        "room_types": "room type",
+        "rooms": "room",
+        "beds": "bed",
+        "enquiries": "enquiry",
+        "visit_requests": "visit request",
+        "bookings": "booking",
+        "payments": "payment",
+        "site_text": "website text",
+        "faq_items": "question",
+        "team_members": "team member",
+        "photos": "photo"
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "active": "Access",
+        "description": "Description",
+        "from_per_day": "From, per day",
+        "from_per_month": "From, per month",
+        "sort_order": "Position",
+        "label": "Number or name",
+        "status": "Status",
+        "room_type_id": "Room type",
+        "room_id": "Room",
+        "room_types.active": "On the website",
+        "rooms.active": "In use",
+        "beds.active": "In use",
+        "enquiries.status": "Status",
+        "visit_requests.status": "Status",
+        "decline_reason": "Reason for declining",
+        "bookings.status": "Status",
+        "arrival": "Arrival",
+        "departure": "Departure",
+        "stay_length": "Length of stay",
+        "bed_id": "Bed",
+        "amount": "Amount (₹)",
+        "method": "Paid by",
+        "paid_on": "Paid on",
+        "receipt_number": "Receipt no.",
+        "payments.status": "Status",
+        "cancel_reason": "Reason for cancelling",
+        "booking_id": "Booking",
+        "key": "Part",
+        "value": "Text",
+        "question": "Question",
+        "answer": "Answer",
+        "faq_items.active": "On the website",
+        "team_members.active": "On the website",
+        "photos.active": "On the website",
+        "alt_text": "Description",
+        "place": "Where"
+      },
+      "values": {
+        "role": {
+          "super_admin": "Super admin",
+          "staff": "Staff"
+        },
+        "active": {
+          "true": "Can sign in",
+          "false": "Cannot sign in"
+        },
+        "status": {
+          "available": "Available",
+          "maintenance": "Under maintenance"
+        },
+        "room_types.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "rooms.active": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "beds.active": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "enquiries.status": {
+          "new": "New",
+          "reviewed": "Reviewed",
+          "approved": "Approved",
+          "declined": "Declined"
+        },
+        "visit_requests.status": {
+          "new": "New",
+          "confirmed": "Confirmed",
+          "visited": "Visited",
+          "cancelled": "Cancelled"
+        },
+        "bookings.status": {
+          "reserved": "Reserved",
+          "checked_in": "Checked in",
+          "checked_out": "Checked out",
+          "cancelled": "Cancelled"
+        },
+        "stay_length": {
+          "short": "Short stay",
+          "long": "Long stay"
+        },
+        "method": {
+          "upi": "UPI",
+          "bank": "Bank transfer",
+          "cash": "Cash"
+        },
+        "payments.status": {
+          "issued": "Issued",
+          "cancelled": "Cancelled"
+        },
+        "key": {
+          "phone_main": "Main phone number",
+          "phone_other": "Second phone number",
+          "whatsapp": "WhatsApp number",
+          "email": "Email address",
+          "visiting_hours": "Visiting hours",
+          "directions_road": "Directions by road",
+          "directions_rail": "Directions by rail",
+          "home_intro": "Welcome text on the home page",
+          "about_story": "Our story",
+          "about_mission": "Our mission"
+        },
+        "faq_items.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "team_members.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "photos.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "place": {
+          "home": "Home page",
+          "gallery": "Gallery",
+          "room": "Room type",
+          "team": "Team member"
+        }
+      },
+      "hidden": "changed (personal details not shown)",
+      "emptyValue": "–",
+      "roomName": "Room {label}",
+      "bedName": "Room {room}, bed {label}"
+    },
+    "errorSummary": "Please check the following:",
+    "errors": {
+      "required": "Please fill in this field.",
+      "nameTooShort": "Please enter at least 2 letters.",
+      "tooLong": "This is too long. Please shorten it.",
+      "emailInvalid": "Please enter an email address, for example name@gmail.com.",
+      "priceInvalid": "Please enter whole rupees using numbers only, for example 1,200.",
+      "orderInvalid": "Please enter a number from 0 to 999.",
+      "bedsInvalid": "Please choose 1 to 6 beds.",
+      "choose": "Please choose one.",
+      "dateInvalid": "Please choose a date.",
+      "departureNeeded": "A short stay needs a departure day.",
+      "departureAfterArrival": "The departure day must be after the arrival day.",
+      "chooseBed": "Please choose a bed.",
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example 98765 43210.",
+      "amountInvalid": "Please enter whole rupees from 1 to 10,00,000, using numbers only, for example 12,500.",
+      "paidInFuture": "The payment date cannot be after today.",
+      "reasonTooShort": "Please write at least 3 letters.",
+      "textTooShort": "Please write at least 3 letters.",
+      "photoMissing": "Please choose a photograph.",
+      "photoNotImage": "That file is not a photograph that can be used. Please choose a JPEG or PNG photo from your phone or computer."
+    },
+    "problem": {
+      "heading": "This screen could not load",
+      "body": "Please try again. If it keeps happening, tell a super admin.",
+      "retry": "Try again"
+    },
+    "rooms": {
+      "heading": "Rooms",
+      "intro": "Room types and prices shown on the website, and each room with its beds. Anyone on the staff can mark a room as under maintenance; only super admins can add or change rooms.",
+      "typesHeading": "Room types",
+      "typesIntro": "These appear on the public Rooms page and in the enquiry form, in this order.",
+      "noTypes": "No room types yet. Until one is added, the website shows the placeholder room types.",
+      "addType": "Add a room type",
+      "roomsHeading": "Rooms and beds",
+      "noRooms": "No rooms yet.",
+      "noRoomsNeedType": "Add a room type first, then add rooms.",
+      "addRoom": "Add a room",
+      "edit": "Change",
+      "editLabel": "Change {name}",
+      "perDay": "From, per day",
+      "perMonth": "From, per month",
+      "notSet": "Not set",
+      "hidden": "Hidden from the website",
+      "roomTitle": "Room {label}",
+      "bedCount": {
+        "one": "1 bed",
+        "other": "{count} beds"
+      },
+      "bedsList": "Beds: {beds}",
+      "notInUse": "Not in use",
+      "status": {
+        "available": "Available",
+        "maintenance": "Under maintenance"
+      },
+      "markMaintenance": "Mark as under maintenance",
+      "markAvailable": "Mark as available",
+      "saving": "Saving…",
+      "back": "Back to rooms",
+      "onlySuperAdmins": "Only super admins can add or change rooms and room types.",
+      "notFound": "This room or room type could not be found.",
+      "typeForm": {
+        "newHeading": "Add a room type",
+        "editHeading": "Change room type",
+        "name": "Name",
+        "nameHint": "For example: Single room, Twin room",
+        "description": "Description",
+        "descriptionHint": "One or two sentences for visitors.",
+        "fromPerDay": "From price per day (₹)",
+        "fromPerMonth": "From price per month (₹)",
+        "priceHint": "Whole rupees. Leave blank to show \"To be added\".",
+        "sortOrder": "Position in the list",
+        "sortOrderHint": "Lower numbers come first. Leave blank for 0.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this type from visitors without losing it.",
+        "save": "Save room type",
+        "saved": "Saved."
+      },
+      "roomForm": {
+        "newHeading": "Add a room",
+        "editHeading": "Change room {label}",
+        "label": "Room number or name",
+        "labelHint": "For example: 101, or Garden room",
+        "roomType": "Room type",
+        "beds": "Number of beds",
+        "bedsHint": "Beds are labelled A, B, C… Lowering the number takes the last beds out of use; nothing is deleted.",
+        "active": "In use",
+        "activeHint": "Untick if the room is no longer used at all.",
+        "save": "Save room",
+        "saved": "Saved."
+      },
+      "results": {
+        "duplicate": "That name is already used. Please choose another.",
+        "notAllowed": "Only super admins can do this.",
+        "failed": "That did not save. Please try again.",
+        "booked": "A guest is booked into this room. Move or end that booking first (on the Bookings screen), then try again."
+      },
+      "optional": "(optional)"
+    },
+    "inbox": {
+      "heading": "Inbox",
+      "intro": "Stay enquiries and visit requests from the website. Call or WhatsApp the person, add a note, then mark what happened.",
+      "showOpen": "Showing only those that need attention.",
+      "showAll": "Showing everything, including finished ones.",
+      "toAll": "Show everything",
+      "toOpen": "Show only those that need attention",
+      "enquiriesHeading": "Stay enquiries",
+      "visitsHeading": "Visit requests",
+      "noEnquiries": "No enquiries waiting.",
+      "noVisits": "No visit requests waiting.",
+      "received": "Received {when}",
+      "visitOn": "Visit on {date}, {time}",
+      "open": "Open",
+      "openLabel": "Open {kind} from {name}",
+      "kinds": {
+        "enquiry": "enquiry",
+        "visit": "visit request"
+      },
+      "back": "Back to inbox",
+      "notFound": "This enquiry or visit request could not be found.",
+      "enquiryHeading": "Enquiry from {name}",
+      "visitHeading": "Visit request from {name}",
+      "call": "Call {phone}",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "WhatsApp {name}",
+      "details": "Details",
+      "fields": {
+        "phone": "Phone",
+        "received": "Received",
+        "stayFor": "Stay is for",
+        "stayLength": "Length of stay",
+        "preferredDates": "Preferred dates",
+        "roomType": "Room type",
+        "message": "Message",
+        "visitDate": "Day",
+        "timeOfDay": "Time",
+        "visitors": "People coming",
+        "status": "Status",
+        "declineReason": "Reason for declining"
+      },
+      "notGiven": "Not given",
+      "enquiryStatus": {
+        "new": "New",
+        "reviewed": "Reviewed",
+        "approved": "Approved",
+        "declined": "Declined"
+      },
+      "visitStatus": {
+        "new": "New",
+        "confirmed": "Confirmed",
+        "visited": "Visited",
+        "cancelled": "Cancelled"
+      },
+      "statusHeading": "What happened?",
+      "enquiryActions": {
+        "reviewed": "Mark as reviewed",
+        "approved": "Approve",
+        "declined": "Decline"
+      },
+      "visitActions": {
+        "confirmed": "Mark as confirmed",
+        "visited": "Mark as visited",
+        "cancelled": "Cancel the visit"
+      },
+      "reopen": {
+        "reviewed": "Reopen",
+        "confirmed": "Reopen"
+      },
+      "declineReason": "Reason for declining",
+      "declineReasonHint": "Only staff see this.",
+      "saving": "Saving…",
+      "notesHeading": "Notes",
+      "notesIntro": "Only staff see notes. Notes cannot be changed or deleted.",
+      "noNotes": "No notes yet.",
+      "noteBy": "{when} · {who}",
+      "addNote": "Add a note",
+      "noteHint": "For example: Called, will visit on Sunday morning.",
+      "saveNote": "Save note",
+      "noteSaved": "Note saved.",
+      "results": {
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again."
+      },
+      "makeBooking": "Make a booking"
+    },
+    "bookings": {
+      "heading": "Bookings",
+      "intro": "Who is staying now and who is coming. Open a booking to check the guest in or out.",
+      "new": "New booking",
+      "calendarLink": "See the calendar",
+      "stayingHeading": "Staying now",
+      "comingHeading": "Coming up",
+      "noneStaying": "Nobody is checked in.",
+      "noneComing": "No bookings coming up.",
+      "open": "Open",
+      "openLabel": "Open booking for {name}",
+      "where": "Room {room}, bed {bed}",
+      "dates": "{arrival} to {departure}",
+      "openEnded": "{arrival}, no departure day yet",
+      "status": {
+        "reserved": "Reserved",
+        "checked_in": "Checked in",
+        "checked_out": "Checked out",
+        "cancelled": "Cancelled"
+      },
+      "back": "Back to bookings",
+      "notFound": "This booking could not be found.",
+      "newHeading": "New booking",
+      "fromEnquiry": "For the enquiry from {name}.",
+      "stepDates": "1. When is the stay?",
+      "stepBed": "2. Choose a free bed and check the guest's details",
+      "stayLength": "Length of stay",
+      "stayLengths": {
+        "short": "Short stay",
+        "long": "Long stay"
+      },
+      "arrival": "Arrival day",
+      "departure": "Departure day",
+      "departureHint": "The guest leaves this morning; the bed is free that night. A long stay can leave this blank.",
+      "findBeds": "Find free beds",
+      "changeDates": "Change the dates",
+      "datesChosen": "{dates} · {nights}",
+      "nights": {
+        "one": "1 night",
+        "other": "{count} nights"
+      },
+      "noBeds": "No bed is free for all of these nights. Try other dates, or check the calendar.",
+      "bed": "Free beds",
+      "bedOption": "Room {room}, bed {bed} · {type}",
+      "guestName": "Guest's name",
+      "guestPhone": "Phone number for this stay",
+      "save": "Save booking",
+      "saving": "Saving…",
+      "bookingHeading": "Booking for {name}",
+      "fields": {
+        "guest": "Guest",
+        "phone": "Phone",
+        "where": "Room and bed",
+        "arrival": "Arrival",
+        "departure": "Departure",
+        "length": "Length of stay",
+        "status": "Status",
+        "bookedBy": "Booked by",
+        "enquiry": "From enquiry"
+      },
+      "noDeparture": "Not decided yet",
+      "openEnquiry": "Open the enquiry",
+      "whatNext": "What happened?",
+      "checkIn": "Check in",
+      "checkOut": "Check out",
+      "cancel": "Cancel the booking",
+      "checkOutHint": "If the guest leaves early, the bed becomes free from tonight.",
+      "finished": "This booking is finished; nothing more to do.",
+      "call": "Call {phone}",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "WhatsApp {name}",
+      "results": {
+        "taken": "Someone else has just booked that bed for some of these nights. Please choose another bed.",
+        "bedUnusable": "That bed cannot be booked right now (it may be under maintenance). Please choose another.",
+        "stage": "That cannot be done at this stage. Please reload the page.",
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again.",
+        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, cancel this booking and book again from today."
+      },
+      "paymentsHeading": "Payments",
+      "noPayments": "No payments recorded for this booking yet.",
+      "recordPayment": "Record a payment",
+      "checkInFrom": "Check in becomes available on the arrival day, {date}."
+    },
+    "calendar": {
+      "heading": "Calendar",
+      "intro": "Every bed, night by night. Names show who is staying or booked; \"Free\" means the bed is empty that night.",
+      "caption": "Beds by night, from {from} to {to}",
+      "bed": "Bed",
+      "bedLabel": "{room} {bed}",
+      "free": "Free",
+      "closed": "Closed",
+      "closedHint": "Closed: room under maintenance",
+      "reservedHint": "Pale: booked, not yet arrived",
+      "earlier": "Earlier two weeks",
+      "later": "Next two weeks",
+      "today": "Back to today",
+      "noBeds": "No rooms yet. A super admin can add rooms and beds on the Rooms screen.",
+      "scrollHint": "On a phone, swipe sideways to see more nights."
+    },
+    "payments": {
+      "heading": "Payments",
+      "intro": "Receipts issued in the last 90 days, newest first. To record a payment, open the guest's booking and choose \"Record a payment\".",
+      "thisMonth": "Received this month: {amount}",
+      "thisMonthHint": "Cancelled receipts are not counted.",
+      "none": "No receipts issued in the last 90 days.",
+      "bookingsLink": "Go to bookings",
+      "open": "Open",
+      "openLabel": "Open receipt {number}",
+      "row": "{date} · {method}",
+      "status": {
+        "issued": "Issued",
+        "cancelled": "Cancelled"
+      },
+      "methods": {
+        "upi": "UPI",
+        "bank": "Bank transfer",
+        "cash": "Cash"
+      },
+      "newHeading": "Record a payment",
+      "forBooking": "For the booking of {name}, {dates}.",
+      "back": "Back to the booking",
+      "amount": "Amount received, in rupees",
+      "amountHint": "Whole rupees only, for example 12,500.",
+      "method": "How was it paid?",
+      "reference": "Payment reference",
+      "referenceHint": "For UPI, the 12-digit transaction number; for a bank transfer, the UTR number. Leave blank for cash.",
+      "paidOn": "Date paid",
+      "payerName": "Received from",
+      "payerHint": "The name of the person who paid, as it should appear on the receipt.",
+      "covers": "What it is for",
+      "coversHint": "For example \"Advance\" or \"December stay\". If left blank, the receipt shows the stay dates.",
+      "optional": "(optional)",
+      "save": "Save and issue receipt",
+      "saving": "Saving…",
+      "checkFirst": "Please check the details: an issued receipt cannot be changed, only cancelled.",
+      "results": {
+        "locked": "An issued receipt cannot be changed, only cancelled.",
+        "notAllowed": "Only a super admin can do this.",
+        "failed": "That did not save. Please try again.",
+        "bookingCancelled": "This booking was cancelled, so no payment can be recorded for it."
+      },
+      "notFound": "This receipt could not be found.",
+      "backToPayments": "Back to payments",
+      "openBooking": "Open the booking",
+      "print": "Save as PDF or print",
+      "printHint": "On a phone, choose \"Save as PDF\" as the printer, then share the file on WhatsApp.",
+      "issuedBy": "Recorded by {email}",
+      "cancelHeading": "Cancel this receipt",
+      "cancelHint": "Only if it is wrong. The receipt keeps its number and is marked cancelled; then record the payment again to issue a correct one.",
+      "cancelReason": "Why is it being cancelled?",
+      "cancelReasonHint": "Only staff see this.",
+      "cancel": "Cancel the receipt",
+      "cancelling": "Cancelling…",
+      "cancelledNotice": "This receipt was cancelled. Reason: {reason}",
+      "recordAgain": "Record the payment again",
+      "cancelledBooking": "This booking was cancelled, so no payment can be recorded for it."
+    },
+    "receipt": {
+      "title": "Receipt",
+      "legalNamePlaceholder": "Trust's legal name – to be added",
+      "registration": "Registration no.: {value}",
+      "pan": "PAN: {value}",
+      "number": "Receipt no.",
+      "date": "Date",
+      "receivedFrom": "Received from",
+      "amount": "Amount",
+      "inWords": "In words",
+      "paidBy": "Paid by",
+      "reference": "Reference",
+      "paidOn": "Paid on",
+      "for": "For",
+      "guest": "Guest",
+      "stay": "Stay at Snehabandh, Room {room}, bed {bed}, {dates}",
+      "stayNoBed": "Stay at Snehabandh, {dates}",
+      "dates": "{arrival} to {departure}",
+      "openEnded": "from {arrival}",
+      "notDonation": "This is a receipt for accommodation. It is not a donation receipt and carries no tax benefit under section 80G.",
+      "signatory": "Authorised signatory",
+      "cancelled": "CANCELLED"
+    },
+    "website": {
+      "heading": "Website",
+      "intro": "Change what visitors see on the website. Changes show on the website straight away.",
+      "sections": {
+        "contact": {
+          "title": "Contact details",
+          "body": "Phone numbers, WhatsApp, email, visiting hours and directions."
+        },
+        "text": {
+          "title": "Home and About text",
+          "body": "The welcome on the home page, our story and our mission."
+        },
+        "questions": {
+          "title": "Questions and answers",
+          "body": "The Common questions page."
+        },
+        "team": {
+          "title": "Our team",
+          "body": "Names, roles and photographs on the About page."
+        },
+        "photos": {
+          "title": "Photographs",
+          "body": "Photos for the home page, the gallery and each room type."
+        }
+      },
+      "back": "Back to Website",
+      "viewPage": "See this page on the website",
+      "optional": "(optional)",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved. The website now shows the change.",
+      "blankHint": "Leave a field blank to show \"To be added\" on the website.",
+      "results": {
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again.",
+        "notFound": "This could not be found. It may have been changed by someone else."
+      },
+      "fields": {
+        "phone_main": {
+          "label": "Main phone number",
+          "hint": "For example 98765 43210. India's code +91 is added for you."
+        },
+        "phone_other": {
+          "label": "Second phone number",
+          "hint": "Shown under the main number on the Contact page."
+        },
+        "whatsapp": {
+          "label": "WhatsApp number",
+          "hint": "The number families can message on WhatsApp."
+        },
+        "email": {
+          "label": "Email address",
+          "hint": "For example info@snehabandh.org."
+        },
+        "visiting_hours": {
+          "label": "Visiting hours",
+          "hint": "For example: Every day, 10 am to 6 pm."
+        },
+        "directions_road": {
+          "label": "Directions by road",
+          "hint": "Landmarks, the nearest bus stop, and where to turn. Leave an empty line to start a new paragraph."
+        },
+        "directions_rail": {
+          "label": "Directions by rail",
+          "hint": "The nearest station and how to travel from there."
+        },
+        "home_intro": {
+          "label": "Welcome text on the home page",
+          "hint": "One or two sentences under the main heading."
+        },
+        "about_story": {
+          "label": "Our story",
+          "hint": "When Snehabandh began, who started it, and why. Leave an empty line to start a new paragraph."
+        },
+        "about_mission": {
+          "label": "Our mission",
+          "hint": "What Snehabandh sets out to do for senior citizens and their families."
+        }
+      },
+      "questions": {
+        "heading": "Questions and answers",
+        "intro": "These appear on the Common questions page, in the order of their position numbers.",
+        "add": "Add a question",
+        "none": "No questions yet. The website is showing the draft answers, marked as drafts.",
+        "startFromDrafts": "Start from the draft answers",
+        "startHint": "Copies the draft questions and answers here so you can correct them. They then show on the website without the \"draft\" mark.",
+        "starting": "Copying…",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change the question: {name}",
+        "newHeading": "Add a question",
+        "editHeading": "Change a question",
+        "question": "Question",
+        "answer": "Answer",
+        "answerHint": "Leave an empty line to start a new paragraph.",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this question without deleting it.",
+        "save": "Save question"
+      },
+      "team": {
+        "heading": "Our team",
+        "intro": "Team members appear on the About page, in the order of their position numbers.",
+        "add": "Add a team member",
+        "none": "No team members yet. The website is showing placeholders.",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change {name}",
+        "newHeading": "Add a team member",
+        "editHeading": "Change a team member",
+        "name": "Name",
+        "role": "Role",
+        "roleHint": "For example Founder, Manager or Nurse.",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this person without deleting them.",
+        "save": "Save team member",
+        "photoHeading": "Photograph",
+        "noPhoto": "No photograph yet.",
+        "photoAlt": "Photograph of {name}"
+      },
+      "photos": {
+        "heading": "Photographs",
+        "intro": "Add photographs for the home page, the gallery and each room type. Photos show in order of their position numbers; where there is room for only one, the lowest number shows.",
+        "uploadHeading": "Add a photograph",
+        "file": "Photograph",
+        "fileHint": "Choose a photo from your phone or computer. Large photos are made smaller before they are sent.",
+        "altText": "Describe the photo",
+        "altTextHint": "For people who cannot see it, for example \"Residents playing carrom in the hall\".",
+        "where": "Where should it appear?",
+        "places": {
+          "home": "Top of the home page",
+          "gallery": "Photo gallery (Daily life page)",
+          "room": "Room type: {name}",
+          "team": "Team member: {name}"
+        },
+        "upload": "Add photograph",
+        "uploading": "Sending the photograph…",
+        "uploaded": "Photograph added. It now shows on the website.",
+        "none": "No photographs yet. The website is showing photo placeholders.",
+        "hidden": "Hidden",
+        "edit": "Change",
+        "editLabel": "Change the photo: {name}",
+        "editHeading": "Change a photograph",
+        "sortOrder": "Position",
+        "sortOrderHint": "Lower numbers come first, for example 10, 20, 30.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this photo without deleting it.",
+        "save": "Save photograph"
+      }
+    }
   }
 }

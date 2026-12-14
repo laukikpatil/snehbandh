@@ -15,9 +15,23 @@ export default defineConfig({
     trace: "off",
   },
   // Every journey runs at phone width and desktop width.
+  // The website-content journey changes what every public page shows, so it
+  // runs last, at one width after the other, once all other tests are done.
   projects: [
-    { name: "phone", use: { ...devices["Pixel 7"] } },
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "phone", use: { ...devices["Pixel 7"] }, testIgnore: /website\.spec\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /website\.spec\.ts/ },
+    {
+      name: "content-phone",
+      use: { ...devices["Pixel 7"] },
+      testMatch: /website\.spec\.ts/,
+      dependencies: ["phone", "desktop"],
+    },
+    {
+      name: "content-desktop",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /website\.spec\.ts/,
+      dependencies: ["content-phone"],
+    },
   ],
   webServer: [
     {
@@ -33,6 +47,7 @@ export default defineConfig({
       env: {
         SUPABASE_URL: `http://localhost:${servicesPort}`,
         SUPABASE_SECRET_KEY: "test-secret-key",
+        SUPABASE_PUBLISHABLE_KEY: "test-publishable-key",
         RESEND_API_KEY: "test-resend-key",
         RESEND_API_URL: `http://localhost:${servicesPort}/emails`,
         ENQUIRY_INBOX: "inbox@example.org",
