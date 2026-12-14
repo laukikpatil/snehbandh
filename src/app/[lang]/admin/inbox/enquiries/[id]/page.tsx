@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StaffShell } from "@/components/admin/StaffShell";
 import { isLocale } from "@/i18n/config";
@@ -50,7 +51,7 @@ export default async function EnquiryPage({ params }: PageProps<"/[lang]/admin/i
       ? [{ label: text.fields.declineReason, value: given(enquiry.decline_reason) }]
       : []),
   ];
-  const actions = nextEnquiryStatuses(enquiry.status).map((status) => (
+  const statusButtons = nextEnquiryStatuses(enquiry.status).map((status) => (
     <StatusButton
       key={status}
       lang={lang}
@@ -63,6 +64,19 @@ export default async function EnquiryPage({ params }: PageProps<"/[lang]/admin/i
       primary={status === "approved"}
     />
   ));
+  const actions = (
+    <>
+      {statusButtons}
+      {enquiry.status === "approved" ? (
+        <Link
+          href={`/${lang}/admin/bookings/new?enquiry=${enquiry.id}`}
+          className="inline-flex min-h-12 items-center justify-center rounded-lg bg-leaf px-6 text-lg font-semibold text-white hover:bg-leaf-dark"
+        >
+          {text.makeBooking}
+        </Link>
+      ) : null}
+    </>
+  );
 
   return (
     <StaffShell lang={lang} dict={dict} staff={me} current="inbox">

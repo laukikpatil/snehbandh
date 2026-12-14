@@ -161,6 +161,13 @@ them accommodation for short and long stays.
     private reason); a visit is confirmed, visited or cancelled. "Today"
     shows how many new ones are waiting. Status changes are in the change
     log without the visitor's personal details.
+  - Step 4 is built (14 December 2026): from an approved enquiry (or on its
+    own), staff choose the dates, pick from the beds that are free for every
+    night, and save a booking. Each booking has Call, WhatsApp, Check in,
+    Check out and Cancel buttons; checking out early frees the bed from that
+    night. The "Calendar" shows every bed night by night, and "Today" shows
+    arrivals, departures, guests staying tonight and beds free tonight. The
+    database itself refuses two bookings for the same bed on the same night.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
 

@@ -6,9 +6,9 @@
 import { randomUUID } from "node:crypto";
 import { activeStaff, isSuperAdmin, log, signedInEmail } from "./stand-in-auth.mjs";
 
-const roomTypes = [];
-const rooms = [];
-const beds = [];
+export const roomTypes = [];
+export const rooms = [];
+export const beds = [];
 
 const eq = (q, key) => q.get(key)?.replace(/^eq\./, "");
 const denied = { code: "42501", message: "permission denied" };

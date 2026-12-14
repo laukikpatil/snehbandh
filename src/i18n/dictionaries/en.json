@@ -355,7 +355,9 @@
       "signOut": "Sign out",
       "signedInAs": "Signed in as {name}",
       "rooms": "Rooms",
-      "inbox": "Inbox"
+      "inbox": "Inbox",
+      "bookings": "Bookings",
+      "calendar": "Calendar"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -378,11 +380,11 @@
     "today": {
       "heading": "Today",
       "greeting": "Namaste, {name}.",
-      "intro": "This is where each day starts. Arrivals, departures and free beds will appear here as the staff screens are built.",
+      "intro": "This is where each day starts: who arrives, who leaves, and what is waiting in the inbox.",
       "comingHeading": "Coming next",
       "coming": [
-        "Bookings, check-in and check-out",
-        "Beds free tonight, and today's arrivals and departures"
+        "Payments and receipts",
+        "Editing the website's text and photographs"
       ],
       "manageStaff": "Manage staff",
       "readChanges": "Read the change log",
@@ -398,7 +400,25 @@
         "other": "{count} new visit requests"
       },
       "openInbox": "Open the inbox",
-      "inboxHeading": "Waiting for you"
+      "inboxHeading": "Waiting for you",
+      "bedsHeading": "Tonight",
+      "stayingTonight": {
+        "zero": "No guests staying tonight.",
+        "one": "1 guest staying tonight",
+        "other": "{count} guests staying tonight"
+      },
+      "freeTonight": {
+        "zero": "No beds free tonight.",
+        "one": "1 bed free tonight",
+        "other": "{count} beds free tonight"
+      },
+      "arrivalsHeading": "Arriving",
+      "departuresHeading": "Leaving",
+      "noArrivals": "Nobody is due to arrive.",
+      "noDepartures": "Nobody is due to leave.",
+      "dueSince": "due since {date}",
+      "openBookings": "All bookings",
+      "openCalendar": "Open the calendar"
     },
     "staff": {
       "heading": "Staff",
@@ -448,7 +468,8 @@
         "rooms": "room",
         "beds": "bed",
         "enquiries": "enquiry",
-        "visit_requests": "visit request"
+        "visit_requests": "visit request",
+        "bookings": "booking"
       },
       "fields": {
         "name": "Name",
@@ -468,7 +489,12 @@
         "beds.active": "In use",
         "enquiries.status": "Status",
         "visit_requests.status": "Status",
-        "decline_reason": "Reason for declining"
+        "decline_reason": "Reason for declining",
+        "bookings.status": "Status",
+        "arrival": "Arrival",
+        "departure": "Departure",
+        "stay_length": "Length of stay",
+        "bed_id": "Bed"
       },
       "values": {
         "role": {
@@ -506,6 +532,16 @@
           "confirmed": "Confirmed",
           "visited": "Visited",
           "cancelled": "Cancelled"
+        },
+        "bookings.status": {
+          "reserved": "Reserved",
+          "checked_in": "Checked in",
+          "checked_out": "Checked out",
+          "cancelled": "Cancelled"
+        },
+        "stay_length": {
+          "short": "Short stay",
+          "long": "Long stay"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -522,7 +558,12 @@
       "priceInvalid": "Please enter whole rupees using numbers only, for example 1,200.",
       "orderInvalid": "Please enter a number from 0 to 999.",
       "bedsInvalid": "Please choose 1 to 6 beds.",
-      "choose": "Please choose one."
+      "choose": "Please choose one.",
+      "dateInvalid": "Please choose a date.",
+      "departureNeeded": "A short stay needs a departure day.",
+      "departureAfterArrival": "The departure day must be after the arrival day.",
+      "chooseBed": "Please choose a bed.",
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example 98765 43210."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -683,7 +724,103 @@
       "results": {
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again."
+      },
+      "makeBooking": "Make a booking"
+    },
+    "bookings": {
+      "heading": "Bookings",
+      "intro": "Who is staying now and who is coming. Open a booking to check the guest in or out.",
+      "new": "New booking",
+      "calendarLink": "See the calendar",
+      "stayingHeading": "Staying now",
+      "comingHeading": "Coming up",
+      "noneStaying": "Nobody is checked in.",
+      "noneComing": "No bookings coming up.",
+      "open": "Open",
+      "openLabel": "Open booking for {name}",
+      "where": "Room {room}, bed {bed}",
+      "dates": "{arrival} to {departure}",
+      "openEnded": "{arrival}, no departure day yet",
+      "status": {
+        "reserved": "Reserved",
+        "checked_in": "Checked in",
+        "checked_out": "Checked out",
+        "cancelled": "Cancelled"
+      },
+      "back": "Back to bookings",
+      "notFound": "This booking could not be found.",
+      "newHeading": "New booking",
+      "fromEnquiry": "For the enquiry from {name}.",
+      "stepDates": "1. When is the stay?",
+      "stepBed": "2. Choose a free bed and check the guest's details",
+      "stayLength": "Length of stay",
+      "stayLengths": {
+        "short": "Short stay",
+        "long": "Long stay"
+      },
+      "arrival": "Arrival day",
+      "departure": "Departure day",
+      "departureHint": "The guest leaves this morning; the bed is free that night. A long stay can leave this blank.",
+      "findBeds": "Find free beds",
+      "changeDates": "Change the dates",
+      "datesChosen": "{dates} · {nights}",
+      "nights": {
+        "one": "1 night",
+        "other": "{count} nights"
+      },
+      "noBeds": "No bed is free for all of these nights. Try other dates, or check the calendar.",
+      "bed": "Free beds",
+      "bedOption": "Room {room}, bed {bed} · {type}",
+      "guestName": "Guest's name",
+      "guestPhone": "Phone number for this stay",
+      "save": "Save booking",
+      "saving": "Saving…",
+      "bookingHeading": "Booking for {name}",
+      "fields": {
+        "guest": "Guest",
+        "phone": "Phone",
+        "where": "Room and bed",
+        "arrival": "Arrival",
+        "departure": "Departure",
+        "length": "Length of stay",
+        "status": "Status",
+        "bookedBy": "Booked by",
+        "enquiry": "From enquiry"
+      },
+      "noDeparture": "Not decided yet",
+      "openEnquiry": "Open the enquiry",
+      "whatNext": "What happened?",
+      "checkIn": "Check in",
+      "checkOut": "Check out",
+      "cancel": "Cancel the booking",
+      "checkOutHint": "If the guest leaves early, the bed becomes free from tonight.",
+      "finished": "This booking is finished; nothing more to do.",
+      "call": "Call {phone}",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "WhatsApp {name}",
+      "results": {
+        "taken": "Someone else has just booked that bed for some of these nights. Please choose another bed.",
+        "bedUnusable": "That bed cannot be booked right now (it may be under maintenance). Please choose another.",
+        "stage": "That cannot be done at this stage. Please reload the page.",
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again."
       }
+    },
+    "calendar": {
+      "heading": "Calendar",
+      "intro": "Every bed, night by night. Names show who is staying or booked; \"Free\" means the bed is empty that night.",
+      "caption": "Beds by night, from {from} to {to}",
+      "bed": "Bed",
+      "bedLabel": "{room} {bed}",
+      "free": "Free",
+      "closed": "Closed",
+      "closedHint": "Closed: room under maintenance",
+      "reservedHint": "Pale: booked, not yet arrived",
+      "earlier": "Earlier two weeks",
+      "later": "Next two weeks",
+      "today": "Back to today",
+      "noBeds": "No rooms yet. A super admin can add rooms and beds on the Rooms screen.",
+      "scrollHint": "On a phone, swipe sideways to see more nights."
     }
   }
 }

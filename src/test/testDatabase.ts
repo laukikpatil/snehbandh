@@ -9,13 +9,16 @@ import { btree_gist } from "@electric-sql/pglite/contrib/btree_gist";
 const migrationsDir = join(process.cwd(), "supabase", "migrations");
 
 // What Supabase provides before any migration runs: its roles, the auth
-// schema's helpers, and its default grants (which migrations must revoke).
+// schema's helpers, the schema extensions go in, and its default grants
+// (which migrations must revoke).
 const supabaseBasics = `
   create role anon nologin;
   create role authenticated nologin;
   create role service_role nologin bypassrls;
   create role supabase_auth_admin nologin;
   create schema auth;
+  create schema extensions;
+  grant usage on schema extensions to anon, authenticated, service_role;
   grant usage on schema auth to anon, authenticated, service_role;
   create function auth.jwt() returns jsonb language sql stable as $$
     select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb

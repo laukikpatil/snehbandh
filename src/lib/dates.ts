@@ -21,3 +21,22 @@ export function dateTimeInIndia(isoTimestamp: string): string {
     timeZone: "Asia/Kolkata",
   }).format(new Date(isoTimestamp));
 }
+
+/** Today's date in India as YYYY-MM-DD, e.g. "2026-12-14". */
+export function todayInIndia(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+}
+
+/** A YYYY-MM-DD date moved by some days. */
+export function addDays(isoDate: string, days: number): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** A short date for tight spaces, e.g. "Mon 14 Dec". */
+export function shortDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(
+    new Date(`${isoDate}T00:00:00Z`),
+  );
+}

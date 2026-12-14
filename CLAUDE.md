@@ -31,9 +31,10 @@ planning new work; update it when a decision changes.
 | `src/lib/forms/`, `src/components/forms/` | Shared form handling and form pieces (fields, error box, confirmation) |
 | `src/lib/email/` | Email text and sending (Resend) |
 | `src/app/[lang]/(site)/` | Public pages (menu and footer) |
-| `src/app/[lang]/admin/`, `src/components/admin/` | Staff screens (sign-in with Google, Today, Staff, Change log) |
+| `src/app/[lang]/admin/`, `src/components/admin/` | Staff screens (sign-in with Google, Today, Inbox, Bookings, Calendar, Rooms, Staff, Change log) |
 | `src/lib/staff/`, `src/lib/supabase/` | Who is signed in, roles, staff list, change log wording; Supabase connections |
 | `src/lib/inbox/` | Enquiry and visit stages, notes, staff reads and status changes |
+| `src/lib/bookings/` | Booking form rules, who is in which bed each night (calendar, Today), staff reads and changes |
 | `src/lib/rooms/` | Room types, rooms and beds: form rules, staff reads and saves, the public room list |
 | `src/test/testDatabase.ts` | In-memory Postgres with all migrations, for testing database access rules |
 | `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |
