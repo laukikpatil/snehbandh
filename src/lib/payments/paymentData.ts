@@ -8,11 +8,12 @@ import type { Payment } from "./paymentForm";
 // gives each payment its receipt number, refuses edits, and lets only super
 // admins cancel a receipt.
 
-export type PaymentResult = "saved" | "locked" | "notAllowed" | "failed";
+export type PaymentResult = "saved" | "locked" | "bookingCancelled" | "notAllowed" | "failed";
 
 function paymentResult(error: { code?: string; hint?: string | null } | null): PaymentResult {
   if (!error) return "saved";
   if (error.hint === "receipt_locked") return "locked";
+  if (error.hint === "booking_cancelled") return "bookingCancelled";
   if (error.code === "42501") return "notAllowed";
   return "failed";
 }
@@ -31,12 +32,17 @@ const receiptSchema = z.object({
   status: z.enum(["issued", "cancelled"]),
   cancel_reason: z.string().nullable(),
   created_by: z.string(),
+  // The stay as it was when the receipt was issued.
+  stay_room: z.string().nullable(),
+  stay_bed: z.string().nullable(),
+  stay_arrival: z.string().nullable(),
+  stay_departure: z.string().nullable(),
 });
 
 export type Receipt = z.infer<typeof receiptSchema>;
 
 const columns =
-  "id, booking_id, amount, method, reference, paid_on, payer_name, covers, issued_on, receipt_number, status, cancel_reason, created_by";
+  "id, booking_id, amount, method, reference, paid_on, payer_name, covers, issued_on, receipt_number, status, cancel_reason, created_by, stay_room, stay_bed, stay_arrival, stay_departure";
 const isId = (id: string) => z.uuid().safeParse(id).success;
 
 export async function listPaymentsForBooking(bookingId: string): Promise<Receipt[]> {

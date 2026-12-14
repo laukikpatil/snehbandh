@@ -9,13 +9,14 @@ import type { BedRow, BookingStatus, StayRow } from "./occupancy";
 // Reading and changing bookings as the signed-in staff member. The database
 // refuses double bookings and anything their role does not allow.
 
-export type SaveResult = "saved" | "taken" | "bedUnusable" | "stage" | "notAllowed" | "failed";
+export type SaveResult = "saved" | "taken" | "bedUnusable" | "stage" | "tooEarly" | "notAllowed" | "failed";
 
 function saveResult(error: { code?: string; hint?: string | null; message?: string } | null): SaveResult {
   if (!error) return "saved";
   if (error.code === "23P01") return "taken"; // the no-double-booking rule
   if (error.hint === "bed_unusable") return "bedUnusable";
   if (error.hint === "stage") return "stage";
+  if (error.hint === "too_early") return "tooEarly";
   if (error.code === "42501") return "notAllowed";
   return "failed";
 }

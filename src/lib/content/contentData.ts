@@ -144,5 +144,7 @@ export async function addPhoto(file: Blob, input: NewPhotoInput): Promise<Conten
     alt_text: input.altText,
     sort_order: 0,
   });
+  // Without a record nothing would ever show or list the file, so remove it.
+  if (error) await supabase.storage.from("photos").remove([path]);
   return contentResult(error);
 }

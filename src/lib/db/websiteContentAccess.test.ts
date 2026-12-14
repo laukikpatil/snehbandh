@@ -110,4 +110,19 @@ describe("photo uploads", () => {
     await db.asServer((tx) => tx.query("insert into storage.buckets (id, name) values ('other', 'other')"));
     await expect(upload(STAFF, "other")).rejects.toThrow(/row-level security/);
   });
+
+  it("lets staff remove a file only while no photo record uses it", async () => {
+    const remove = (email: string, name: string) =>
+      db.asUser(email, async (tx) => {
+        const { rowCount } = await tx.query("delete from storage.objects where bucket_id = 'photos' and name = $1", [name]);
+        return rowCount;
+      });
+    const used = "3b7a3c2e-4f1d-4c8a-9e2b-1a2b3c4d5e6f.jpg";
+    await db.asServer((tx) =>
+      tx.query("insert into storage.objects (bucket_id, name) values ('photos', $1), ('photos', 'orphan.jpg')", [used]),
+    );
+    expect(await remove(STAFF, used)).toBe(0);
+    expect(await remove(STRANGER, "orphan.jpg")).toBe(0);
+    expect(await remove(STAFF, "orphan.jpg")).toBe(1);
+  });
 });

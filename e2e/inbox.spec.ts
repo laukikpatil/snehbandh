@@ -8,6 +8,8 @@ import { expect, test, type Browser, type Page, type TestInfo } from "@playwrigh
 const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 async function expectAccessible(page: Page) {
+  // Staff pages stream their tab title in just after the page itself.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
 }

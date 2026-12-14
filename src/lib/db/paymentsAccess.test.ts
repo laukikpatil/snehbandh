@@ -165,3 +165,43 @@ describe("who can see and record payments", () => {
     expect(JSON.stringify(log.rows)).not.toMatch(/Anil|123456789012/);
   });
 });
+
+describe("stays on receipts", () => {
+  it("a receipt keeps the stay it was issued for, even if the guest leaves early", async () => {
+    const receipt = await pay(STAFF);
+    await db.asUser(STAFF, async (tx) => {
+      await tx.query("update public.bookings set status = 'checked_in' where id = $1", [booking]);
+      await tx.query("select public.check_out($1, '2026-12-14')", [booking]);
+    });
+    const stay = await db.asUser(STAFF, async (tx) => {
+      const { rows } = await tx.query(
+        "select stay_room, stay_bed, stay_arrival::text, stay_departure::text from public.payments where id = $1",
+        [receipt.id],
+      );
+      return rows[0];
+    });
+    expect(stay).toEqual({ stay_room: "101", stay_bed: "A", stay_arrival: "2026-12-10", stay_departure: "2026-12-20" });
+  });
+
+  it("no payment can be recorded for a cancelled booking", async () => {
+    const cancelled = await db.asUser(STAFF, async (tx) => {
+      const { rows } = await tx.query<{ id: string }>(
+        `insert into public.bookings (facility_id, bed_id, guest_name, guest_phone, stay_length, arrival, departure)
+         select 'kagal', bed_id, 'Sunita Patil', '98765 11111', 'short', '2099-01-01', '2099-01-05'
+         from public.bookings where id = $1 returning id`,
+        [booking],
+      );
+      await tx.query("update public.bookings set status = 'cancelled' where id = $1", [rows[0].id]);
+      return rows[0].id;
+    });
+    await expect(
+      db.asUser(STAFF, (tx) =>
+        tx.query(
+          `insert into public.payments (facility_id, booking_id, amount, method, paid_on, payer_name)
+           values ('kagal', $1, 500, 'cash', '2026-12-12', 'Sunita Patil')`,
+          [cancelled],
+        ),
+      ),
+    ).rejects.toThrow(/cancelled booking/);
+  });
+});

@@ -7,7 +7,7 @@ import { getBooking, listBeds } from "@/lib/bookings/bookingData";
 import { formatRupees } from "@/lib/money";
 import { listPaymentsForBooking } from "@/lib/payments/paymentData";
 import { telHref, visitorPhone, whatsappHref } from "@/lib/contactLinks";
-import { longDate, shortDate } from "@/lib/dates";
+import { longDate, shortDate, todayInIndia } from "@/lib/dates";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { StageButton } from "../StageButton";
 
@@ -104,7 +104,11 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
         </h2>
         {booking.status === "reserved" ? (
           <div className="mt-3 flex flex-wrap gap-3">
-            {stage("checked_in", text.checkIn, true)}
+            {booking.arrival <= todayInIndia(new Date()) ? (
+              stage("checked_in", text.checkIn, true)
+            ) : (
+              <p className="w-full text-ink-soft">{text.checkInFrom.replace("{date}", longDate(booking.arrival))}</p>
+            )}
             {stage("cancelled", text.cancel)}
           </div>
         ) : null}

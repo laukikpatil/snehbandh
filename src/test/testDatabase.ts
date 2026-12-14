@@ -32,7 +32,7 @@ const supabaseBasics = `
     name text not null, owner_id text, created_at timestamptz default now()
   );
   alter table storage.objects enable row level security;
-  grant select, insert on storage.objects to authenticated;
+  grant select, insert, delete on storage.objects to authenticated;
   grant all on storage.buckets, storage.objects to service_role;
   create function auth.jwt() returns jsonb language sql stable as $$
     select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb

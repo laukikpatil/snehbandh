@@ -14,6 +14,8 @@ test("visitor arriving at the bare address lands on the English home page", asyn
 
 test("home page has no accessibility violations", async ({ page }) => {
   await page.goto("/en");
+  // Staff pages stream their tab title in just after the page itself.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
 });

@@ -185,6 +185,11 @@ them accommodation for short and long stays.
     Photos are shrunk on the phone before upload and stored in Supabase.
     Anything not yet filled in keeps showing the placeholder. Phase 2 is
     fully built and waits for the owner's Google setup and merge.
+  - Review of phase 2 (14 December 2026), with the owner's decisions: a
+    bed or room with a guest booked cannot be taken out of use or put under
+    maintenance; a guest is checked in only from their arrival day; no
+    payment is recorded for a cancelled booking; a receipt keeps the stay it
+    was issued for; impossible dates are refused with a plain message.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
 

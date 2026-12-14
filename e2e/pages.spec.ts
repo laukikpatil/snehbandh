@@ -25,6 +25,8 @@ for (const { path, heading } of pages) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
       await expect(page).toHaveTitle(`${heading} | Snehabandh`);
+      // Staff pages stream their tab title in just after the page itself.
+      await expect(page).toHaveTitle(/\S/);
       const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
       expect(results.violations).toEqual([]);
     });
@@ -54,6 +56,8 @@ test("visitor can move between pages using the menu", async ({ page }) => {
     "page",
   );
   // The open menu on a phone is checked for accessibility too.
+  // Staff pages stream their tab title in just after the page itself.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
 
@@ -128,6 +132,8 @@ test("a visitor can open a question to read its answer", async ({ page }) => {
   await expect(answer).toBeVisible();
   const opened = page.locator("details", { hasText: "How do I pay?" });
   await expect(opened.getByText("Draft answer – to be checked by Snehabandh")).toBeVisible();
+  // Staff pages stream their tab title in just after the page itself.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
 });

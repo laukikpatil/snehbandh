@@ -6,6 +6,7 @@
 import { randomUUID } from "node:crypto";
 import { activeStaff, isSuperAdmin, log, signedInEmail } from "./stand-in-auth.mjs";
 import { bookings } from "./stand-in-bookings.mjs";
+import { beds, rooms } from "./stand-in-rooms.mjs";
 
 const payments = [];
 const counters = new Map();
@@ -44,7 +45,18 @@ export function handlePayments({ method, url, body, headers }, reply) {
   if (method === "POST") {
     if (!staff) return reply(403, { code: "42501", message: "row-level security" });
     const input = JSON.parse(body);
-    if (!bookings.some((b) => b.id === input.booking_id)) return reply(409, { code: "23503", message: "Booking not found" });
+    const booking = bookings.find((b) => b.id === input.booking_id);
+    if (!booking) return reply(409, { code: "23503", message: "Booking not found" });
+    if (booking.status === "cancelled") {
+      return reply(400, { code: "23514", hint: "booking_cancelled", message: "No payment for a cancelled booking" });
+    }
+    const bed = beds.find((b) => b.id === booking.bed_id);
+    const stay = {
+      stay_room: rooms.find((r) => r.id === bed?.room_id)?.label ?? null,
+      stay_bed: bed?.label ?? null,
+      stay_arrival: booking.arrival,
+      stay_departure: booking.departure,
+    };
     const issued_on = todayInIndia();
     if (input.paid_on > issued_on || !(input.amount >= 1 && input.amount <= 1_000_000)) {
       return reply(400, { code: "23514", message: "check constraint" });
@@ -55,6 +67,7 @@ export function handlePayments({ method, url, body, headers }, reply) {
     const payment = {
       id: randomUUID(),
       ...input,
+      ...stay,
       issued_on,
       financial_year,
       receipt_number: `SB/${financial_year}/${String(number).padStart(4, "0")}`,

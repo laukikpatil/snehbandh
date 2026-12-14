@@ -28,7 +28,9 @@ export default async function RecordPaymentPage({ params }: PageProps<"/[lang]/a
         </Link>
       </p>
       <h1 className="mt-2 text-3xl font-bold text-leaf-dark">{text.newHeading}</h1>
-      {booking ? (
+      {booking?.status === "cancelled" ? (
+        <p className="mt-3 text-lg">{text.cancelledBooking}</p>
+      ) : booking ? (
         <>
           <p className="mt-3 text-lg">
             {text.forBooking.replace("{name}", booking.guest_name).replace("{dates}", stayDates(dict.bookings, booking))}

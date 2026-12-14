@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { StaffShell } from "@/components/admin/StaffShell";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getBooking, listBeds } from "@/lib/bookings/bookingData";
+import { getBooking } from "@/lib/bookings/bookingData";
 import { plainDate } from "@/lib/dates";
 import { getPayment } from "@/lib/payments/paymentData";
 import { requireStaff } from "@/lib/staff/requireStaff";
@@ -39,16 +39,17 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/admin/p
       </StaffShell>
     );
   }
-  const [booking, beds] = await Promise.all([getBooking(receipt.booking_id), listBeds()]);
-  const bed = booking ? beds.find((b) => b.id === booking.bed_id) : undefined;
-  const dates = booking
-    ? booking.departure
-      ? admin.receipt.dates.replace("{arrival}", plainDate(booking.arrival)).replace("{departure}", plainDate(booking.departure))
-      : admin.receipt.openEnded.replace("{arrival}", plainDate(booking.arrival))
+  const booking = await getBooking(receipt.booking_id);
+  // The stay as it was when the receipt was issued, so a reprint matches.
+  const dates = receipt.stay_arrival
+    ? receipt.stay_departure
+      ? admin.receipt.dates.replace("{arrival}", plainDate(receipt.stay_arrival)).replace("{departure}", plainDate(receipt.stay_departure))
+      : admin.receipt.openEnded.replace("{arrival}", plainDate(receipt.stay_arrival))
     : "";
-  const stay = bed
-    ? admin.receipt.stay.replace("{room}", bed.roomLabel).replace("{bed}", bed.label).replace("{dates}", dates)
-    : admin.receipt.stayNoBed.replace("{dates}", dates);
+  const stay =
+    receipt.stay_room && receipt.stay_bed
+      ? admin.receipt.stay.replace("{room}", receipt.stay_room).replace("{bed}", receipt.stay_bed).replace("{dates}", dates)
+      : admin.receipt.stayNoBed.replace("{dates}", dates);
   const cancelled = receipt.status === "cancelled";
 
   return (

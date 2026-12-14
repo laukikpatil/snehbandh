@@ -8,6 +8,8 @@ import { expect, test, type Browser, type Page, type TestInfo } from "@playwrigh
 const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 async function expectAccessible(page: Page) {
+  // Staff pages stream their tab title in just after the page itself.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
 }
@@ -94,6 +96,29 @@ test("an approved enquiry becomes a booking; the guest checks in and out; nobody
   await tonight.getByRole("link", { name: guest }).click();
   await staff.getByRole("button", { name: "Check in" }).click();
   await expect(staff.getByText("Status: Checked in")).toBeVisible();
+  const bookingAddress = staff.url();
+
+  // The room cannot go under maintenance while a guest is booked into it.
+  await staff.goto("/en/admin/rooms");
+  const roomCard = staff.getByRole("listitem").filter({ hasText: `Room ${room}` });
+  await roomCard.getByRole("button", { name: "Mark as under maintenance" }).click();
+  await expect(roomCard).toContainText("A guest is booked into this room.");
+  await expect(roomCard).toContainText("Available");
+  await expectAccessible(staff);
+
+  // A future booking cannot be checked in yet.
+  const later = new URLSearchParams({ stayLength: "short", arrival: inIndia(10), departure: inIndia(12) });
+  await staff.goto(`/en/admin/bookings/new?${later}`);
+  await staff.getByRole("radio", { name: new RegExp(`Room ${room}, bed B`) }).check();
+  await staff.getByRole("textbox", { name: "Guest's name" }).fill("Later Guest");
+  await staff.getByRole("textbox", { name: "Phone number for this stay" }).fill("98765 22222");
+  await staff.getByRole("button", { name: "Save booking" }).click();
+  await expect(staff.getByRole("heading", { level: 1, name: "Booking for Later Guest" })).toBeVisible();
+  await expect(staff.getByText(/Check in becomes available on the arrival day/)).toBeVisible();
+  await expect(staff.getByRole("button", { name: "Check in" })).toHaveCount(0);
+  await staff.getByRole("button", { name: "Cancel the booking" }).click();
+  await expect(staff.getByText("Status: Cancelled")).toBeVisible();
+  await staff.goto(bookingAddress);
 
   await staff.getByRole("navigation", { name: "Staff menu" }).getByRole("link", { name: "Calendar" }).click();
   await expect(staff.getByRole("heading", { level: 1, name: "Calendar" })).toBeVisible();

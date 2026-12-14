@@ -4,6 +4,7 @@
 // shown room types, staff can see everything and change a room's status,
 // and only super admins can add or change rooms.
 import { randomUUID } from "node:crypto";
+import { bedHasGuest } from "./stand-in-bookings.mjs";
 import { activeStaff, isSuperAdmin, log, signedInEmail } from "./stand-in-auth.mjs";
 
 export const roomTypes = [];
@@ -21,6 +22,9 @@ function changes(before, change) {
       .map(([key, value]) => [key, { from: before[key], to: value }]),
   );
 }
+
+const booked = { code: "23514", hint: "bed_booked", message: "A guest is booked" };
+const roomHasGuest = (roomId) => beds.some((b) => b.room_id === roomId && bedHasGuest(b.id));
 
 function setBeds(email, roomId, count) {
   for (let i = 1; i <= 6; i++) {
@@ -87,6 +91,7 @@ export function handleRooms({ method, url, body, headers }, reply) {
       if (!staff || !room) return reply(200, []);
       const change = JSON.parse(body);
       if (!isSuperAdmin(me) && Object.keys(change).some((key) => key !== "status")) return reply(403, denied);
+      if (change.status === "maintenance" && room.status === "available" && roomHasGuest(room.id)) return reply(400, booked);
       const details = changes(room, change);
       Object.assign(room, change);
       if (Object.keys(details).length) log(me, "changed", room, details, "rooms");
@@ -103,6 +108,10 @@ export function handleRooms({ method, url, body, headers }, reply) {
     const clash = rooms.find((r) => r.facility_id === type.facility_id && r.label === input.p_label && r.id !== input.p_id);
     if (clash) return reply(409, { code: "23505", message: "duplicate key" });
     let room = rooms.find((r) => r.id === input.p_id);
+    const dropping = room
+      ? beds.filter((b) => b.room_id === room.id && b.active && (input.p_active === false || b.label.charCodeAt(0) - 64 > input.p_beds))
+      : [];
+    if (dropping.some((b) => bedHasGuest(b.id))) return reply(400, booked);
     const fields = { room_type_id: type.id, label: input.p_label, active: input.p_active ?? true };
     if (!room) {
       room = { id: randomUUID(), facility_id: type.facility_id, status: "available", ...fields };

@@ -51,6 +51,31 @@ const book = (email: string, { bed, arrival, departure, length = "short" }: Book
     return rows[0].id;
   });
 
+// A fresh room, so a test's bookings never clash with others'. Returns
+// its last bed.
+let roomCount = 200;
+const newRoom = (beds = 1) =>
+  db.asUser(SUPER, async (tx) => {
+    const type = await tx.query<{ id: string }>("select id from public.room_types limit 1");
+    const room = await tx.query<{ id: string }>("select public.save_room(null, $1, $2, $3) as id", [
+      type.rows[0].id,
+      String(roomCount++),
+      beds,
+    ]);
+    const bed = await tx.query<{ id: string }>(
+      "select id from public.beds where room_id = $1 order by label desc limit 1",
+      [room.rows[0].id],
+    );
+    return { roomId: room.rows[0].id, typeId: type.rows[0].id, bedId: bed.rows[0].id };
+  });
+
+// Takes a test's own room out of use afterwards, so later tests that list
+// free beds see only the shared rooms.
+const retire = (roomId: string, typeId: string) =>
+  db.asUser(SUPER, (tx) =>
+    tx.query("select public.save_room(id, $2, label, 1, false) from public.rooms where id = $1", [roomId, typeId]),
+  );
+
 const setStatus = (id: string, status: string) =>
   db.asUser(STAFF, (tx) => tx.query("update public.bookings set status = $2 where id = $1", [id, status]));
 
@@ -91,7 +116,8 @@ describe("no double booking", () => {
 
 describe("stages", () => {
   it("goes reserved, checked in, checked out, and never backwards", async () => {
-    const id = await book(STAFF, { bed: bedA, arrival: "2027-05-01", departure: "2027-05-10" });
+    // A stay that has already begun, so checking in is allowed today.
+    const id = await book(STAFF, { bed: bedA, arrival: "2026-05-01", departure: "2026-05-10" });
     await expect(setStatus(id, "checked_out")).rejects.toThrow(/cannot go from reserved to checked_out/);
     await setStatus(id, "checked_in");
     await expect(setStatus(id, "cancelled")).rejects.toThrow(/cannot go/);
@@ -101,9 +127,10 @@ describe("stages", () => {
   });
 
   it("checking out early frees the bed from that day; a long stay gets its departure day", async () => {
-    const id = await book(STAFF, { bed: bedB, arrival: "2027-06-01", departure: null, length: "long" });
+    const { roomId, typeId, bedId } = await newRoom();
+    const id = await book(STAFF, { bed: bedId, arrival: "2026-06-01", departure: null, length: "long" });
     await setStatus(id, "checked_in");
-    await db.asUser(STAFF, (tx) => tx.query("select public.check_out($1, '2027-06-20')", [id]));
+    await db.asUser(STAFF, (tx) => tx.query("select public.check_out($1, '2026-06-20')", [id]));
     const row = await db.asUser(STAFF, async (tx) => {
       const { rows } = await tx.query<{ status: string; departure: string }>(
         "select status, departure::text from public.bookings where id = $1",
@@ -111,8 +138,37 @@ describe("stages", () => {
       );
       return rows[0];
     });
-    expect(row).toEqual({ status: "checked_out", departure: "2027-06-20" });
-    await book(STAFF, { bed: bedB, arrival: "2027-06-20", departure: "2027-06-25" });
+    expect(row).toEqual({ status: "checked_out", departure: "2026-06-20" });
+    await book(STAFF, { bed: bedId, arrival: "2026-06-20", departure: "2026-06-25" });
+    await retire(roomId, typeId);
+  });
+
+  it("checks a guest in only from their arrival day", async () => {
+    const id = await book(STAFF, { bed: bedA, arrival: "2099-01-01", departure: "2099-01-05" });
+    await expect(setStatus(id, "checked_in")).rejects.toThrow(/from their arrival day/);
+    await setStatus(id, "cancelled");
+  });
+});
+
+describe("beds and rooms with guests booked", () => {
+  it("cannot be taken out of use or put under maintenance until the booking is moved or ended", async () => {
+    const { roomId: room_id, typeId: room_type_id, bedId } = await newRoom(2);
+    const id = await book(STAFF, { bed: bedId, arrival: "2099-03-01", departure: "2099-03-05" });
+
+    await expect(
+      db.asUser(SUPER, (tx) => tx.query("select public.save_room($1, $2, 'Spare', 1)", [room_id, room_type_id])),
+    ).rejects.toThrow(/has a guest booked/);
+    await expect(
+      db.asUser(SUPER, (tx) => tx.query("select public.save_room($1, $2, 'Spare', 2, false)", [room_id, room_type_id])),
+    ).rejects.toThrow(/has a guest booked/);
+    await expect(
+      db.asUser(STAFF, (tx) => tx.query("update public.rooms set status = 'maintenance' where id = $1", [room_id])),
+    ).rejects.toThrow(/has a guest booked/);
+
+    await setStatus(id, "cancelled");
+    await db.asUser(STAFF, (tx) => tx.query("update public.rooms set status = 'maintenance' where id = $1", [room_id]));
+    await db.asUser(STAFF, (tx) => tx.query("update public.rooms set status = 'available' where id = $1", [room_id]));
+    await retire(room_id, room_type_id);
   });
 });
 

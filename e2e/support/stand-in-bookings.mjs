@@ -7,6 +7,16 @@ import { activeStaff, log, signedInEmail } from "./stand-in-auth.mjs";
 import { beds, rooms, roomTypes } from "./stand-in-rooms.mjs";
 
 export const bookings = [];
+const todayInIndia = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+
+/** True when a guest is booked into the bed for today or a later night. */
+export const bedHasGuest = (bedId) =>
+  bookings.some(
+    (b) =>
+      b.bed_id === bedId &&
+      (b.status === "reserved" || b.status === "checked_in") &&
+      (b.departure === null || b.departure > todayInIndia()),
+  );
 const live = (b) => b.status === "reserved" || b.status === "checked_in";
 const overlaps = (a1, d1, a2, d2) => (d2 === null || a1 < d2) && (d1 === null || a2 < d1);
 const usableBed = (bedId) => {
@@ -64,6 +74,9 @@ export function handleBookings({ method, url, body, headers }, reply) {
     const allowed = { reserved: ["checked_in", "cancelled"], checked_in: ["checked_out"] };
     if (!(allowed[booking.status] ?? []).includes(status)) {
       return reply(400, { code: "23514", hint: "stage", message: "A booking cannot go there" });
+    }
+    if (status === "checked_in" && booking.arrival > todayInIndia()) {
+      return reply(400, { code: "23514", hint: "too_early", message: "Checked in from the arrival day" });
     }
     log(me, "changed", booking, { status: { from: booking.status, to: status } }, "bookings");
     booking.status = status;

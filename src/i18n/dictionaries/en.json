@@ -702,7 +702,8 @@
       "results": {
         "duplicate": "That name is already used. Please choose another.",
         "notAllowed": "Only super admins can do this.",
-        "failed": "That did not save. Please try again."
+        "failed": "That did not save. Please try again.",
+        "booked": "A guest is booked into this room. Move or end that booking first (on the Bookings screen), then try again."
       },
       "optional": "(optional)"
     },
@@ -868,11 +869,13 @@
         "bedUnusable": "That bed cannot be booked right now (it may be under maintenance). Please choose another.",
         "stage": "That cannot be done at this stage. Please reload the page.",
         "notAllowed": "Only staff can do this.",
-        "failed": "That did not save. Please try again."
+        "failed": "That did not save. Please try again.",
+        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, cancel this booking and book again from today."
       },
       "paymentsHeading": "Payments",
       "noPayments": "No payments recorded for this booking yet.",
-      "recordPayment": "Record a payment"
+      "recordPayment": "Record a payment",
+      "checkInFrom": "Check in becomes available on the arrival day, {date}."
     },
     "calendar": {
       "heading": "Calendar",
@@ -929,7 +932,8 @@
       "results": {
         "locked": "An issued receipt cannot be changed, only cancelled.",
         "notAllowed": "Only a super admin can do this.",
-        "failed": "That did not save. Please try again."
+        "failed": "That did not save. Please try again.",
+        "bookingCancelled": "This booking was cancelled, so no payment can be recorded for it."
       },
       "notFound": "This receipt could not be found.",
       "backToPayments": "Back to payments",
@@ -944,7 +948,8 @@
       "cancel": "Cancel the receipt",
       "cancelling": "Cancelling…",
       "cancelledNotice": "This receipt was cancelled. Reason: {reason}",
-      "recordAgain": "Record the payment again"
+      "recordAgain": "Record the payment again",
+      "cancelledBooking": "This booking was cancelled, so no payment can be recorded for it."
     },
     "receipt": {
       "title": "Receipt",

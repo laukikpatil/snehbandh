@@ -7,10 +7,11 @@ import type { RoomInput, RoomTypeInput } from "./roomForms";
 // Reading and changing room types, rooms and beds as the signed-in person.
 // The database refuses anything their role does not allow.
 
-export type SaveResult = "saved" | "duplicate" | "notAllowed" | "failed";
+export type SaveResult = "saved" | "duplicate" | "booked" | "notAllowed" | "failed";
 
-function saveResult(error: { code?: string } | null): SaveResult {
+function saveResult(error: { code?: string; hint?: string | null } | null): SaveResult {
   if (!error) return "saved";
+  if (error.hint === "bed_booked") return "booked"; // a guest is booked into a bed being taken out of use
   if (error.code === "23505") return "duplicate";
   if (error.code === "42501") return "notAllowed";
   return "failed";
