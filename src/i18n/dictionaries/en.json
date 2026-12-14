@@ -670,7 +670,7 @@
         "confirmed": "Reopen"
       },
       "declineReason": "Reason for declining",
-      "declineReasonHint": "Optional. Only staff see this.",
+      "declineReasonHint": "Only staff see this.",
       "saving": "Saving…",
       "notesHeading": "Notes",
       "notesIntro": "Only staff see notes. Notes cannot be changed or deleted.",
