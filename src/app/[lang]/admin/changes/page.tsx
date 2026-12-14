@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { describeChange } from "@/lib/staff/changeLog";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
+import { listEnquiries, listVisits } from "@/lib/inbox/inboxData";
 import { listRooms, listRoomTypes } from "@/lib/rooms/roomData";
 import { listChanges, listStaff } from "@/lib/staff/staffData";
 
@@ -31,7 +32,14 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
       </StaffShell>
     );
   }
-  const [rows, staff, types, rooms] = await Promise.all([listChanges(), listStaff(), listRoomTypes(), listRooms()]);
+  const [rows, staff, types, rooms, enquiries, visits] = await Promise.all([
+    listChanges(),
+    listStaff(),
+    listRoomTypes(),
+    listRooms(),
+    listEnquiries(false),
+    listVisits(false),
+  ]);
   const roomName = (label: string) => text.roomName.replace("{label}", label);
   const typeNames = Object.fromEntries(types.map((t) => [t.id, t.name]));
   const roomNames = Object.fromEntries(rooms.map((r) => [r.id, roomName(r.label)]));
@@ -43,6 +51,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     ...typeNames,
     ...roomNames,
     ...Object.fromEntries(bedNames),
+    ...Object.fromEntries([...enquiries, ...visits].map((item) => [item.id, item.name])),
   };
   const wording = {
     ...text,

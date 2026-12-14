@@ -8,10 +8,12 @@
 // - /auth/v1/..., /rest/v1/staff, /rest/v1/change_log: sign-in and the
 //   staff list (see stand-in-auth.mjs)
 // - /rest/v1/room_types, rooms, rpc/save_room: rooms (stand-in-rooms.mjs)
+// - staff reading and handling enquiries, visits and notes (stand-in-inbox.mjs)
 // A request mentioning "Service Down" is refused, to test the failure screen.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { handleAuth } from "./stand-in-auth.mjs";
+import { handleInbox } from "./stand-in-inbox.mjs";
 import { handleRooms } from "./stand-in-rooms.mjs";
 
 const port = Number(process.env.PORT ?? 3199);
@@ -38,13 +40,19 @@ createServer((request, response) => {
     const req = { method, url, body, headers: request.headers };
     if (handleAuth(req, reply, redirect, html) !== false) return;
     if (handleRooms(req, reply) !== false) return;
+    const send = (status, headers) => {
+      response.writeHead(status, headers);
+      response.end();
+    };
+    if (handleInbox(req, reply, send, records) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });
 
     if (method === "POST" && url.startsWith("/rest/v1/")) {
       const table = url.slice("/rest/v1/".length).split("?")[0];
       const id = randomUUID();
-      records.push({ kind: "row", table, id, apikey: request.headers.apikey, row: JSON.parse(body) });
+      const createdAt = new Date().toISOString();
+      records.push({ kind: "row", table, id, createdAt, apikey: request.headers.apikey, row: JSON.parse(body) });
       return reply(201, [{ id }]);
     }
     if (method === "PATCH" && url.startsWith("/rest/v1/")) {

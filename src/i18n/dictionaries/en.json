@@ -354,7 +354,8 @@
       "changes": "Change log",
       "signOut": "Sign out",
       "signedInAs": "Signed in as {name}",
-      "rooms": "Rooms"
+      "rooms": "Rooms",
+      "inbox": "Inbox"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -377,16 +378,27 @@
     "today": {
       "heading": "Today",
       "greeting": "Namaste, {name}.",
-      "intro": "This is where each day starts. New enquiries, visits, arrivals and free beds will appear here as the staff screens are built.",
+      "intro": "This is where each day starts. Arrivals, departures and free beds will appear here as the staff screens are built.",
       "comingHeading": "Coming next",
       "coming": [
-        "New enquiries and visit requests, with one-tap call and WhatsApp",
         "Bookings, check-in and check-out",
         "Beds free tonight, and today's arrivals and departures"
       ],
       "manageStaff": "Manage staff",
       "readChanges": "Read the change log",
-      "manageRooms": "Rooms and beds"
+      "manageRooms": "Rooms and beds",
+      "newEnquiries": {
+        "zero": "No new enquiries.",
+        "one": "1 new enquiry",
+        "other": "{count} new enquiries"
+      },
+      "newVisits": {
+        "zero": "No new visit requests.",
+        "one": "1 new visit request",
+        "other": "{count} new visit requests"
+      },
+      "openInbox": "Open the inbox",
+      "inboxHeading": "Waiting for you"
     },
     "staff": {
       "heading": "Staff",
@@ -434,7 +446,9 @@
         "staff": "staff member",
         "room_types": "room type",
         "rooms": "room",
-        "beds": "bed"
+        "beds": "bed",
+        "enquiries": "enquiry",
+        "visit_requests": "visit request"
       },
       "fields": {
         "name": "Name",
@@ -451,7 +465,10 @@
         "room_id": "Room",
         "room_types.active": "On the website",
         "rooms.active": "In use",
-        "beds.active": "In use"
+        "beds.active": "In use",
+        "enquiries.status": "Status",
+        "visit_requests.status": "Status",
+        "decline_reason": "Reason for declining"
       },
       "values": {
         "role": {
@@ -477,6 +494,18 @@
         "beds.active": {
           "true": "Yes",
           "false": "No"
+        },
+        "enquiries.status": {
+          "new": "New",
+          "reviewed": "Reviewed",
+          "approved": "Approved",
+          "declined": "Declined"
+        },
+        "visit_requests.status": {
+          "new": "New",
+          "confirmed": "Confirmed",
+          "visited": "Visited",
+          "cancelled": "Cancelled"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -570,6 +599,91 @@
         "failed": "That did not save. Please try again."
       },
       "optional": "(optional)"
+    },
+    "inbox": {
+      "heading": "Inbox",
+      "intro": "Stay enquiries and visit requests from the website. Call or WhatsApp the person, add a note, then mark what happened.",
+      "showOpen": "Showing only those that need attention.",
+      "showAll": "Showing everything, including finished ones.",
+      "toAll": "Show everything",
+      "toOpen": "Show only those that need attention",
+      "enquiriesHeading": "Stay enquiries",
+      "visitsHeading": "Visit requests",
+      "noEnquiries": "No enquiries waiting.",
+      "noVisits": "No visit requests waiting.",
+      "received": "Received {when}",
+      "visitOn": "Visit on {date}, {time}",
+      "open": "Open",
+      "openLabel": "Open {kind} from {name}",
+      "kinds": {
+        "enquiry": "enquiry",
+        "visit": "visit request"
+      },
+      "back": "Back to inbox",
+      "notFound": "This enquiry or visit request could not be found.",
+      "enquiryHeading": "Enquiry from {name}",
+      "visitHeading": "Visit request from {name}",
+      "call": "Call {phone}",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "WhatsApp {name}",
+      "details": "Details",
+      "fields": {
+        "phone": "Phone",
+        "received": "Received",
+        "stayFor": "Stay is for",
+        "stayLength": "Length of stay",
+        "preferredDates": "Preferred dates",
+        "roomType": "Room type",
+        "message": "Message",
+        "visitDate": "Day",
+        "timeOfDay": "Time",
+        "visitors": "People coming",
+        "status": "Status",
+        "declineReason": "Reason for declining"
+      },
+      "notGiven": "Not given",
+      "enquiryStatus": {
+        "new": "New",
+        "reviewed": "Reviewed",
+        "approved": "Approved",
+        "declined": "Declined"
+      },
+      "visitStatus": {
+        "new": "New",
+        "confirmed": "Confirmed",
+        "visited": "Visited",
+        "cancelled": "Cancelled"
+      },
+      "statusHeading": "What happened?",
+      "enquiryActions": {
+        "reviewed": "Mark as reviewed",
+        "approved": "Approve",
+        "declined": "Decline"
+      },
+      "visitActions": {
+        "confirmed": "Mark as confirmed",
+        "visited": "Mark as visited",
+        "cancelled": "Cancel the visit"
+      },
+      "reopen": {
+        "reviewed": "Reopen",
+        "confirmed": "Reopen"
+      },
+      "declineReason": "Reason for declining",
+      "declineReasonHint": "Optional. Only staff see this.",
+      "saving": "Saving…",
+      "notesHeading": "Notes",
+      "notesIntro": "Only staff see notes. Notes cannot be changed or deleted.",
+      "noNotes": "No notes yet.",
+      "noteBy": "{when} · {who}",
+      "addNote": "Add a note",
+      "noteHint": "For example: Called, will visit on Sunday morning.",
+      "saveNote": "Save note",
+      "noteSaved": "Note saved.",
+      "results": {
+        "notAllowed": "Only staff can do this.",
+        "failed": "That did not save. Please try again."
+      }
     }
   }
 }

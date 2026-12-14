@@ -179,12 +179,15 @@ describe("who may get an account (sign-up hook)", () => {
   });
 });
 
-describe("enquiries and visit requests stay locked for now", () => {
-  it("staff cannot read them until the enquiries screen arrives", async () => {
-    for (const table of ["enquiries", "visit_requests"]) {
-      await expect(db.asUser(SUPER, (tx) => tx.query(`select * from public.${table}`))).rejects.toThrow(
-        /permission denied/,
-      );
+describe("enquiries and visit requests", () => {
+  // Staff read them on the inbox screens (rules in inboxAccess.test.ts);
+  // former staff and signed-in strangers still see nothing.
+  it("stay hidden from anyone who is not active staff", async () => {
+    for (const email of [GONE, STRANGER]) {
+      for (const table of ["enquiries", "visit_requests"]) {
+        const rows = await db.asUser(email, async (tx) => (await tx.query(`select id from public.${table}`)).rows);
+        expect(rows).toEqual([]);
+      }
     }
   });
 });

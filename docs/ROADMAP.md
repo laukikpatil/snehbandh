@@ -154,6 +154,13 @@ them accommodation for short and long stays.
     enquiry form show the room types staff entered (the placeholders until
     there are any). Nothing is ever deleted, only taken out of use, and
     every change is in the change log.
+  - Step 3 is built (14 December 2026): the "Inbox" staff screen lists stay
+    enquiries and visit requests that need attention, with one-tap Call and
+    WhatsApp buttons. Staff add notes (kept, never edited) and mark what
+    happened: an enquiry is reviewed, approved or declined (with an optional
+    private reason); a visit is confirmed, visited or cancelled. "Today"
+    shows how many new ones are waiting. Status changes are in the change
+    log without the visitor's personal details.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
 
