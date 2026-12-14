@@ -32,11 +32,13 @@ const bookingSchema = z.object({
   departure: z.string().nullable(),
   status: z.enum(["reserved", "checked_in", "checked_out", "cancelled"]),
   created_by: z.string(),
+  resident_id: z.string().nullable(),
 });
 
 export type Booking = z.infer<typeof bookingSchema>;
 
-const columns = "id, bed_id, enquiry_id, guest_name, guest_phone, stay_length, arrival, departure, status, created_by";
+const columns =
+  "id, bed_id, enquiry_id, guest_name, guest_phone, stay_length, arrival, departure, status, created_by, resident_id";
 const isId = (id: string) => z.uuid().safeParse(id).success;
 
 export const toStay = (b: Booking): StayRow => ({

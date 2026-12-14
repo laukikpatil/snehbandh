@@ -22,7 +22,7 @@ export type EnquiryErrorCode =
 const placeholderRoomIds: readonly string[] = roomTypes.map((room) => room.id);
 
 /** 10 to 15 digits, allowing spaces, dashes, brackets and a leading +. Fits Indian and overseas numbers. */
-function isPhone(value: string): boolean {
+export function isPhone(value: string): boolean {
   if (!/^\+?[\d\s\-()]+$/.test(value)) return false;
   const digits = value.replace(/\D/g, "").length;
   return digits >= 10 && digits <= 15;

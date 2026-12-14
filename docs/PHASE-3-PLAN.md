@@ -1,6 +1,6 @@
 # Phase 3 plan: residents and money
 
-Status: draft, waiting for the owner's approval (14 December 2026).
+Status: approved by the owner on 14 December 2026; step 1 built, step 2 next.
 
 Phase 3 adds proper records for the people who stay, lets families pay
 online by a link, and opens the public site in Marathi. It builds on the
@@ -29,7 +29,7 @@ phase 2 staff tools, which must be live first.
 ## Build order
 
 1. Resident records: list, resident page, contacts, consent, stay history,
-   and the care staff mark on the Staff screen.
+   and the care staff mark on the Staff screen. **Built.**
 2. Health notes, readable and changeable only by care staff and super
    admins; changes logged without copying the notes themselves.
 3. Resident's data: download one resident's data, and remove personal and

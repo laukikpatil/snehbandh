@@ -90,7 +90,7 @@ test.describe("Managing staff (super admin)", () => {
     await page.getByRole("textbox", { name: "Name" }).fill(name);
     await page.getByRole("textbox", { name: "Gmail address" }).fill(` ${email.toUpperCase()} `);
     await page.getByRole("button", { name: "Add staff member" }).click();
-    await expect(page.getByRole("status")).toHaveText(`${name} has been added and can now sign in.`);
+    await expect(page.getByRole("status")).toHaveText(`${name} has been added. Until the website has its own domain, also add their Gmail address in Google Cloud (Google Auth Platform → Audience → Test users), then they can sign in.`);
 
     const card = page.getByRole("listitem").filter({ hasText: email });
     await expect(card).toContainText("Staff");

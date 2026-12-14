@@ -7,6 +7,7 @@ import { describeChange } from "@/lib/staff/changeLog";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
 import { listBookings } from "@/lib/bookings/bookingData";
+import { listResidents } from "@/lib/residents/residentData";
 import { listRecentPayments } from "@/lib/payments/paymentData";
 import { listFaq, listPhotos, listTeam, listTextIds } from "@/lib/content/contentData";
 import { listEnquiries, listVisits } from "@/lib/inbox/inboxData";
@@ -35,7 +36,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
       </StaffShell>
     );
   }
-  const [rows, staff, types, rooms, enquiries, visits, bookings, payments, texts, faq, team, photos] = await Promise.all([
+  const [rows, staff, types, rooms, enquiries, visits, bookings, payments, texts, faq, team, photos, residents] = await Promise.all([
     listChanges(),
     listStaff(),
     listRoomTypes(),
@@ -48,6 +49,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     listFaq(),
     listTeam(),
     listPhotos(),
+    listResidents(),
   ]);
   const textLabels: Record<string, string> = text.values.key;
   const roomName = (label: string) => text.roomName.replace("{label}", label);
@@ -58,6 +60,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
   );
   const names = {
     ...Object.fromEntries(staff.map((s) => [s.id, s.name])),
+    ...Object.fromEntries(residents.map((r) => [r.id, r.fullName])),
     ...typeNames,
     ...roomNames,
     ...Object.fromEntries(bedNames),

@@ -43,8 +43,10 @@ export function handleBookings({ method, url, body, headers }, reply) {
     const before = q.get("arrival")?.replace(/^lt\./, "");
     const after = q.get("or")?.match(/departure\.gt\.([\d-]+)/)?.[1];
     const statuses = q.get("status")?.match(/^in\.\((.*)\)$/)?.[1]?.split(",");
+    const resident = q.get("resident_id");
     const rows = bookings
       .filter((b) => !id || b.id === id)
+      .filter((b) => !resident || (resident === "not.is.null" ? b.resident_id : b.resident_id === resident.replace(/^eq\./, "")))
       .filter((b) => !statuses || statuses.includes(b.status))
       .filter((b) => !before || b.arrival < before)
       .filter((b) => !after || b.departure === null || b.departure > after)
@@ -60,7 +62,7 @@ export function handleBookings({ method, url, body, headers }, reply) {
     if (clash(input.bed_id, input.arrival, input.departure)) {
       return reply(409, { code: "23P01", message: "conflicting key value violates exclusion constraint" });
     }
-    const booking = { id: randomUUID(), status: "reserved", created_by: me, enquiry_id: null, ...input };
+    const booking = { id: randomUUID(), status: "reserved", created_by: me, enquiry_id: null, resident_id: null, ...input };
     bookings.push(booking);
     const { guest_name, guest_phone, ...details } = booking; // eslint-disable-line no-unused-vars
     log(me, "added", booking, details, "bookings");

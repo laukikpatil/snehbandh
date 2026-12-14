@@ -123,6 +123,28 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
         ) : null}
       </section>
 
+      <section aria-labelledby="resident-heading" className="mt-8">
+        <h2 id="resident-heading" className="text-2xl font-bold text-leaf-dark">
+          {text.residentHeading}
+        </h2>
+        {booking.resident_id ? (
+          <p className="mt-2">
+            <Link href={`/${lang}/admin/residents/${booking.resident_id}`} className={link}>
+              {text.openResident}
+            </Link>
+          </p>
+        ) : booking.status === "cancelled" ? null : (
+          <>
+            <p className="mt-2 text-ink-soft">{text.noResident}</p>
+            <p>
+              <Link href={`/${lang}/admin/residents/new?booking=${booking.id}`} className={link}>
+                {text.addResident}
+              </Link>
+            </p>
+          </>
+        )}
+      </section>
+
       <section aria-labelledby="payments-heading" className="mt-8">
         <h2 id="payments-heading" className="text-2xl font-bold text-leaf-dark">
           {text.paymentsHeading}

@@ -7,6 +7,7 @@ import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff, type StaffMember } from "@/lib/staff/roles";
 import { listStaff } from "@/lib/staff/staffData";
 import { AddStaffForm } from "./AddStaffForm";
+import type { StaffChange } from "./actions";
 import { StaffRowButton } from "./StaffRowButton";
 
 export default async function StaffPage({ params }: PageProps<"/[lang]/admin/staff">) {
@@ -68,7 +69,7 @@ function StaffCard({
   isMe: boolean;
 }) {
   const text = dict.staff;
-  const button = (change: "makeSuperAdmin" | "makeStaff" | "removeAccess" | "giveAccessBack") => (
+  const button = (change: StaffChange) => (
     <StaffRowButton
       lang={lang}
       id={person.id}
@@ -85,12 +86,14 @@ function StaffCard({
       </p>
       <p className="break-all text-ink-soft">{person.email}</p>
       <p className="mt-1 font-semibold">{person.active ? dict.roles[person.role] : text.noAccess}</p>
+      {person.active && person.role === "staff" && person.care ? <p className="text-ink-soft">{text.careLabel}</p> : null}
       {/* No buttons on your own card, so nobody locks themselves out by accident. */}
       {isMe ? null : (
         <div className="mt-3 flex flex-wrap gap-3">
           {person.active ? (
             <>
               {button(person.role === "staff" ? "makeSuperAdmin" : "makeStaff")}
+              {person.role === "staff" ? button(person.care ? "removeCare" : "makeCare") : null}
               {button("removeAccess")}
             </>
           ) : (

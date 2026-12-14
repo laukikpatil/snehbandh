@@ -9,9 +9,16 @@ export type StaffMember = {
   name: string;
   role: StaffRole;
   active: boolean;
+  /** Care staff see residents' health notes. */
+  care: boolean;
 };
 
 /** Super admins add and remove staff and read the change log. */
 export function canManageStaff(role: StaffRole): boolean {
   return role === "super_admin";
+}
+
+/** Super admins and care staff see residents' health notes. */
+export function canSeeHealthNotes(staff: Pick<StaffMember, "role" | "care">): boolean {
+  return staff.role === "super_admin" || staff.care;
 }
