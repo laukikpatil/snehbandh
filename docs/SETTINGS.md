@@ -69,6 +69,13 @@ Set in Supabase, not in Vercel:
 In Google Cloud the client's redirect address is
 `https://hbpofutiimxwgwtuugzw.supabase.co/auth/v1/callback`.
 
+**The Google sign-in is in "Testing" mode** (Google Auth Platform →
+Audience). Google only publishes it once the site has its own domain and a
+privacy policy page. Until then, **every staff member's Gmail address must
+be added twice**: on the website's Staff screen, and in Google Cloud under
+Google Auth Platform → Audience → Test users (up to 100). Publish the app
+there at launch, after which the second step is no longer needed.
+
 ## Browser tests only
 
 `RESEND_API_URL` points email at a stand-in service during browser tests
