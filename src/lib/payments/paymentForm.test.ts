@@ -50,6 +50,10 @@ describe("parsePayment", () => {
       ok: false,
       errors: { paidOn: "paidInFuture" },
     });
+    expect(parsePayment({ ...valid, paidOn: "2026-11-31" }, TODAY)).toEqual({
+      ok: false,
+      errors: { paidOn: "dateInvalid" },
+    });
     expect(parsePayment({ ...valid, paidOn: "14/12/2026" }, TODAY)).toEqual({
       ok: false,
       errors: { paidOn: "dateInvalid" },

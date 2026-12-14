@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dateTimeInIndia, longDate, plainDate, shortDate, todayInIndia } from "./dates";
+import { addDays, dateTimeInIndia, isIsoDate, longDate, plainDate, shortDate, todayInIndia } from "./dates";
 
 describe("dates", () => {
   it("writes a date out in full", () => {
@@ -31,5 +31,15 @@ describe("India dates", () => {
 describe("plainDate", () => {
   it("writes the day, month and year for receipts", () => {
     expect(plainDate("2026-12-04")).toBe("4 December 2026");
+  });
+});
+
+describe("isIsoDate", () => {
+  it("accepts real calendar days only", () => {
+    expect(isIsoDate("2028-02-29")).toBe(true);
+    expect(isIsoDate("2027-02-29")).toBe(false);
+    expect(isIsoDate("2026-02-31")).toBe(false);
+    expect(isIsoDate("2026-13-01")).toBe(false);
+    expect(isIsoDate("14/12/2026")).toBe(false);
   });
 });

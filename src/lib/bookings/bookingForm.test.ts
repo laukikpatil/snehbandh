@@ -16,6 +16,13 @@ describe("stay dates", () => {
     });
   });
 
+  it("refuses a day that is not on the calendar", () => {
+    expect(parseStayDates({ stayLength: "short", arrival: "2027-02-30", departure: "2027-03-02" })).toEqual({
+      ok: false,
+      errors: { arrival: "dateInvalid" },
+    });
+  });
+
   it("explains each problem", () => {
     expect(parseStayDates({ stayLength: "short", arrival: "2027-01-10", departure: "" })).toEqual({
       ok: false,

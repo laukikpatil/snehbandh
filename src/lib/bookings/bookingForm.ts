@@ -1,11 +1,11 @@
 import { z } from "zod";
+import { isIsoDate } from "@/lib/dates";
 import { nameField, phoneField } from "@/lib/enquiry";
 
 // Checking the booking form. Error codes are looked up in admin.errors.
 // The database checks the same rules again and refuses double bookings.
 
-const isoDate = /^\d{4}-\d{2}-\d{2}$/;
-const validDate = (value: string) => isoDate.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+const validDate = isIsoDate;
 
 const datesSchema = z
   .object({

@@ -27,7 +27,9 @@ export default async function BookingsPage({ params }: PageProps<"/[lang]/admin/
 async function Screen({ lang, dict }: { lang: string; dict: Dictionary["admin"] }) {
   const me = await requireStaff(lang);
   const today = todayInIndia(new Date());
-  const [bookings, beds] = await Promise.all([listBookings(today, addDays(today, 3650)), listBeds()]);
+  // From 90 days back, so guests due to leave today, or who stayed on past their
+  // departure day without checking out, are still listed as staying.
+  const [bookings, beds] = await Promise.all([listBookings(addDays(today, -90), addDays(today, 3650)), listBeds()]);
   const bedNames = new Map(beds.map((b) => [b.id, { room: b.roomLabel, bed: b.label }]));
   const staying = bookings.filter((b) => b.status === "checked_in");
   const coming = bookings.filter((b) => b.status === "reserved");

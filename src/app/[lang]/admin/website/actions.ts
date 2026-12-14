@@ -53,9 +53,10 @@ async function run(
   const attempt = previous.attempt + 1;
   const outcome = await saver(values);
   if (typeof outcome === "object") return { status: "invalid", errors: outcome.errors, values, attempt };
-  if (outcome !== "saved") return { status: "problem", errors: {}, values, attempt, result: outcome };
-  // The public pages show the change straight away.
+  // The public pages show the change straight away. Refreshed after a problem
+  // too: a form with several fields may have saved some before it stopped.
   updateTag(SITE_CONTENT_TAG);
+  if (outcome !== "saved") return { status: "problem", errors: {}, values, attempt, result: outcome };
   return { status: "saved", errors: {}, values, attempt };
 }
 

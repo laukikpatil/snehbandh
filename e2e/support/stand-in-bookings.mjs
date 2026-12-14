@@ -32,8 +32,10 @@ export function handleBookings({ method, url, body, headers }, reply) {
     const id = q.get("id")?.replace(/^eq\./, "");
     const before = q.get("arrival")?.replace(/^lt\./, "");
     const after = q.get("or")?.match(/departure\.gt\.([\d-]+)/)?.[1];
+    const statuses = q.get("status")?.match(/^in\.\((.*)\)$/)?.[1]?.split(",");
     const rows = bookings
       .filter((b) => !id || b.id === id)
+      .filter((b) => !statuses || statuses.includes(b.status))
       .filter((b) => !before || b.arrival < before)
       .filter((b) => !after || b.departure === null || b.departure > after)
       .sort((a, b) => a.arrival.localeCompare(b.arrival))

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isIsoDate } from "@/lib/dates";
 import { nameField } from "@/lib/enquiry";
 
 // Checking the payment form and the cancel-a-receipt form. Error codes are
@@ -7,8 +8,7 @@ import { nameField } from "@/lib/enquiry";
 export const paymentMethods = ["upi", "bank", "cash"] as const;
 export type PaymentMethod = (typeof paymentMethods)[number];
 
-const isoDate = /^\d{4}-\d{2}-\d{2}$/;
-const validDate = (value: string) => isoDate.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+const validDate = isIsoDate;
 const optionalText = (max: number) =>
   z
     .string()

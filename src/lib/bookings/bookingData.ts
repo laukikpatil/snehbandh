@@ -47,17 +47,21 @@ export const toStay = (b: Booking): StayRow => ({
   status: b.status,
 });
 
-/** Live bookings (reserved or staying) and those that overlap [from, to). */
-export async function listBookings(from: string, to: string): Promise<Booking[]> {
+/**
+ * Bookings that overlap [from, to): only live ones (reserved or staying)
+ * unless `all` is set, so cancelled open-ended stays never crowd out
+ * current ones.
+ */
+export async function listBookings(from: string, to: string, { all = false } = {}): Promise<Booking[]> {
   const supabase = await createStaffClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("bookings")
     .select(columns)
     .eq("facility_id", organisation.facilityId)
     .lt("arrival", to)
-    .or(`departure.is.null,departure.gt.${from}`)
-    .order("arrival")
-    .limit(500);
+    .or(`departure.is.null,departure.gt.${from}`);
+  if (!all) query = query.in("status", ["reserved", "checked_in"]);
+  const { data, error } = await query.order("arrival").limit(500);
   if (error) throw new Error(`Could not read bookings (${error.code})`);
   return z.array(bookingSchema).parse(data);
 }

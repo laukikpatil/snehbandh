@@ -28,7 +28,7 @@ async function Screen({ lang, dict }: { lang: string; dict: Dictionary["admin"] 
   const today = todayInIndia(new Date());
   const [receipts, bookings] = await Promise.all([
     listRecentPayments(addDays(today, -90)),
-    listBookings("2000-01-01", "2100-01-01"),
+    listBookings("2000-01-01", "2100-01-01", { all: true }),
   ]);
   const guests = new Map(bookings.map((b) => [b.id, b.guest_name]));
   const month = today.slice(0, 7);

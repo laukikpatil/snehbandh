@@ -42,7 +42,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     listRooms(),
     listEnquiries(false),
     listVisits(false),
-    listBookings("2000-01-01", "2100-01-01"),
+    listBookings("2000-01-01", "2100-01-01", { all: true }),
     listRecentPayments("2000-01-01"),
     listTextIds(),
     listFaq(),

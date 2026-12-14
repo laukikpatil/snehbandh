@@ -6,7 +6,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { listBeds, listBookings, toStay } from "@/lib/bookings/bookingData";
 import { buildCalendar, calendarDays, type CalendarCell } from "@/lib/bookings/occupancy";
-import { addDays, longDate, shortDate, todayInIndia } from "@/lib/dates";
+import { addDays, isIsoDate, longDate, shortDate, todayInIndia } from "@/lib/dates";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
 const DAYS = 14;
@@ -35,7 +35,7 @@ async function Screen({
   const me = await requireStaff(lang);
   const today = todayInIndia(new Date());
   const asked = (await searchParams).from;
-  const from = typeof asked === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : today;
+  const from = typeof asked === "string" && isIsoDate(asked) ? asked : today;
   const days = calendarDays(from, DAYS);
   const to = addDays(from, DAYS);
   const [beds, bookings] = await Promise.all([listBeds(), listBookings(from, to)]);
