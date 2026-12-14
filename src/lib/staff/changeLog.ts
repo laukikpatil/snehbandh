@@ -32,10 +32,11 @@ const changeSchema = z.union([
   z.object({ from: z.unknown(), to: z.unknown() }),
 ]);
 
-function showValue(field: string, value: unknown, text: ChangeLogText): string {
+/** Wording for "table.field" wins over wording for "field" alone. */
+function showValue(table: string, field: string, value: unknown, text: ChangeLogText): string {
   if (value === null || value === undefined || value === "") return text.empty;
   const key = String(value);
-  return text.values[field]?.[key] ?? key;
+  return text.values[`${table}.${field}`]?.[key] ?? text.values[field]?.[key] ?? key;
 }
 
 /**
@@ -47,17 +48,20 @@ export function describeChange(
   text: ChangeLogText,
   names: Record<string, string> = {},
 ): ChangeLogEntry {
-  const fieldLabel = (field: string) => text.fields[field] ?? field;
+  const table = row.table_name;
+  const known = (field: string) => `${table}.${field}` in text.fields || field in text.fields;
+  const fieldLabel = (field: string) => text.fields[`${table}.${field}`] ?? text.fields[field] ?? field;
+  const show = (field: string, value: unknown) => showValue(table, field, value, text);
   const subject =
     names[row.record_id] ?? (typeof row.details.name === "string" ? row.details.name : `#${row.record_id}`);
   const lines = Object.entries(row.details).flatMap(([field, value]): string[] => {
-    if (!(field in text.fields)) return [];
-    if (row.action !== "changed") return [`${fieldLabel(field)}: ${showValue(field, value, text)}`];
+    if (!known(field)) return [];
+    if (row.action !== "changed") return [`${fieldLabel(field)}: ${show(field, value)}`];
     const change = changeSchema.safeParse(value);
     if (!change.success) return [];
     if ("hidden" in change.data) return [`${fieldLabel(field)}: ${text.hidden}`];
     return [
-      `${fieldLabel(field)}: ${showValue(field, change.data.from, text)} → ${showValue(field, change.data.to, text)}`,
+      `${fieldLabel(field)}: ${show(field, change.data.from)} → ${show(field, change.data.to)}`,
     ];
   });
   return {

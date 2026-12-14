@@ -1,6 +1,6 @@
 # Phase 2 plan: staff tools
 
-Status: approved by the owner on 13 December 2026; step 1 built, waiting for the owner's Google setup. English
+Status: approved by the owner on 13 December 2026; steps 1 and 2 built, waiting for the owner's Google setup. English
 only for staff screens; public content stays ready for Marathi.
 
 Phase 2 gives up to 10 staff members simple, phone-friendly screens to run
@@ -42,6 +42,7 @@ at a time, and plain words.
 1. Staff sign-in, roles, the change log, and an empty "Today" screen.
    **Built; live once the Google setup is done.**
 2. Rooms and beds, with prices; the public Rooms page reads from them.
+   **Built (14 December 2026).**
 3. Enquiries and visits inbox, with notes and status changes.
 4. Bookings, check-in and check-out, the occupancy calendar, and the full
    "Today" screen.

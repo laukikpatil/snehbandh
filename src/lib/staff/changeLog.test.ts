@@ -56,4 +56,20 @@ describe("change log sentences", () => {
     expect(entry.lines).toEqual(["Name: changed (personal details not shown)"]);
     expect(entry.summary).toBe("Changed staff member: #abc");
   });
+
+  it("uses wording for one table's field when there is some, and names from the caller", () => {
+    const wording: ChangeLogText = {
+      ...text,
+      tables: { ...text.tables, rooms: "room" },
+      fields: { ...text.fields, "rooms.room_type_id": "Room type" },
+      values: { ...text.values, "rooms.active": { true: "In use", false: "Not in use" }, room_type_id: { t1: "Twin room" } },
+    };
+    const entry = describeChange(
+      { ...base, action: "changed", table_name: "rooms", record_id: "r1", details: { active: { from: true, to: false }, room_type_id: { from: null, to: "t1" } } },
+      wording,
+      { r1: "Room 101" },
+    );
+    expect(entry.summary).toBe("Changed room: Room 101");
+    expect(entry.lines).toEqual(["Access: In use → Not in use", "Room type: – → Twin room"]);
+  });
 });

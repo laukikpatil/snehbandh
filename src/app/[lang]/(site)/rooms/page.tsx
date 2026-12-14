@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { PageSection, PageTemplate } from "@/components/PageTemplate";
 import {
@@ -6,9 +7,9 @@ import {
   PlaceholderBlock,
   PlaceholderImage,
 } from "@/components/Placeholder";
-import { roomTypes } from "@/content/rooms";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { publicRoomTypes, type PublicRoomType } from "@/lib/rooms/publicRoomTypes";
 import { pageMetadata } from "@/lib/seo";
 import { formatRupees } from "@/lib/money";
 
@@ -28,7 +29,9 @@ export async function generateMetadata({
 export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { rooms, placeholder } = await getDictionary(lang);
+  const dict = await getDictionary(lang);
+  const { rooms, placeholder } = dict;
+  const roomTypes = await publicRoomTypes(dict);
   const price = (amount: number | null) =>
     amount === null ? <Missing text={placeholder.toBeAdded} /> : formatRupees(amount);
 
@@ -38,12 +41,10 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
         <ul className="grid gap-4 md:grid-cols-3">
           {roomTypes.map((room) => (
             <li key={room.id}>
-              <PlaceholderBlock tag={placeholder.tag}>
+              <RoomCard room={room} tag={placeholder.tag}>
                 <PlaceholderImage text={placeholder.photo} className="h-40" />
-                <h3 className="mt-3 text-xl font-semibold text-leaf">
-                  {rooms.types[room.id].name}
-                </h3>
-                <p className="text-ink-soft">{rooms.types[room.id].description}</p>
+                <h3 className="mt-3 text-xl font-semibold text-leaf">{room.name}</h3>
+                {room.description ? <p className="text-ink-soft">{room.description}</p> : null}
                 <dl className="mt-3 border-t border-sand pt-3">
                   <div className="flex flex-wrap justify-between gap-x-4 py-1">
                     <dt className="font-semibold">{rooms.fromPerDay}</dt>
@@ -54,7 +55,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
                     <dd>{price(room.fromPerMonth)}</dd>
                   </div>
                 </dl>
-              </PlaceholderBlock>
+              </RoomCard>
             </li>
           ))}
         </ul>
@@ -86,4 +87,10 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
       </PageSection>
     </PageTemplate>
   );
+}
+
+/** Placeholder room types keep the dashed "placeholder" frame; real ones get a plain card. */
+function RoomCard({ room, tag, children }: { room: PublicRoomType; tag: string; children: ReactNode }) {
+  if (room.placeholder) return <PlaceholderBlock tag={tag}>{children}</PlaceholderBlock>;
+  return <div className="h-full rounded-xl border-2 border-sand bg-white p-4">{children}</div>;
 }

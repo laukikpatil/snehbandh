@@ -353,7 +353,8 @@
       "staff": "Staff",
       "changes": "Change log",
       "signOut": "Sign out",
-      "signedInAs": "Signed in as {name}"
+      "signedInAs": "Signed in as {name}",
+      "rooms": "Rooms"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -384,7 +385,8 @@
         "Beds free tonight, and today's arrivals and departures"
       ],
       "manageStaff": "Manage staff",
-      "readChanges": "Read the change log"
+      "readChanges": "Read the change log",
+      "manageRooms": "Rooms and beds"
     },
     "staff": {
       "heading": "Staff",
@@ -429,13 +431,27 @@
         "removed": "Removed"
       },
       "tables": {
-        "staff": "staff member"
+        "staff": "staff member",
+        "room_types": "room type",
+        "rooms": "room",
+        "beds": "bed"
       },
       "fields": {
         "name": "Name",
         "email": "Email",
         "role": "Role",
-        "active": "Access"
+        "active": "Access",
+        "description": "Description",
+        "from_per_day": "From, per day",
+        "from_per_month": "From, per month",
+        "sort_order": "Position",
+        "label": "Number or name",
+        "status": "Status",
+        "room_type_id": "Room type",
+        "room_id": "Room",
+        "room_types.active": "On the website",
+        "rooms.active": "In use",
+        "beds.active": "In use"
       },
       "values": {
         "role": {
@@ -445,22 +461,115 @@
         "active": {
           "true": "Can sign in",
           "false": "Cannot sign in"
+        },
+        "status": {
+          "available": "Available",
+          "maintenance": "Under maintenance"
+        },
+        "room_types.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "rooms.active": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "beds.active": {
+          "true": "Yes",
+          "false": "No"
         }
       },
       "hidden": "changed (personal details not shown)",
-      "emptyValue": "–"
+      "emptyValue": "–",
+      "roomName": "Room {label}",
+      "bedName": "Room {room}, bed {label}"
     },
     "errorSummary": "Please check the following:",
     "errors": {
       "required": "Please fill in this field.",
       "nameTooShort": "Please enter at least 2 letters.",
       "tooLong": "This is too long. Please shorten it.",
-      "emailInvalid": "Please enter an email address, for example name@gmail.com."
+      "emailInvalid": "Please enter an email address, for example name@gmail.com.",
+      "priceInvalid": "Please enter whole rupees using numbers only, for example 1,200.",
+      "orderInvalid": "Please enter a number from 0 to 999.",
+      "bedsInvalid": "Please choose 1 to 6 beds.",
+      "choose": "Please choose one."
     },
     "problem": {
       "heading": "This screen could not load",
       "body": "Please try again. If it keeps happening, tell a super admin.",
       "retry": "Try again"
+    },
+    "rooms": {
+      "heading": "Rooms",
+      "intro": "Room types and prices shown on the website, and each room with its beds. Anyone on the staff can mark a room as under maintenance; only super admins can add or change rooms.",
+      "typesHeading": "Room types",
+      "typesIntro": "These appear on the public Rooms page and in the enquiry form, in this order.",
+      "noTypes": "No room types yet. Until one is added, the website shows the placeholder room types.",
+      "addType": "Add a room type",
+      "roomsHeading": "Rooms and beds",
+      "noRooms": "No rooms yet.",
+      "noRoomsNeedType": "Add a room type first, then add rooms.",
+      "addRoom": "Add a room",
+      "edit": "Change",
+      "editLabel": "Change {name}",
+      "perDay": "From, per day",
+      "perMonth": "From, per month",
+      "notSet": "Not set",
+      "hidden": "Hidden from the website",
+      "roomTitle": "Room {label}",
+      "bedCount": {
+        "one": "1 bed",
+        "other": "{count} beds"
+      },
+      "bedsList": "Beds: {beds}",
+      "notInUse": "Not in use",
+      "status": {
+        "available": "Available",
+        "maintenance": "Under maintenance"
+      },
+      "markMaintenance": "Mark as under maintenance",
+      "markAvailable": "Mark as available",
+      "saving": "Saving…",
+      "back": "Back to rooms",
+      "onlySuperAdmins": "Only super admins can add or change rooms and room types.",
+      "notFound": "This room or room type could not be found.",
+      "typeForm": {
+        "newHeading": "Add a room type",
+        "editHeading": "Change room type",
+        "name": "Name",
+        "nameHint": "For example: Single room, Twin room",
+        "description": "Description",
+        "descriptionHint": "One or two sentences for visitors.",
+        "fromPerDay": "From price per day (₹)",
+        "fromPerMonth": "From price per month (₹)",
+        "priceHint": "Whole rupees. Leave blank to show \"To be added\".",
+        "sortOrder": "Position in the list",
+        "sortOrderHint": "Lower numbers come first. Leave blank for 0.",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this type from visitors without losing it.",
+        "save": "Save room type",
+        "saved": "Saved."
+      },
+      "roomForm": {
+        "newHeading": "Add a room",
+        "editHeading": "Change room {label}",
+        "label": "Room number or name",
+        "labelHint": "For example: 101, or Garden room",
+        "roomType": "Room type",
+        "beds": "Number of beds",
+        "bedsHint": "Beds are labelled A, B, C… Lowering the number takes the last beds out of use; nothing is deleted.",
+        "active": "In use",
+        "activeHint": "Untick if the room is no longer used at all.",
+        "save": "Save room",
+        "saved": "Saved."
+      },
+      "results": {
+        "duplicate": "That name is already used. Please choose another.",
+        "notAllowed": "Only super admins can do this.",
+        "failed": "That did not save. Please try again."
+      },
+      "optional": "(optional)"
     }
   }
 }

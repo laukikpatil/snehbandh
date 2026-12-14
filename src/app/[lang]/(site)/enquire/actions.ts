@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { submitEnquiry } from "@/lib/enquiries/submitEnquiry";
 import type { FormState } from "@/lib/forms/formState";
 import { runForm } from "@/lib/forms/runForm";
+import { publicRoomTypes } from "@/lib/rooms/publicRoomTypes";
 
 const fields = [
   "name",
@@ -23,7 +24,8 @@ export async function sendEnquiry(
   formData: FormData,
 ): Promise<FormState> {
   const dict = await getDictionary(isLocale(lang) ? lang : defaultLocale);
+  const rooms = await publicRoomTypes(dict);
   return runForm(previous, formData, fields, (values) =>
-    submitEnquiry({ ...values, consent: values.consent === "yes" }, dict),
+    submitEnquiry({ ...values, consent: values.consent === "yes" }, dict, undefined, rooms),
   );
 }

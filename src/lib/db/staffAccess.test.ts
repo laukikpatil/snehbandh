@@ -188,3 +188,19 @@ describe("enquiries and visit requests stay locked for now", () => {
     }
   });
 });
+
+describe("the role checks", () => {
+  it("always answer yes or no, never 'unknown'", async () => {
+    const answers = async (email: string) =>
+      db.asUser(email, async (tx) => {
+        const { rows } = await tx.query<{ staff: boolean | null; super: boolean | null }>(
+          "select public.is_staff() as staff, public.is_super_admin() as super",
+        );
+        return rows[0];
+      });
+    expect(await answers(STRANGER)).toEqual({ staff: false, super: false });
+    expect(await answers(GONE)).toEqual({ staff: false, super: false });
+    expect(await answers(STAFF)).toEqual({ staff: true, super: false });
+    expect(await answers(SUPER)).toEqual({ staff: true, super: true });
+  });
+});

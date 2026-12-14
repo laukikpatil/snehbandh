@@ -37,16 +37,20 @@ function session(email) {
   return { access_token: accessToken, token_type: "bearer", expires_in: 3600, expires_at: now + 3600, refresh_token: refreshToken, user };
 }
 
-const activeStaff = (email) => staff.find((s) => s.active && s.email === email);
-const isSuperAdmin = (email) => activeStaff(email)?.role === "super_admin";
+export const activeStaff = (email) => staff.find((s) => s.active && s.email === email);
+export const isSuperAdmin = (email) => activeStaff(email)?.role === "super_admin";
 
-function log(email, action, record, details) {
+/** The signed-in email for a request, if any. */
+export const signedInEmail = (headers) => tokens.get((headers.authorization ?? "").replace(/^Bearer /, ""));
+
+/** Adds a change-log entry, as the database's log_change() trigger does. */
+export function log(email, action, record, details, table = "staff") {
   changeLog.unshift({
     id: String(changeLog.length + 1),
     changed_at: new Date().toISOString(),
     changed_by: email,
     action,
-    table_name: "staff",
+    table_name: table,
     record_id: record.id,
     details,
   });

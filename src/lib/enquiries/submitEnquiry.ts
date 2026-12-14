@@ -4,19 +4,24 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { deliver } from "@/lib/delivery";
 import { buildEnquiryEmail } from "@/lib/email/enquiryEmail";
 import { parseEnquiry } from "@/lib/enquiry";
+import { choosePublicRoomTypes } from "@/lib/rooms/roomTypeChoice";
 import type { SubmitResult } from "@/lib/forms/formState";
 import { enquiryWhatsAppText } from "@/lib/whatsappText";
 
 const defaultSteps = { deliver, now: () => new Date() };
 export type SubmitEnquirySteps = typeof defaultSteps;
 
-/** Checks a stay enquiry, then saves it and emails the NGO inbox. */
+/**
+ * Checks a stay enquiry, then saves it and emails the NGO inbox. `rooms` are
+ * the room types visitors could choose from (the placeholders by default).
+ */
 export async function submitEnquiry(
   input: unknown,
   dict: Dictionary,
   steps: SubmitEnquirySteps = defaultSteps,
+  rooms: readonly { id: string; name: string }[] = choosePublicRoomTypes(null, dict),
 ): Promise<SubmitResult> {
-  const parsed = parseEnquiry(input);
+  const parsed = parseEnquiry(input, rooms.map((room) => room.id));
   if (!parsed.ok) return { status: "invalid", errors: parsed.errors };
   const { enquiry } = parsed;
 
@@ -34,7 +39,7 @@ export async function submitEnquiry(
       consent_at: steps.now().toISOString(),
       consent_text: dict.enquiry.consent,
     },
-    email: buildEnquiryEmail(enquiry, dict),
+    email: buildEnquiryEmail(enquiry, dict, rooms),
   });
   return delivered
     ? { status: "sent", whatsappText: enquiryWhatsAppText(enquiry, dict) }

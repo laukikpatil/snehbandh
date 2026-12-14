@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { AdminTextProvider } from "@/components/admin/AdminText";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -27,7 +28,10 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-3xl px-4 py-6">
-        <AdminTextProvider problem={dict.admin.problem}>{children}</AdminTextProvider>
+        <AdminTextProvider problem={dict.admin.problem}>
+          {/* Screens whose address holds an id (e.g. one room) wait here while it is read. */}
+          <Suspense fallback={<p>{dict.admin.loading}</p>}>{children}</Suspense>
+        </AdminTextProvider>
       </main>
     </>
   );

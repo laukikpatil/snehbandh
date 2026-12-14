@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageTemplate } from "@/components/PageTemplate";
 import { organisation } from "@/content/organisation";
-import { roomTypes } from "@/content/rooms";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { NOT_SURE, stayForOptions, stayLengthOptions } from "@/lib/enquiry";
+import { publicRoomTypes } from "@/lib/rooms/publicRoomTypes";
 import { EnquiryForm } from "./EnquiryForm";
 
 export async function generateMetadata({
@@ -27,6 +27,7 @@ export default async function EnquirePage({ params }: PageProps<"/[lang]/enquire
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const { enquire, enquiry } = dict;
+  const rooms = await publicRoomTypes(dict);
 
   const options = {
     stayFor: stayForOptions.map((value) => ({ value, label: enquiry.stayFor[value] })),
@@ -36,7 +37,7 @@ export default async function EnquirePage({ params }: PageProps<"/[lang]/enquire
       hint: enquire.stayLengthHints[value],
     })),
     roomType: [
-      ...roomTypes.map(({ id }) => ({ value: id, label: dict.rooms.types[id].name })),
+      ...rooms.map(({ id, name }) => ({ value: id, label: name })),
       { value: NOT_SURE, label: enquiry.roomNotSure },
     ],
   };

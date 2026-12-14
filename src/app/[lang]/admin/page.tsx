@@ -37,8 +37,15 @@ async function Today({ lang, dict }: { lang: string; dict: Dictionary["admin"] }
           ))}
         </ul>
       </section>
+      <ul className="mt-6 space-y-1">
+        <li>
+          <Link href={`/${lang}/admin/rooms`} className={link}>
+            {text.manageRooms}
+          </Link>
+        </li>
+      </ul>
       {canManageStaff(staff.role) ? (
-        <ul className="mt-6 space-y-1">
+        <ul className="space-y-1">
           <li>
             <Link href={`/${lang}/admin/staff`} className={link}>
               {text.manageStaff}

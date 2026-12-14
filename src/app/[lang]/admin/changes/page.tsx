@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { describeChange } from "@/lib/staff/changeLog";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
+import { listRooms, listRoomTypes } from "@/lib/rooms/roomData";
 import { listChanges, listStaff } from "@/lib/staff/staffData";
 
 export default async function ChangesPage({ params }: PageProps<"/[lang]/admin/changes">) {
@@ -30,9 +31,24 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
       </StaffShell>
     );
   }
-  const [rows, staff] = await Promise.all([listChanges(), listStaff()]);
-  const names = Object.fromEntries(staff.map((s) => [s.id, s.name]));
-  const wording = { ...text, empty: text.emptyValue };
+  const [rows, staff, types, rooms] = await Promise.all([listChanges(), listStaff(), listRoomTypes(), listRooms()]);
+  const roomName = (label: string) => text.roomName.replace("{label}", label);
+  const typeNames = Object.fromEntries(types.map((t) => [t.id, t.name]));
+  const roomNames = Object.fromEntries(rooms.map((r) => [r.id, roomName(r.label)]));
+  const bedNames = rooms.flatMap((r) =>
+    r.beds.map((b) => [b.id, text.bedName.replace("{room}", r.label).replace("{label}", b.label)]),
+  );
+  const names = {
+    ...Object.fromEntries(staff.map((s) => [s.id, s.name])),
+    ...typeNames,
+    ...roomNames,
+    ...Object.fromEntries(bedNames),
+  };
+  const wording = {
+    ...text,
+    empty: text.emptyValue,
+    values: { ...text.values, room_type_id: typeNames, room_id: roomNames },
+  };
   const entries = rows.map((row) => describeChange(row, wording, names));
 
   return (

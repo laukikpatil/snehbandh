@@ -7,10 +7,12 @@
 // - GET /records           everything received, for tests to check
 // - /auth/v1/..., /rest/v1/staff, /rest/v1/change_log: sign-in and the
 //   staff list (see stand-in-auth.mjs)
+// - /rest/v1/room_types, rooms, rpc/save_room: rooms (stand-in-rooms.mjs)
 // A request mentioning "Service Down" is refused, to test the failure screen.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { handleAuth } from "./stand-in-auth.mjs";
+import { handleRooms } from "./stand-in-rooms.mjs";
 
 const port = Number(process.env.PORT ?? 3199);
 const records = [];
@@ -33,7 +35,9 @@ createServer((request, response) => {
     };
     const { method, url = "" } = request;
     if (method === "GET" && url === "/health") return reply(200, { ok: true });
-    if (handleAuth({ method, url, body, headers: request.headers }, reply, redirect, html) !== false) return;
+    const req = { method, url, body, headers: request.headers };
+    if (handleAuth(req, reply, redirect, html) !== false) return;
+    if (handleRooms(req, reply) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });
 

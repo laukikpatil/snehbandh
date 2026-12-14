@@ -146,8 +146,16 @@ them accommodation for short and long stays.
     roles and remove access on the "Staff" screen, and read every change on
     the "Change log" screen. The database enforces all of this, and the
     rules are tested. Waiting on the owner: the Google setup and the first
-    super admin's Gmail address. Decided so far: Sign in with Google, beds rather than
-  whole rooms, receipts shared as PDF, staff edit all public content.
+    super admin's Gmail address.
+  - Step 2 is built (14 December 2026): the "Rooms" staff screen lists room
+    types with their "from" prices, and each room with its beds (A, B, C…).
+    Super admins add and change room types and rooms; anyone on the staff
+    can mark a room as under maintenance. The public Rooms page and the
+    enquiry form show the room types staff entered (the placeholders until
+    there are any). Nothing is ever deleted, only taken out of use, and
+    every change is in the change log.
+  - Decided so far: Sign in with Google, beds rather than whole rooms,
+    receipts shared as PDF, staff edit all public content.
 
 ## Phases
 
