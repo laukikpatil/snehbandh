@@ -20,7 +20,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
   const dict = await getDictionary(lang);
   return (
     <>
-      <header className="bg-leaf-dark text-white">
+      <header className="bg-leaf-dark text-white print:hidden">
         <div className="mx-auto flex min-h-16 w-full max-w-3xl items-center px-4">
           <Link href={`/${lang}/admin`} className="text-xl font-bold">
             {dict.admin.title}

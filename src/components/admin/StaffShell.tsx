@@ -8,7 +8,7 @@ type Props = {
   lang: string;
   dict: Dictionary["admin"];
   staff: StaffMember;
-  current: "today" | "inbox" | "bookings" | "calendar" | "rooms" | "staff" | "changes";
+  current: "today" | "inbox" | "bookings" | "calendar" | "payments" | "rooms" | "staff" | "changes";
   children: ReactNode;
 };
 
@@ -19,6 +19,7 @@ export function StaffShell({ lang, dict, staff, current, children }: Props) {
     { key: "inbox", href: `/${lang}/admin/inbox`, label: dict.nav.inbox },
     { key: "bookings", href: `/${lang}/admin/bookings`, label: dict.nav.bookings },
     { key: "calendar", href: `/${lang}/admin/calendar`, label: dict.nav.calendar },
+    { key: "payments", href: `/${lang}/admin/payments`, label: dict.nav.payments },
     { key: "rooms", href: `/${lang}/admin/rooms`, label: dict.nav.rooms },
     ...(canManageStaff(staff.role)
       ? [
@@ -29,7 +30,7 @@ export function StaffShell({ lang, dict, staff, current, children }: Props) {
   ];
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-sand pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-sand pb-4 print:hidden">
         <p className="text-ink-soft">
           {dict.nav.signedInAs.replace("{name}", staff.name)} · {dict.roles[staff.role]}
         </p>
@@ -42,7 +43,7 @@ export function StaffShell({ lang, dict, staff, current, children }: Props) {
           </button>
         </form>
       </div>
-      <nav aria-label={dict.nav.label} className="mt-4">
+      <nav aria-label={dict.nav.label} className="mt-4 print:hidden">
         <ul className="flex flex-wrap gap-2">
           {items.map((item) => (
             <li key={item.key}>

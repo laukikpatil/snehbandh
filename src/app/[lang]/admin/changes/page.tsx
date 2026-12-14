@@ -7,6 +7,7 @@ import { describeChange } from "@/lib/staff/changeLog";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
 import { listBookings } from "@/lib/bookings/bookingData";
+import { listRecentPayments } from "@/lib/payments/paymentData";
 import { listEnquiries, listVisits } from "@/lib/inbox/inboxData";
 import { listRooms, listRoomTypes } from "@/lib/rooms/roomData";
 import { listChanges, listStaff } from "@/lib/staff/staffData";
@@ -33,7 +34,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
       </StaffShell>
     );
   }
-  const [rows, staff, types, rooms, enquiries, visits, bookings] = await Promise.all([
+  const [rows, staff, types, rooms, enquiries, visits, bookings, payments] = await Promise.all([
     listChanges(),
     listStaff(),
     listRoomTypes(),
@@ -41,6 +42,7 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     listEnquiries(false),
     listVisits(false),
     listBookings("2000-01-01", "2100-01-01"),
+    listRecentPayments("2000-01-01"),
   ]);
   const roomName = (label: string) => text.roomName.replace("{label}", label);
   const typeNames = Object.fromEntries(types.map((t) => [t.id, t.name]));
@@ -55,11 +57,13 @@ async function ChangesScreen({ lang, dict }: { lang: string; dict: Dictionary["a
     ...Object.fromEntries(bedNames),
     ...Object.fromEntries([...enquiries, ...visits].map((item) => [item.id, item.name])),
     ...Object.fromEntries(bookings.map((b) => [b.id, b.guest_name])),
+    ...Object.fromEntries(payments.map((p) => [p.id, p.receipt_number])),
   };
+  const bookingNames = Object.fromEntries(bookings.map((b) => [b.id, b.guest_name]));
   const wording = {
     ...text,
     empty: text.emptyValue,
-    values: { ...text.values, room_type_id: typeNames, room_id: roomNames, bed_id: Object.fromEntries(bedNames) },
+    values: { ...text.values, room_type_id: typeNames, room_id: roomNames, bed_id: Object.fromEntries(bedNames), booking_id: bookingNames },
   };
   const entries = rows.map((row) => describeChange(row, wording, names));
 

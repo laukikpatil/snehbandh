@@ -29,3 +29,10 @@ body {
   outline: 3px solid var(--color-leaf);
   outline-offset: 3px;
 }
+
+/* Printed pages and saved PDFs (receipts) use plain white paper. */
+@media print {
+  body {
+    background: white;
+  }
+}

@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import { activeStaff, log, signedInEmail } from "./stand-in-auth.mjs";
 import { beds, rooms, roomTypes } from "./stand-in-rooms.mjs";
 
-const bookings = [];
+export const bookings = [];
 const live = (b) => b.status === "reserved" || b.status === "checked_in";
 const overlaps = (a1, d1, a2, d2) => (d2 === null || a1 < d2) && (d1 === null || a2 < d1);
 const usableBed = (bedId) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dateTimeInIndia, longDate, shortDate, todayInIndia } from "./dates";
+import { addDays, dateTimeInIndia, longDate, plainDate, shortDate, todayInIndia } from "./dates";
 
 describe("dates", () => {
   it("writes a date out in full", () => {
@@ -25,5 +25,11 @@ describe("India dates", () => {
 
   it("writes short dates", () => {
     expect(shortDate("2026-12-14")).toBe("Mon, 14 Dec");
+  });
+});
+
+describe("plainDate", () => {
+  it("writes the day, month and year for receipts", () => {
+    expect(plainDate("2026-12-04")).toBe("4 December 2026");
   });
 });

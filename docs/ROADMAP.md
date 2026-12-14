@@ -168,6 +168,16 @@ them accommodation for short and long stays.
     night. The "Calendar" shows every bed night by night, and "Today" shows
     arrivals, departures, guests staying tonight and beds free tonight. The
     database itself refuses two bookings for the same bed on the same night.
+  - Step 5 is built (14 December 2026): on a booking, staff choose "Record a
+    payment" (amount, UPI, bank transfer or cash, reference, date, payer)
+    and the database issues the next receipt number for the financial year,
+    e.g. SB/2026-27/0001. The receipt opens ready to "Save as PDF or print"
+    and share on WhatsApp. Receipts are never edited; a super admin cancels
+    a wrong one with a reason and staff record it again. The "Payments"
+    screen lists recent receipts and the total received this month. Waiting
+    on the owner: the trust's legal name, PAN and registration number for
+    the receipt, confirmation of the "SB" prefix, and whether the
+    accountant says stay receipts need GST details.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
 

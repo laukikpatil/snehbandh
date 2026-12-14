@@ -357,7 +357,8 @@
       "rooms": "Rooms",
       "inbox": "Inbox",
       "bookings": "Bookings",
-      "calendar": "Calendar"
+      "calendar": "Calendar",
+      "payments": "Payments"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -383,7 +384,6 @@
       "intro": "This is where each day starts: who arrives, who leaves, and what is waiting in the inbox.",
       "comingHeading": "Coming next",
       "coming": [
-        "Payments and receipts",
         "Editing the website's text and photographs"
       ],
       "manageStaff": "Manage staff",
@@ -469,7 +469,8 @@
         "beds": "bed",
         "enquiries": "enquiry",
         "visit_requests": "visit request",
-        "bookings": "booking"
+        "bookings": "booking",
+        "payments": "payment"
       },
       "fields": {
         "name": "Name",
@@ -494,7 +495,14 @@
         "arrival": "Arrival",
         "departure": "Departure",
         "stay_length": "Length of stay",
-        "bed_id": "Bed"
+        "bed_id": "Bed",
+        "amount": "Amount (₹)",
+        "method": "Paid by",
+        "paid_on": "Paid on",
+        "receipt_number": "Receipt no.",
+        "payments.status": "Status",
+        "cancel_reason": "Reason for cancelling",
+        "booking_id": "Booking"
       },
       "values": {
         "role": {
@@ -542,6 +550,15 @@
         "stay_length": {
           "short": "Short stay",
           "long": "Long stay"
+        },
+        "method": {
+          "upi": "UPI",
+          "bank": "Bank transfer",
+          "cash": "Cash"
+        },
+        "payments.status": {
+          "issued": "Issued",
+          "cancelled": "Cancelled"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -563,7 +580,10 @@
       "departureNeeded": "A short stay needs a departure day.",
       "departureAfterArrival": "The departure day must be after the arrival day.",
       "chooseBed": "Please choose a bed.",
-      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example 98765 43210."
+      "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example 98765 43210.",
+      "amountInvalid": "Please enter whole rupees from 1 to 10,00,000, using numbers only, for example 12,500.",
+      "paidInFuture": "The payment date cannot be after today.",
+      "reasonTooShort": "Please write at least 3 letters."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -804,7 +824,10 @@
         "stage": "That cannot be done at this stage. Please reload the page.",
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again."
-      }
+      },
+      "paymentsHeading": "Payments",
+      "noPayments": "No payments recorded for this booking yet.",
+      "recordPayment": "Record a payment"
     },
     "calendar": {
       "heading": "Calendar",
@@ -821,6 +844,85 @@
       "today": "Back to today",
       "noBeds": "No rooms yet. A super admin can add rooms and beds on the Rooms screen.",
       "scrollHint": "On a phone, swipe sideways to see more nights."
+    },
+    "payments": {
+      "heading": "Payments",
+      "intro": "Receipts issued in the last 90 days, newest first. To record a payment, open the guest's booking and choose \"Record a payment\".",
+      "thisMonth": "Received this month: {amount}",
+      "thisMonthHint": "Cancelled receipts are not counted.",
+      "none": "No receipts issued in the last 90 days.",
+      "bookingsLink": "Go to bookings",
+      "open": "Open",
+      "openLabel": "Open receipt {number}",
+      "row": "{date} · {method}",
+      "status": {
+        "issued": "Issued",
+        "cancelled": "Cancelled"
+      },
+      "methods": {
+        "upi": "UPI",
+        "bank": "Bank transfer",
+        "cash": "Cash"
+      },
+      "newHeading": "Record a payment",
+      "forBooking": "For the booking of {name}, {dates}.",
+      "back": "Back to the booking",
+      "amount": "Amount received, in rupees",
+      "amountHint": "Whole rupees only, for example 12,500.",
+      "method": "How was it paid?",
+      "reference": "Payment reference",
+      "referenceHint": "For UPI, the 12-digit transaction number; for a bank transfer, the UTR number. Leave blank for cash.",
+      "paidOn": "Date paid",
+      "payerName": "Received from",
+      "payerHint": "The name of the person who paid, as it should appear on the receipt.",
+      "covers": "What it is for",
+      "coversHint": "For example \"Advance\" or \"December stay\". If left blank, the receipt shows the stay dates.",
+      "optional": "(optional)",
+      "save": "Save and issue receipt",
+      "saving": "Saving…",
+      "checkFirst": "Please check the details: an issued receipt cannot be changed, only cancelled.",
+      "results": {
+        "locked": "An issued receipt cannot be changed, only cancelled.",
+        "notAllowed": "Only a super admin can do this.",
+        "failed": "That did not save. Please try again."
+      },
+      "notFound": "This receipt could not be found.",
+      "backToPayments": "Back to payments",
+      "openBooking": "Open the booking",
+      "print": "Save as PDF or print",
+      "printHint": "On a phone, choose \"Save as PDF\" as the printer, then share the file on WhatsApp.",
+      "issuedBy": "Recorded by {email}",
+      "cancelHeading": "Cancel this receipt",
+      "cancelHint": "Only if it is wrong. The receipt keeps its number and is marked cancelled; then record the payment again to issue a correct one.",
+      "cancelReason": "Why is it being cancelled?",
+      "cancelReasonHint": "Only staff see this.",
+      "cancel": "Cancel the receipt",
+      "cancelling": "Cancelling…",
+      "cancelledNotice": "This receipt was cancelled. Reason: {reason}",
+      "recordAgain": "Record the payment again"
+    },
+    "receipt": {
+      "title": "Receipt",
+      "legalNamePlaceholder": "Trust's legal name – to be added",
+      "registration": "Registration no.: {value}",
+      "pan": "PAN: {value}",
+      "number": "Receipt no.",
+      "date": "Date",
+      "receivedFrom": "Received from",
+      "amount": "Amount",
+      "inWords": "In words",
+      "paidBy": "Paid by",
+      "reference": "Reference",
+      "paidOn": "Paid on",
+      "for": "For",
+      "guest": "Guest",
+      "stay": "Stay at Snehabandh, Room {room}, bed {bed}, {dates}",
+      "stayNoBed": "Stay at Snehabandh, {dates}",
+      "dates": "{arrival} to {departure}",
+      "openEnded": "from {arrival}",
+      "notDonation": "This is a receipt for accommodation. It is not a donation receipt and carries no tax benefit under section 80G.",
+      "signatory": "Authorised signatory",
+      "cancelled": "CANCELLED"
     }
   }
 }

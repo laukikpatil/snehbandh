@@ -4,8 +4,10 @@ import { StaffShell } from "@/components/admin/StaffShell";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getBooking, listBeds } from "@/lib/bookings/bookingData";
+import { formatRupees } from "@/lib/money";
+import { listPaymentsForBooking } from "@/lib/payments/paymentData";
 import { telHref, visitorPhone, whatsappHref } from "@/lib/contactLinks";
-import { longDate } from "@/lib/dates";
+import { longDate, shortDate } from "@/lib/dates";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { StageButton } from "../StageButton";
 
@@ -18,7 +20,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
   if (!isLocale(lang)) notFound();
   const dict = (await getDictionary(lang)).admin;
   const me = await requireStaff(lang);
-  const [booking, beds] = await Promise.all([getBooking(id), listBeds()]);
+  const [booking, beds, payments] = await Promise.all([getBooking(id), listBeds(), listPaymentsForBooking(id)]);
   const text = dict.bookings;
 
   const back = (
@@ -114,6 +116,41 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
         ) : null}
         {booking.status === "checked_out" || booking.status === "cancelled" ? (
           <p className="mt-3 text-lg">{text.finished}</p>
+        ) : null}
+      </section>
+
+      <section aria-labelledby="payments-heading" className="mt-8">
+        <h2 id="payments-heading" className="text-2xl font-bold text-leaf-dark">
+          {text.paymentsHeading}
+        </h2>
+        {payments.length === 0 ? (
+          <p className="mt-3 text-lg">{text.noPayments}</p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {payments.map((p) => (
+              <li key={p.id}>
+                <Link
+                  href={`/${lang}/admin/payments/${p.id}`}
+                  aria-label={dict.payments.openLabel.replace("{number}", p.receipt_number)}
+                  className={link}
+                >
+                  {p.receipt_number}
+                </Link>{" "}
+                · {formatRupees(p.amount)} · {shortDate(p.issued_on)} · {dict.payments.methods[p.method]}
+                {p.status === "cancelled" ? ` · ${dict.payments.status.cancelled}` : ""}
+              </li>
+            ))}
+          </ul>
+        )}
+        {booking.status !== "cancelled" ? (
+          <p className="mt-4">
+            <Link
+              href={`/${lang}/admin/bookings/${booking.id}/pay`}
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-leaf bg-white px-6 text-lg font-semibold text-leaf-dark hover:bg-sand"
+            >
+              {text.recordPayment}
+            </Link>
+          </p>
         ) : null}
       </section>
     </StaffShell>
