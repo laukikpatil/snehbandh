@@ -19,9 +19,11 @@ import { handleAuth } from "./stand-in-auth.mjs";
 import { handleBookings } from "./stand-in-bookings.mjs";
 import { handleContent } from "./stand-in-content.mjs";
 import { handleInbox } from "./stand-in-inbox.mjs";
+import { handleLinks } from "./stand-in-links.mjs";
 import { handlePayments } from "./stand-in-payments.mjs";
 import { handleHealthNotes } from "./stand-in-health.mjs";
 import { handleResidents } from "./stand-in-residents.mjs";
+import { handleRights } from "./stand-in-rights.mjs";
 import { handleRooms } from "./stand-in-rooms.mjs";
 
 const port = Number(process.env.PORT ?? 3199);
@@ -57,8 +59,10 @@ createServer((request, response) => {
     if (handleInbox(req, reply, send, records) !== false) return;
     if (handleBookings(req, reply) !== false) return;
     if (handlePayments(req, reply) !== false) return;
+    if (handleLinks(req, reply) !== false) return;
     if (handleResidents(req, reply) !== false) return;
     if (handleHealthNotes(req, reply) !== false) return;
+    if (handleRights(req, reply) !== false) return;
     if (handleContent(req, reply, send) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });

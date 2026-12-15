@@ -71,7 +71,7 @@ async function Screen({
               { name: "consent", label: text.consentLabel, kind: "consent" },
               { name: "consentDate", label: text.consentDate, kind: "date", max: today },
             ]}
-            start={{ fullName: booking.guest_name, phone: booking.guest_phone, consentDate: today }}
+            start={{ fullName: booking.guest_name, phone: booking.guest_phone ?? "", consentDate: today }}
             saveLabel={text.save}
             consent={{ heading: text.consentHeading, intro: text.consentIntro, text: text.consentText, draftNote: text.consentDraft }}
           />

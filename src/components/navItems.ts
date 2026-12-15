@@ -6,7 +6,10 @@ import type { Dictionary } from "@/i18n/dictionaries";
 // A new page goes in src/content/site.ts, with its menu name under "nav".
 export type NavItem = { href: string; label: string };
 
-export function getNavItems(lang: Locale, dict: Dictionary): NavItem[] {
+/** Pages for the footer; with `menuOnly`, only those in the top menu. */
+export function getNavItems(lang: Locale, dict: Dictionary, { menuOnly = false } = {}): NavItem[] {
   const names: Record<(typeof sitePages)[number]["key"], string> = dict.nav;
-  return sitePages.map(({ key, path }) => ({ href: `/${lang}${path}`, label: names[key] }));
+  return sitePages
+    .filter((page) => !menuOnly || page.menu)
+    .map(({ key, path }) => ({ href: `/${lang}${path}`, label: names[key] }));
 }

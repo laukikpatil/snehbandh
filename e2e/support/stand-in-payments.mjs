@@ -20,6 +20,32 @@ const eq = (q, name) => q.get(name)?.replace(/^eq\./, "");
 const shown = ({ facility_id, financial_year, created_at, ...rest }) => rest; // eslint-disable-line no-unused-vars
 const hidden = ({ payer_name, reference, cancel_reason, covers, ...rest }) => rest; // eslint-disable-line no-unused-vars
 
+/** Issues a numbered receipt for a booking (staff, or a paid Razorpay link). */
+export function issueReceipt(input, booking, createdBy) {
+  const bed = beds.find((b) => b.id === booking.bed_id);
+  const issued_on = todayInIndia();
+  const financial_year = financialYear(issued_on);
+  const number = (counters.get(financial_year) ?? 0) + 1;
+  counters.set(financial_year, number);
+  const payment = {
+    id: randomUUID(),
+    ...input,
+    stay_room: rooms.find((r) => r.id === bed?.room_id)?.label ?? null,
+    stay_bed: bed?.label ?? null,
+    stay_arrival: booking.arrival,
+    stay_departure: booking.departure,
+    issued_on,
+    financial_year,
+    receipt_number: `SB/${financial_year}/${String(number).padStart(4, "0")}`,
+    status: "issued",
+    cancel_reason: null,
+    created_by: createdBy,
+  };
+  payments.push(payment);
+  log(createdBy, "added", payment, hidden(payment), "payments");
+  return payment;
+}
+
 /** Handles a staff request about payments; returns false otherwise. */
 export function handlePayments({ method, url, body, headers }, reply) {
   const address = new URL(url, "http://localhost");
@@ -50,33 +76,11 @@ export function handlePayments({ method, url, body, headers }, reply) {
     if (booking.status === "cancelled") {
       return reply(400, { code: "23514", hint: "booking_cancelled", message: "No payment for a cancelled booking" });
     }
-    const bed = beds.find((b) => b.id === booking.bed_id);
-    const stay = {
-      stay_room: rooms.find((r) => r.id === bed?.room_id)?.label ?? null,
-      stay_bed: bed?.label ?? null,
-      stay_arrival: booking.arrival,
-      stay_departure: booking.departure,
-    };
-    const issued_on = todayInIndia();
-    if (input.paid_on > issued_on || !(input.amount >= 1 && input.amount <= 1_000_000)) {
+    if (input.paid_on > todayInIndia() || !(input.amount >= 1 && input.amount <= 1_000_000)) {
       return reply(400, { code: "23514", message: "check constraint" });
     }
-    const financial_year = financialYear(issued_on);
-    const number = (counters.get(financial_year) ?? 0) + 1;
-    counters.set(financial_year, number);
-    const payment = {
-      id: randomUUID(),
-      ...input,
-      ...stay,
-      issued_on,
-      financial_year,
-      receipt_number: `SB/${financial_year}/${String(number).padStart(4, "0")}`,
-      status: "issued",
-      cancel_reason: null,
-      created_by: me,
-    };
-    payments.push(payment);
-    log(me, "added", payment, hidden(payment), "payments");
+    if (input.method === "online") return reply(403, { code: "42501", message: "row-level security" });
+    const payment = issueReceipt(input, booking, me);
     return reply(201, { id: payment.id });
   }
 

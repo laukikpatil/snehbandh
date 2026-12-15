@@ -4,9 +4,11 @@ test("search engines get a sitemap listing every page", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.status()).toBe(200);
   const xml = await response.text();
-  for (const path of ["", "/about", "/rooms", "/life", "/enquire", "/visit", "/faq", "/contact"]) {
+  for (const path of ["", "/about", "/rooms", "/life", "/enquire", "/visit", "/faq", "/contact", "/privacy"]) {
     expect(xml).toContain(`<loc>https://www.snehabandh.org/en${path}</loc>`);
   }
+  // The Marathi draft stays out until it has been checked.
+  expect(xml).not.toContain("/mr");
 });
 
 test("search engines are allowed in and pointed to the sitemap", async ({ request }) => {

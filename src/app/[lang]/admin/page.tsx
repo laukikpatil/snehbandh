@@ -4,10 +4,11 @@ import { Suspense } from "react";
 import { StaffShell } from "@/components/admin/StaffShell";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { listBeds, listBookings, toStay } from "@/lib/bookings/bookingData";
+import { getBooking, listBeds, listBookings, toStay } from "@/lib/bookings/bookingData";
 import { summariseToday, type StayRow } from "@/lib/bookings/occupancy";
 import { addDays, shortDate, todayInIndia } from "@/lib/dates";
 import { newCounts } from "@/lib/inbox/inboxData";
+import { bookingsWithLinksNeedingAttention } from "@/lib/payments/paymentLinks";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff } from "@/lib/staff/roles";
 
@@ -26,7 +27,13 @@ async function Today({ lang, dict }: { lang: string; dict: Dictionary["admin"] }
   const staff = await requireStaff(lang);
   const today = todayInIndia(new Date());
   // From 90 days back, so guests who were due to leave but have not checked out still show.
-  const [counts, beds, bookings] = await Promise.all([newCounts(), listBeds(), listBookings(addDays(today, -90), addDays(today, 1))]);
+  const [counts, beds, bookings, attention] = await Promise.all([
+    newCounts(),
+    listBeds(),
+    listBookings(addDays(today, -90), addDays(today, 1)),
+    bookingsWithLinksNeedingAttention(),
+  ]);
+  const attentionBookings = (await Promise.all(attention.map((id) => getBooking(id)))).filter((b) => b !== null);
   const summary = summariseToday(beds, bookings.map(toStay), today);
   const where = new Map(beds.map((b) => [b.id, dict.bookings.where.replace("{room}", b.roomLabel).replace("{bed}", b.label)]));
   const text = dict.today;
@@ -36,6 +43,20 @@ async function Today({ lang, dict }: { lang: string; dict: Dictionary["admin"] }
       <h1 className="text-3xl font-bold text-leaf-dark">{text.heading}</h1>
       <p className="mt-3 text-xl">{text.greeting.replace("{name}", staff.name)}</p>
       <p className="mt-2 text-lg text-ink-soft">{text.intro}</p>
+      {attentionBookings.length > 0 ? (
+        <div role="alert" className="mt-6 rounded-xl border-4 border-saffron bg-white p-4">
+          <p className="text-lg font-semibold">{text.linksNeedAttention}</p>
+          <ul className="mt-2">
+            {attentionBookings.map((b) => (
+              <li key={b.id}>
+                <Link href={`/${lang}/admin/bookings/${b.id}#links-heading`} className={link}>
+                  {text.openBookingFor.replace("{name}", b.guest_name)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <section aria-labelledby="tonight-heading" className="mt-8 rounded-2xl border-2 border-leaf bg-white p-6">
         <h2 id="tonight-heading" className="text-2xl font-bold text-leaf-dark">
           {text.bedsHeading}

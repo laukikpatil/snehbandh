@@ -214,3 +214,109 @@ test("only care staff and super admins see and change a resident's health notes;
     await expect(superAdmin.getByRole("main")).not.toContainText(secret);
   }
 });
+
+test("a super admin gives a resident a copy of their data and removes their details on request", async ({
+  browser,
+}, testInfo) => {
+  const room = `D-${testInfo.project.name}`;
+  const guest = `Sushila Gokhale ${testInfo.project.name}`;
+
+  const admin = await newPage(browser, testInfo);
+  await signInAs(admin, "super@example.org");
+  await admin.goto("/en/admin/rooms/types/new");
+  await admin.getByRole("textbox", { name: "Name" }).fill(`Data single ${testInfo.project.name}`);
+  await admin.getByRole("button", { name: "Save room type" }).click();
+  await admin.getByRole("link", { name: "Add a room", exact: true }).click();
+  await admin.getByRole("textbox", { name: "Room number or name" }).fill(room);
+  await admin.getByRole("radio", { name: `Data single ${testInfo.project.name}` }).check();
+  await admin.getByRole("group", { name: "Number of beds" }).getByRole("radio", { name: "1" }).check();
+  await admin.getByRole("button", { name: "Save room" }).click();
+  await expect(admin.getByRole("listitem").filter({ hasText: `Room ${room}` })).toBeVisible();
+  const dates = new URLSearchParams({ stayLength: "long", arrival: inIndia(0), departure: "" });
+  await admin.goto(`/en/admin/bookings/new?${dates}`);
+  await admin.getByRole("radio", { name: new RegExp(`Room ${room}, bed A`) }).check();
+  await admin.getByRole("textbox", { name: "Guest's name" }).fill(guest);
+  await admin.getByRole("textbox", { name: "Phone number for this stay" }).fill("98765 22222");
+  await admin.getByRole("button", { name: "Save booking" }).click();
+  await expect(admin.getByRole("heading", { level: 1, name: `Booking for ${guest}` })).toBeVisible();
+  const booking = admin.url();
+  await admin.getByRole("link", { name: "Add resident details" }).click();
+  await admin.getByRole("radio", { name: "Aadhaar" }).check();
+  await admin.getByRole("textbox", { name: /Last 4 characters/ }).fill("4321");
+  await admin.getByRole("checkbox", { name: /has read or heard these words and agrees/ }).check();
+  await admin.getByRole("button", { name: "Save resident" }).click();
+  await expect(admin.getByRole("heading", { level: 1, name: guest })).toBeVisible();
+  const record = admin.url().split("?")[0];
+  await admin.getByRole("link", { name: "Add an emergency contact" }).click();
+  await admin.getByRole("textbox", { name: "Name" }).fill("Meena Gokhale");
+  await admin.getByRole("textbox", { name: "Relationship" }).fill("Daughter");
+  await admin.getByRole("textbox", { name: "Phone number" }).fill("91234 33333");
+  await admin.getByRole("button", { name: "Save contact" }).click();
+  await admin.getByRole("region", { name: "Health notes" }).getByRole("link", { name: "Add health notes" }).click();
+  await admin.getByRole("textbox", { name: "Allergies" }).fill("Sulpha drugs");
+  await admin.getByRole("button", { name: "Save health notes" }).click();
+  await expect(admin.getByRole("status")).toHaveText("Saved.");
+
+  // A copy of everything held, ready to print or save as PDF.
+  await admin.getByRole("region", { name: "Resident's own data" }).getByRole("link", { name: /Print or save a copy/ }).click();
+  await expect(admin.getByRole("heading", { level: 1, name: `What Snehabandh holds about ${guest}` })).toBeVisible();
+  for (const shown of ["Aadhaar ending 4321", "Meena Gokhale (Daughter)", "91234 33333", "Sulpha drugs", "I agree that Snehabandh keeps"]) {
+    await expect(admin.getByRole("main")).toContainText(shown);
+  }
+  await expect(admin.getByRole("button", { name: "Print or save as PDF" })).toBeVisible();
+  await expectAccessible(admin);
+
+  // Other staff can do neither.
+  const staff = await newPage(browser, testInfo);
+  await signInAs(staff, "staff@example.org");
+  await staff.goto(record);
+  await expect(staff.getByRole("region", { name: "Resident's own data" })).toHaveCount(0);
+  await staff.goto(`${record}/copy`);
+  await expect(staff.getByText("Only super admins can give a copy of a resident's data or remove it.")).toBeVisible();
+  await expect(staff.getByRole("main")).not.toContainText("4321");
+
+  // Removal: refused during a stay, and only once confirmed.
+  await admin.goto(`${record}/remove`);
+  await expect(admin.getByRole("heading", { level: 1, name: `Remove the personal details of ${guest}` })).toBeVisible();
+  await admin.getByRole("radio", { name: "The resident or their family asked" }).check();
+  await admin.getByRole("checkbox", { name: "I understand this cannot be undone" }).check();
+  await admin.getByRole("button", { name: "Remove the details" }).click();
+  await expect(admin.getByRole("alert").filter({ hasText: "stay booked" })).toContainText(
+    "The resident has a stay booked or under way.",
+  );
+  await expectAccessible(admin);
+  await admin.goto(booking);
+  await admin.getByRole("button", { name: "Cancel the booking" }).click();
+  await expect(admin.getByText("Status: Cancelled")).toBeVisible();
+  await admin.goto(`${record}/remove`);
+  await admin.getByRole("radio", { name: "The resident or their family asked" }).check();
+  await admin.getByRole("button", { name: "Remove the details" }).click();
+  await expect(admin.getByRole("alert").filter({ hasText: "Please check the following" })).toContainText(
+    "Please tick the box to confirm.",
+  );
+  await admin.getByRole("checkbox", { name: "I understand this cannot be undone" }).check();
+  await admin.getByRole("button", { name: "Remove the details" }).click();
+
+  await expect(admin.getByRole("heading", { level: 1, name: guest })).toBeVisible();
+  await expect(admin.getByText(/Personal details removed on .* \(at the resident's request\)/)).toBeVisible();
+  await expect(admin.getByText("No emergency contact yet.", { exact: false })).toBeVisible();
+  await expect(admin.getByRole("region", { name: "Health notes" })).toContainText("No health notes yet.");
+  await expect(admin.getByRole("main")).not.toContainText("4321");
+  await expect(admin.getByRole("link", { name: "Remove personal details" })).toHaveCount(0);
+  await expectAccessible(admin);
+  await admin.goto(booking);
+  await expect(admin.getByText("Removed with the resident's details")).toBeVisible();
+  await expect(admin.getByRole("link", { name: /^Call / })).toHaveCount(0);
+
+  // The change log says what was removed, never the details.
+  await admin.goto("/en/admin/changes");
+  await expect(admin.getByRole("listitem").filter({ hasText: "Removed" }).first()).toBeVisible();
+  for (const secret of ["4321", "Meena", "33333", "Sulpha", "22222"]) {
+    await expect(admin.getByRole("main")).not.toContainText(secret);
+  }
+
+  // Nobody here is past the one-year keeping period yet.
+  await admin.goto("/en/admin/residents/keeping");
+  await expect(admin.getByText("Nobody is past the keeping period.")).toBeVisible();
+  await expectAccessible(admin);
+});

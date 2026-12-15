@@ -35,6 +35,13 @@ describe("pageMetadata", () => {
     });
   });
 
+  it("keeps the draft Marathi pages out of search engines, and English in", () => {
+    expect(metadata).not.toHaveProperty("robots");
+    const marathi = pageMetadata("mr", "/rooms", { description: "खोल्या.", siteName: "स्नेहबंध" });
+    expect(marathi.robots).toEqual({ index: false, follow: true });
+    expect(marathi.alternates?.canonical).toBe("https://www.snehabandh.org/mr/rooms");
+  });
+
   it("leaves the title out when the site's default title should be used", () => {
     const home = pageMetadata("en", "", { description: "Welcome.", siteName: "Snehabandh" });
     expect(home).not.toHaveProperty("title");
@@ -54,6 +61,7 @@ describe("sitemapEntries", () => {
       "https://www.snehabandh.org/en/visit",
       "https://www.snehabandh.org/en/faq",
       "https://www.snehabandh.org/en/contact",
+      "https://www.snehabandh.org/en/privacy",
     ]);
     expect(entries[0].priority).toBe(1);
   });

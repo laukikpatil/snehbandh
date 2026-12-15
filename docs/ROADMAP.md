@@ -192,11 +192,29 @@ them accommodation for short and long stays.
     was issued for; impossible dates are refused with a plain message.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
+- A draft privacy notice (`/en/privacy`, linked from the footer) is built,
+  marked "Draft – to be approved by Snehabandh". Waiting on the owner: approve
+  the wording (ideally with a lawyer) and name a grievance officer. The draft
+  says enquiries are kept up to one year; removing old enquiries is still done
+  by hand, so either keep that promise by hand or ask for a removal tool.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
   notes: doctor, medicines, allergies, care needs; care staff and super
-  admins only) are built; their database changes are live. Waiting on the owner: check the draft consent wording
+  admins only) are built; their database changes are live. Step 3 (a resident's
+  own data: printable copy, removal on request, a list of residents past the
+  1-year keeping period; super admins only) is built and its database change
+  is live; the 1-year period, printable copy and keeping the name for the
+  accounts are defaults the owner can change. Step 4 (Razorpay payment links:
+  staff make a link on a booking and send it on WhatsApp; the receipt is
+  issued by itself, once, when Razorpay confirms payment; money for a
+  cancelled booking is flagged on Today) is built and its database change is
+  live, but stays switched off until the owner opens a Razorpay account and
+  the keys are entered. Step 5 (the public site in Marathi) is built as a
+  draft: a "मराठी" link at the top of every page, a draft notice, and hidden
+  from search engines until a Marathi speaker has checked it. Text staff
+  type on the Website screen still shows in English on the Marathi pages.
+  Waiting on the owner: check the draft consent wording
   residents agree to, and mark care staff. Decided: resident records with contacts, health
   notes and consent (no ID copies); a care staff role for health notes;
   Razorpay payment links for stays; Marathi drafted by Claude and checked by

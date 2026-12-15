@@ -6,10 +6,13 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getBooking, listBeds } from "@/lib/bookings/bookingData";
 import { formatRupees } from "@/lib/money";
 import { listPaymentsForBooking } from "@/lib/payments/paymentData";
+import { listLinksForBooking } from "@/lib/payments/paymentLinks";
+import { razorpayEnabled } from "@/lib/payments/razorpay";
 import { telHref, visitorPhone, whatsappHref } from "@/lib/contactLinks";
 import { longDate, shortDate, todayInIndia } from "@/lib/dates";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { StageButton } from "../StageButton";
+import { PaymentLinksSection } from "./PaymentLinksSection";
 
 const bigButton = "inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-lg font-semibold";
 const link = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
@@ -20,7 +23,12 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
   if (!isLocale(lang)) notFound();
   const dict = (await getDictionary(lang)).admin;
   const me = await requireStaff(lang);
-  const [booking, beds, payments] = await Promise.all([getBooking(id), listBeds(), listPaymentsForBooking(id)]);
+  const [booking, beds, payments, links] = await Promise.all([
+    getBooking(id),
+    listBeds(),
+    listPaymentsForBooking(id),
+    listLinksForBooking(id),
+  ]);
   const text = dict.bookings;
 
   const back = (
@@ -40,9 +48,9 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
     );
   }
   const bed = beds.find((b) => b.id === booking.bed_id);
-  const number = visitorPhone(booking.guest_phone);
+  const phone = booking.guest_phone;
   const details = [
-    { label: text.fields.phone, value: booking.guest_phone },
+    { label: text.fields.phone, value: phone ?? text.phoneRemoved },
     { label: text.fields.where, value: bed ? text.where.replace("{room}", bed.roomLabel).replace("{bed}", bed.label) : "–" },
     { label: text.fields.arrival, value: longDate(booking.arrival) },
     { label: text.fields.departure, value: booking.departure ? longDate(booking.departure) : text.noDeparture },
@@ -68,12 +76,13 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
       <p className="mt-2 text-lg">
         <span className="font-semibold">{text.fields.status}:</span> {text.status[booking.status]}
       </p>
+      {phone ? (
       <div className="mt-4 flex flex-wrap gap-3">
-        <a href={telHref(number)} className={`${bigButton} bg-leaf text-white hover:bg-leaf-dark`}>
-          {text.call.replace("{phone}", booking.guest_phone)}
+        <a href={telHref(visitorPhone(phone))} className={`${bigButton} bg-leaf text-white hover:bg-leaf-dark`}>
+          {text.call.replace("{phone}", phone)}
         </a>
         <a
-          href={whatsappHref(number)}
+          href={whatsappHref(visitorPhone(phone))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={text.whatsappLabel.replace("{name}", booking.guest_name)}
@@ -82,6 +91,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
           {text.whatsapp}
         </a>
       </div>
+      ) : null}
       <dl className="mt-6 divide-y divide-sand rounded-xl border-2 border-sand bg-white">
         {details.map((item) => (
           <div key={item.label} className="grid gap-1 p-3 sm:grid-cols-3">
@@ -179,6 +189,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
           </p>
         ) : null}
       </section>
+      <PaymentLinksSection lang={lang} dict={dict} booking={booking} links={links} enabled={razorpayEnabled()} />
     </StaffShell>
   );
 }

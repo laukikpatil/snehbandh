@@ -1,6 +1,6 @@
 # Phase 3 plan: residents and money
 
-Status: approved by the owner on 14 December 2026; steps 1 and 2 built, step 3 next.
+Status: approved by the owner on 14 December 2026; all 5 steps built; step 4 waits for the Razorpay account, step 5 for a Marathi checker.
 
 Phase 3 adds proper records for the people who stay, lets families pay
 online by a link, and opens the public site in Marathi. It builds on the
@@ -33,10 +33,19 @@ phase 2 staff tools, which must be live first.
 2. Health notes, readable and changeable only by care staff and super
    admins; changes logged without copying the notes themselves. **Built.**
 3. Resident's data: download one resident's data, and remove personal and
-   health details on request or after the keeping period (see below).
+   health details on request or after the keeping period (see below). **Built.**
+   Defaults chosen while the owner was away (change any of them by asking):
+   details kept 1 year after the last stay; the copy is a printable page; on
+   removal the name stays on past stays and receipts for the accounts.
 4. Razorpay payment links, first in Razorpay's test mode (no real money),
-   then live once you approve.
+   then live once you approve. **Built**, switched off until the Razorpay keys
+   are entered (see `docs/SETTINGS.md`); its database change is live.
 5. Marathi public site, marked "draft" until your volunteer has checked it.
+   **Built**: every public page, the forms and the privacy notice in Marathi
+   (`src/i18n/dictionaries/mr.json`), reached from the "मराठी" link at the top
+   of each page, with a draft notice and hidden from search engines. Staff
+   screens and staff emails stay in English. To publish it once checked,
+   remove "mr" from `draftLocales` in `src/i18n/config.ts`.
 
 Each step ends with screenshots at phone and desktop width, a test link, and
 a pull request for the owner to merge.

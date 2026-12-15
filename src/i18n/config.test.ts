@@ -27,4 +27,8 @@ describe("pickLocale", () => {
   it("always returns a supported language", () => {
     expect(locales).toContain(pickLocale("mr-IN,mr;q=0.9,en;q=0.5"));
   });
+
+  it("does not offer a draft translation automatically", () => {
+    expect(pickLocale("mr-IN,mr;q=0.9")).toBe("en");
+  });
 });

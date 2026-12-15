@@ -35,7 +35,7 @@ planning new work; update it when a decision changes.
 | `src/lib/staff/`, `src/lib/supabase/` | Who is signed in, roles, staff list, change log wording; Supabase connections |
 | `src/lib/inbox/` | Enquiry and visit stages, notes, staff reads and status changes |
 | `src/lib/bookings/` | Booking form rules, who is in which bed each night (calendar, Today), staff reads and changes |
-| `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling |
+| `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling; Razorpay payment links (`razorpay.ts`, `paymentLinks.ts`) and their signed messages (`src/app/api/razorpay/webhook/`) |
 | `src/lib/content/` | Website text, questions, team and photos that staff edit, and the cached public read (`siteContent()`) |
 | `src/lib/residents/` | Resident records and health notes (care staff only): form rules, staff reads and saves |
 | `src/lib/rooms/` | Room types, rooms and beds: form rules, staff reads and saves, the public room list |
@@ -43,7 +43,7 @@ planning new work; update it when a decision changes.
 | `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |
 | `supabase/migrations/` | Database changes; how they are applied is in `supabase/README.md` |
 | `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
-| `src/i18n/` | Languages: `config.ts`, `dictionaries/en.json` (all user-facing text) |
+| `src/i18n/` | Languages: `config.ts` (Marathi is a draft until checked), `dictionaries/en.json` (all user-facing text), `dictionaries/mr.json` (Marathi for the public pages; missing keys fall back to English) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |
 | `e2e/` | Browser tests (Playwright + axe), run at phone and desktop width; `e2e/support/` stands in for Supabase (including Google sign-in) and Resend |

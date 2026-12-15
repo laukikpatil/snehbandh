@@ -124,6 +124,9 @@ test("an approved enquiry becomes a booking; the guest checks in and out; nobody
   await expect(staff.getByRole("heading", { level: 1, name: "Calendar" })).toBeVisible();
   const row = staff.getByRole("row", { name: new RegExp(`^${room} A`) });
   await expect(row.getByRole("link", { name: "Kamala" }).first()).toBeVisible();
+  // Only the calendar box scrolls sideways; the page itself fits the screen.
+  const pageWidth = await staff.evaluate(() => document.documentElement.scrollWidth);
+  expect(pageWidth).toBeLessThanOrEqual(staff.viewportSize()!.width);
   await expectAccessible(staff);
 
   await row.getByRole("link", { name: "Kamala" }).first().click();

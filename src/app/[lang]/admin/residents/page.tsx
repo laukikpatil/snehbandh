@@ -6,6 +6,8 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { listBeds } from "@/lib/bookings/bookingData";
 import { listResidents, type ResidentSummary } from "@/lib/residents/residentData";
+import { listPastKeeping } from "@/lib/residents/residentRights";
+import { canManageStaff } from "@/lib/staff/roles";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
 const link = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
@@ -23,7 +25,8 @@ export default async function ResidentsPage({ params }: PageProps<"/[lang]/admin
 
 async function Screen({ lang, dict }: { lang: string; dict: Dictionary["admin"] }) {
   const me = await requireStaff(lang);
-  const [residents, beds] = await Promise.all([listResidents(), listBeds()]);
+  const superAdmin = canManageStaff(me.role);
+  const [residents, beds, due] = await Promise.all([listResidents(), listBeds(), superAdmin ? listPastKeeping() : []]);
   const text = dict.residents;
   const where = (bedId: string | null) => {
     const bed = beds.find((b) => b.id === bedId);
@@ -44,6 +47,13 @@ async function Screen({ lang, dict }: { lang: string; dict: Dictionary["admin"] 
           {text.bookingsLink}
         </Link>
       </p>
+      {due.length > 0 ? (
+        <p className="mt-3 rounded-xl border-2 border-leaf bg-white p-4">
+          <Link href={`/${lang}/admin/residents/keeping`} className={link}>
+            {text.rights.keepingLink.replace("{count}", String(due.length))}
+          </Link>
+        </p>
+      ) : null}
       {groups.map((group) => {
         const people = residents.filter((r) => r.state === group.key);
         return (
