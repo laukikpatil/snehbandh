@@ -37,7 +37,7 @@ planning new work; update it when a decision changes.
 | `src/lib/bookings/` | Booking form rules, who is in which bed each night (calendar, Today), staff reads and changes |
 | `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling |
 | `src/lib/content/` | Website text, questions, team and photos that staff edit, and the cached public read (`siteContent()`) |
-| `src/lib/residents/` | Resident records: form rules (consent, ID last 4), staff reads and saves |
+| `src/lib/residents/` | Resident records and health notes (care staff only): form rules, staff reads and saves |
 | `src/lib/rooms/` | Room types, rooms and beds: form rules, staff reads and saves, the public room list |
 | `src/test/testDatabase.ts` | In-memory Postgres with all migrations, for testing database access rules |
 | `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |

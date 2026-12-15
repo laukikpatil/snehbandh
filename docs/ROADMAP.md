@@ -194,8 +194,9 @@ them accommodation for short and long stays.
     receipts shared as PDF, staff edit all public content.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
-  emergency contacts, consent, stays, care staff mark) is built; its database
-  change is live. Waiting on the owner: check the draft consent wording
+  emergency contacts, consent, stays, care staff mark) and step 2 (health
+  notes: doctor, medicines, allergies, care needs; care staff and super
+  admins only) are built; their database changes are live. Waiting on the owner: check the draft consent wording
   residents agree to, and mark care staff. Decided: resident records with contacts, health
   notes and consent (no ID copies); a care staff role for health notes;
   Razorpay payment links for stays; Marathi drafted by Claude and checked by

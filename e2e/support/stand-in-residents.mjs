@@ -30,6 +30,9 @@ const changes = (before, change) =>
       .map(([key, value]) => [key, { from: before[key], to: value }]),
   );
 
+/** True if the resident exists (for the health notes stand-in). */
+export const residentExists = (id) => residents.some((r) => r.id === id);
+
 /** Handles a staff request about residents or their contacts; returns false otherwise. */
 export function handleResidents({ method, url, body, headers }, reply) {
   const address = new URL(url, "http://localhost");

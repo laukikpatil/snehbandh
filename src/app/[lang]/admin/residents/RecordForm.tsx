@@ -15,7 +15,7 @@ export type RecordField = {
   label: string;
   hint?: string;
   optional?: boolean;
-  kind?: "text" | "tel" | "date" | "choice" | "consent";
+  kind?: "text" | "long" | "tel" | "date" | "choice" | "consent";
   options?: { value: string; label: string }[];
   max?: string;
 };
@@ -94,6 +94,7 @@ export function RecordForm({ dict, action, fields, start, saveLabel, consent }: 
             type={f.kind === "tel" ? "tel" : f.kind === "date" ? "date" : "text"}
             inputMode={f.kind === "tel" ? "tel" : undefined}
             max={f.max}
+            multiline={f.kind === "long"}
             autoComplete="off"
             defaultValue={v[f.name]}
             error={error(f.name)}

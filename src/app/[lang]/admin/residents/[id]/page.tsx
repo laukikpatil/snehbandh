@@ -8,8 +8,11 @@ import { listBeds } from "@/lib/bookings/bookingData";
 import { stayDates } from "@/lib/bookings/stayText";
 import { telHref, visitorPhone } from "@/lib/contactLinks";
 import { longDate } from "@/lib/dates";
+import { getHealthNotes } from "@/lib/residents/healthNotesData";
 import { getResident } from "@/lib/residents/residentData";
+import { canSeeHealthNotes } from "@/lib/staff/roles";
 import { requireStaff } from "@/lib/staff/requireStaff";
+import { HealthNotesSection } from "./HealthNotesSection";
 
 const link = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
 const button =
@@ -38,7 +41,13 @@ async function Screen({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const me = await requireStaff(lang);
-  const [found, beds, query] = await Promise.all([getResident(id), listBeds(), searchParams]);
+  const careView = canSeeHealthNotes(me);
+  const [found, beds, query, notes] = await Promise.all([
+    getResident(id),
+    listBeds(),
+    searchParams,
+    careView ? getHealthNotes(id) : undefined,
+  ]);
   const text = dict.residents;
   const back = (
     <p>
@@ -111,6 +120,12 @@ async function Screen({
           </Link>
         </p>
       </section>
+
+      <HealthNotesSection
+        text={text.health}
+        href={`/${lang}/admin/residents/${resident.id}/health`}
+        notes={careView ? notes : undefined}
+      />
 
       <section aria-labelledby="details-heading" className="mt-8">
         <h2 id="details-heading" className="text-2xl font-bold text-leaf-dark">
