@@ -9,8 +9,8 @@ import { createHash, randomUUID } from "node:crypto";
 export const testAccounts = ["super@example.org", "staff@example.org", "stranger@example.org"];
 
 const staff = [
-  { id: randomUUID(), email: "super@example.org", name: "Sunita Super", role: "super_admin", active: true },
-  { id: randomUUID(), email: "staff@example.org", name: "Sanjay Staff", role: "staff", active: true },
+  { id: randomUUID(), email: "super@example.org", name: "Sunita Super", role: "super_admin", active: true, care: false },
+  { id: randomUUID(), email: "staff@example.org", name: "Sanjay Staff", role: "staff", active: true, care: false },
 ];
 const changeLog = [];
 const codes = new Map(); // one-time code -> { email, challenge }
@@ -39,6 +39,7 @@ function session(email) {
 
 export const activeStaff = (email) => staff.find((s) => s.active && s.email === email);
 export const isSuperAdmin = (email) => activeStaff(email)?.role === "super_admin";
+export const isCareStaff = (email) => isSuperAdmin(email) || activeStaff(email)?.care === true;
 
 /** The signed-in email for a request, if any. */
 export const signedInEmail = (headers) => tokens.get((headers.authorization ?? "").replace(/^Bearer /, ""));
@@ -122,7 +123,7 @@ export function handleAuth({ method, url, body, headers }, reply, redirect, html
       if (!isSuperAdmin(me)) return reply(403, { code: "42501", message: "row-level security" });
       const row = JSON.parse(body);
       if (staff.some((s) => s.email === row.email)) return reply(409, { code: "23505", message: "duplicate" });
-      const added = { id: randomUUID(), active: true, role: "staff", ...row };
+      const added = { id: randomUUID(), active: true, role: "staff", care: false, ...row };
       staff.push(added);
       log(me, "added", added, { name: added.name, email: added.email, role: added.role, active: true });
       return reply(201);
