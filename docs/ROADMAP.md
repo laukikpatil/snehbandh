@@ -205,7 +205,12 @@ them accommodation for short and long stays.
   own data: printable copy, removal on request, a list of residents past the
   1-year keeping period; super admins only) is built and its database change
   is live; the 1-year period, printable copy and keeping the name for the
-  accounts are defaults the owner can change. Waiting on the owner: check the draft consent wording
+  accounts are defaults the owner can change. Step 4 (Razorpay payment links:
+  staff make a link on a booking and send it on WhatsApp; the receipt is
+  issued by itself, once, when Razorpay confirms payment; money for a
+  cancelled booking is flagged on Today) is built and its database change is
+  live, but stays switched off until the owner opens a Razorpay account and
+  the keys are entered. Waiting on the owner: check the draft consent wording
   residents agree to, and mark care staff. Decided: resident records with contacts, health
   notes and consent (no ID copies); a care staff role for health notes;
   Razorpay payment links for stays; Marathi drafted by Claude and checked by
