@@ -18,6 +18,10 @@
     "contact": "Contact",
     "privacy": "Privacy"
   },
+  "language": {
+    "switchText": "मराठी",
+    "draftNotice": "This translation is a draft and is being checked."
+  },
   "home": {
     "heading": "A caring home for active seniors",
     "intro": "Snehabandh offers comfortable short and long stays for senior citizens who want to stay active, independent, and among friends.",

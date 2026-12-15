@@ -210,7 +210,11 @@ them accommodation for short and long stays.
   issued by itself, once, when Razorpay confirms payment; money for a
   cancelled booking is flagged on Today) is built and its database change is
   live, but stays switched off until the owner opens a Razorpay account and
-  the keys are entered. Waiting on the owner: check the draft consent wording
+  the keys are entered. Step 5 (the public site in Marathi) is built as a
+  draft: a "मराठी" link at the top of every page, a draft notice, and hidden
+  from search engines until a Marathi speaker has checked it. Text staff
+  type on the Website screen still shows in English on the Marathi pages.
+  Waiting on the owner: check the draft consent wording
   residents agree to, and mark care staff. Decided: resident records with contacts, health
   notes and consent (no ID copies); a care staff role for health notes;
   Razorpay payment links for stays; Marathi drafted by Claude and checked by
