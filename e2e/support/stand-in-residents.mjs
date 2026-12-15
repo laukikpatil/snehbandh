@@ -30,6 +30,17 @@ const changes = (before, change) =>
       .map(([key, value]) => [key, { from: before[key], to: value }]),
   );
 
+/** For the other resident stand-ins. */
+export const residentsList = () => residents;
+export const residentById = (id) => residents.find((r) => r.id === id);
+export function removeContactsOf(residentId, email) {
+  for (let i = contacts.length - 1; i >= 0; i--) {
+    if (contacts[i].resident_id !== residentId) continue;
+    log(email, "removed", contacts[i], {}, "emergency_contacts");
+    contacts.splice(i, 1);
+  }
+}
+
 /** True if the resident exists (for the health notes stand-in). */
 export const residentExists = (id) => residents.some((r) => r.id === id);
 
@@ -57,6 +68,8 @@ export function handleResidents({ method, url, body, headers }, reply) {
       consent_text: input.p_consent_text,
       consent_given_on: input.p_consent_given_on,
       consent_recorded_by: me,
+      details_removed_on: null,
+      removal_reason: null,
       created_at: new Date().toISOString(),
     };
     if (!residentOk(resident) || !(resident.consent_text?.length >= 20)) return reply(400, invalid);

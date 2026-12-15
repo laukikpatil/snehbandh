@@ -7,6 +7,12 @@ import { todayInIndia } from "@/lib/dates";
 import { readForm } from "@/lib/forms/runForm";
 import { saveHealthNotes as storeHealthNotes } from "@/lib/residents/healthNotesData";
 import { healthFields, parseHealthNotes } from "@/lib/residents/healthNotesForm";
+import {
+  removalReasons,
+  removeResidentDetails,
+  type RemovalReason,
+  type RemoveResult,
+} from "@/lib/residents/residentRights";
 import { addContact, addResident, updateContact, updateResident, type SaveResult } from "@/lib/residents/residentData";
 import {
   contactFields,
@@ -16,7 +22,7 @@ import {
   parseResidentDetails,
   residentFields,
 } from "@/lib/residents/residentForm";
-import { canSeeHealthNotes } from "@/lib/staff/roles";
+import { canManageStaff, canSeeHealthNotes } from "@/lib/staff/roles";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
 export type RecordFormState = {
@@ -119,4 +125,31 @@ export async function saveHealthNotes(
   const result = await storeHealthNotes(residentId, parsed.value);
   if (result !== "saved") return problem(values, attempt, result);
   redirect(`/${lang}/admin/residents/${residentId}?saved=1`);
+}
+
+export type RemoveDetailsState = {
+  attempt: number;
+  errors: { reason?: string; consent?: string };
+  reason: string;
+  result?: Exclude<RemoveResult, "removed">;
+};
+
+/** Removes a resident's personal details. Super admins only; the database checks again. */
+export async function removeDetails(
+  lang: string,
+  residentId: string,
+  previous: RemoveDetailsState,
+  formData: FormData,
+): Promise<RemoveDetailsState> {
+  const me = await requireStaff(lang);
+  const reason = String(formData.get("reason") ?? "");
+  const attempt = previous.attempt + 1;
+  if (!canManageStaff(me.role)) return { attempt, errors: {}, reason, result: "notAllowed" };
+  const errors: RemoveDetailsState["errors"] = {};
+  if (!(removalReasons as readonly string[]).includes(reason)) errors.reason = "choose";
+  if (formData.get("consent") !== "yes") errors.consent = "confirmNeeded";
+  if (errors.reason || errors.consent) return { attempt, errors, reason };
+  const result = await removeResidentDetails(residentId, reason as RemovalReason);
+  if (result !== "removed") return { attempt, errors: {}, reason, result };
+  redirect(`/${lang}/admin/residents/${residentId}`);
 }

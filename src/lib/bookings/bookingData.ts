@@ -26,7 +26,8 @@ const bookingSchema = z.object({
   bed_id: z.string(),
   enquiry_id: z.string().nullable(),
   guest_name: z.string(),
-  guest_phone: z.string(),
+  /** Null once the resident's details were removed. */
+  guest_phone: z.string().nullable(),
   stay_length: z.enum(["short", "long"]),
   arrival: z.string(),
   departure: z.string().nullable(),

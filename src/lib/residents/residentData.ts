@@ -26,6 +26,8 @@ const residentSchema = z.object({
   consent_text: z.string(),
   consent_given_on: z.string(),
   consent_recorded_by: z.string(),
+  details_removed_on: z.string().nullable(),
+  removal_reason: z.enum(["request", "keeping_period"]).nullable(),
 });
 
 export type Resident = z.infer<typeof residentSchema>;
@@ -52,7 +54,7 @@ const stayRowSchema: z.ZodType<ResidentStay> = z.object({
 
 
 const residentColumns =
-  "id, full_name, phone, id_type, id_last4, consent_text, consent_given_on, consent_recorded_by";
+  "id, full_name, phone, id_type, id_last4, consent_text, consent_given_on, consent_recorded_by, details_removed_on, removal_reason";
 const isId = (id: string) => z.uuid().safeParse(id).success;
 
 export type { ResidentStay, ResidentSummary };

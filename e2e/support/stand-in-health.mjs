@@ -10,6 +10,11 @@ const notes = new Map(); // resident id -> notes
 const contentFields = ["doctor_name", "doctor_phone", "medicines", "allergies", "care_needs"];
 const limits = { doctor_name: 100, doctor_phone: 40, medicines: 2000, allergies: 1000, care_needs: 2000 };
 
+/** Removes a resident's notes (when their details are removed). */
+export function removeHealthNotes(residentId, email) {
+  if (notes.delete(residentId)) log(email, "removed", { id: residentId }, {}, "health_notes");
+}
+
 /** Handles a request about health notes; returns false otherwise. */
 export function handleHealthNotes({ method, url, body, headers }, reply) {
   const address = new URL(url, "http://localhost");

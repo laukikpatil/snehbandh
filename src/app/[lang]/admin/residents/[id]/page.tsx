@@ -10,9 +10,10 @@ import { telHref, visitorPhone } from "@/lib/contactLinks";
 import { longDate } from "@/lib/dates";
 import { getHealthNotes } from "@/lib/residents/healthNotesData";
 import { getResident } from "@/lib/residents/residentData";
-import { canSeeHealthNotes } from "@/lib/staff/roles";
+import { canManageStaff, canSeeHealthNotes } from "@/lib/staff/roles";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { HealthNotesSection } from "./HealthNotesSection";
+import { RemovedNote, RightsSection } from "./RightsSection";
 
 const link = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
 const button =
@@ -90,6 +91,7 @@ async function Screen({
     <StaffShell lang={lang} dict={dict} staff={me} current="residents">
       {back}
       <h1 className="mt-2 text-3xl font-bold text-leaf-dark">{resident.full_name}</h1>
+      <RemovedNote text={text.rights} resident={resident} />
       {query.saved ? (
         <p role="status" className="mt-3 rounded-xl border-2 border-leaf bg-white p-4 font-semibold">
           {text.saved}
@@ -164,6 +166,9 @@ async function Screen({
           ))}
         </ul>
       </section>
+      {canManageStaff(me.role) ? (
+        <RightsSection text={text.rights} base={`/${lang}/admin/residents/${resident.id}`} resident={resident} />
+      ) : null}
     </StaffShell>
   );
 }

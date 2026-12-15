@@ -662,7 +662,8 @@
       "idLast4Needed": "Please enter the last 4 characters of the ID, or leave the ID type unchosen.",
       "idTypeNeeded": "Please choose the type of ID, or leave the last 4 characters empty.",
       "consentNeeded": "Please read the words to the resident and tick the box once they agree.",
-      "consentInFuture": "The date they agreed cannot be after today."
+      "consentInFuture": "The date they agreed cannot be after today.",
+      "confirmNeeded": "Please tick the box to confirm."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -913,7 +914,8 @@
       "addResident": "Add resident details",
       "openResident": "Open the resident record",
       "residentHeading": "Resident",
-      "noResident": "No resident record yet. Add one when the guest arrives, with their consent."
+      "noResident": "No resident record yet. Add one when the guest arrives, with their consent.",
+      "phoneRemoved": "Removed with the resident's details"
     },
     "calendar": {
       "heading": "Calendar",
@@ -1262,6 +1264,47 @@
         "callDoctor": "Call the doctor ({name})",
         "save": "Save health notes",
         "notAllowed": "Only care staff and super admins can see or change health notes. A super admin can mark you as care staff on the Staff screen."
+      },
+      "rights": {
+        "heading": "Resident's own data",
+        "intro": "The resident can ask for a copy of what Snehabandh holds about them, or ask for it to be removed.",
+        "copy": "Print or save a copy for the resident",
+        "remove": "Remove personal details",
+        "removedNote": "Personal details removed on {date} ({reason}). The name stays on past stays and receipts for the accounts.",
+        "reasons": {
+          "request": "at the resident's request",
+          "keeping_period": "one year after the last stay"
+        },
+        "copyHeading": "What Snehabandh holds about {name}",
+        "copyIntro": "A copy of the record, as on {date}. Use \"Print or save as PDF\" and choose \"Save as PDF\" to share it.",
+        "print": "Print or save as PDF",
+        "consentWords": "Words agreed to",
+        "noPayments": "No payments recorded.",
+        "paymentsHeading": "Payments",
+        "payment": "{date}: {amount} by {method}, receipt {number}",
+        "paymentCancelled": "{date}: {amount}, receipt {number} (cancelled)",
+        "removeHeading": "Remove the personal details of {name}",
+        "removeExplain": "This removes their phone number, ID, emergency contacts and health notes, and the phone number on their past stays. It cannot be undone. Their name stays on past stays and payment receipts, which the accounts need, and so does the record of their consent.",
+        "reasonLegend": "Why are the details being removed?",
+        "reasonOptions": {
+          "request": "The resident or their family asked",
+          "keeping_period": "A year has passed since their last stay"
+        },
+        "confirmLabel": "I understand this cannot be undone",
+        "removeButton": "Remove the details",
+        "removing": "Removing…",
+        "onlySuperAdmins": "Only super admins can give a copy of a resident's data or remove it.",
+        "results": {
+          "notAllowed": "Only super admins can remove a resident's details.",
+          "liveStay": "The resident has a stay booked or under way. Check them out or cancel the booking first.",
+          "tooSoon": "A year has not yet passed since their last stay. If they asked for removal, choose that reason instead.",
+          "failed": "That did not work. Please try again."
+        },
+        "keepingHeading": "Past the keeping period",
+        "keepingIntro": "Snehabandh keeps a resident's personal details for one year after their last stay. These residents' details can now be removed. Open each one to check, then remove.",
+        "keepingNone": "Nobody is past the keeping period.",
+        "keepingItem": "{name}, last stay ended {date}",
+        "keepingLink": "Past the keeping period: {count}. Check and remove their details"
       }
     }
   }

@@ -40,9 +40,9 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
     );
   }
   const bed = beds.find((b) => b.id === booking.bed_id);
-  const number = visitorPhone(booking.guest_phone);
+  const phone = booking.guest_phone;
   const details = [
-    { label: text.fields.phone, value: booking.guest_phone },
+    { label: text.fields.phone, value: phone ?? text.phoneRemoved },
     { label: text.fields.where, value: bed ? text.where.replace("{room}", bed.roomLabel).replace("{bed}", bed.label) : "–" },
     { label: text.fields.arrival, value: longDate(booking.arrival) },
     { label: text.fields.departure, value: booking.departure ? longDate(booking.departure) : text.noDeparture },
@@ -68,12 +68,13 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
       <p className="mt-2 text-lg">
         <span className="font-semibold">{text.fields.status}:</span> {text.status[booking.status]}
       </p>
+      {phone ? (
       <div className="mt-4 flex flex-wrap gap-3">
-        <a href={telHref(number)} className={`${bigButton} bg-leaf text-white hover:bg-leaf-dark`}>
-          {text.call.replace("{phone}", booking.guest_phone)}
+        <a href={telHref(visitorPhone(phone))} className={`${bigButton} bg-leaf text-white hover:bg-leaf-dark`}>
+          {text.call.replace("{phone}", phone)}
         </a>
         <a
-          href={whatsappHref(number)}
+          href={whatsappHref(visitorPhone(phone))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={text.whatsappLabel.replace("{name}", booking.guest_name)}
@@ -82,6 +83,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
           {text.whatsapp}
         </a>
       </div>
+      ) : null}
       <dl className="mt-6 divide-y divide-sand rounded-xl border-2 border-sand bg-white">
         {details.map((item) => (
           <div key={item.label} className="grid gap-1 p-3 sm:grid-cols-3">
