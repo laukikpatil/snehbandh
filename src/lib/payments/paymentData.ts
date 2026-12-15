@@ -22,7 +22,7 @@ const receiptSchema = z.object({
   id: z.string(),
   booking_id: z.string(),
   amount: z.number(),
-  method: z.enum(["upi", "bank", "cash"]),
+  method: z.enum(["upi", "bank", "cash", "online"]),
   reference: z.string().nullable(),
   paid_on: z.string(),
   payer_name: z.string(),

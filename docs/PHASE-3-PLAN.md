@@ -1,6 +1,6 @@
 # Phase 3 plan: residents and money
 
-Status: approved by the owner on 14 December 2026; steps 1 to 3 built.
+Status: approved by the owner on 14 December 2026; steps 1 to 4 built (step 4 waits for the Razorpay account).
 
 Phase 3 adds proper records for the people who stay, lets families pay
 online by a link, and opens the public site in Marathi. It builds on the
@@ -38,7 +38,8 @@ phase 2 staff tools, which must be live first.
    details kept 1 year after the last stay; the copy is a printable page; on
    removal the name stays on past stays and receipts for the accounts.
 4. Razorpay payment links, first in Razorpay's test mode (no real money),
-   then live once you approve.
+   then live once you approve. **Built**, switched off until the Razorpay keys
+   are entered (see `docs/SETTINGS.md`); its database change is live.
 5. Marathi public site, marked "draft" until your volunteer has checked it.
 
 Each step ends with screenshots at phone and desktop width, a test link, and

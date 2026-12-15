@@ -6,10 +6,13 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getBooking, listBeds } from "@/lib/bookings/bookingData";
 import { formatRupees } from "@/lib/money";
 import { listPaymentsForBooking } from "@/lib/payments/paymentData";
+import { listLinksForBooking } from "@/lib/payments/paymentLinks";
+import { razorpayEnabled } from "@/lib/payments/razorpay";
 import { telHref, visitorPhone, whatsappHref } from "@/lib/contactLinks";
 import { longDate, shortDate, todayInIndia } from "@/lib/dates";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { StageButton } from "../StageButton";
+import { PaymentLinksSection } from "./PaymentLinksSection";
 
 const bigButton = "inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-lg font-semibold";
 const link = "inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4";
@@ -20,7 +23,12 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
   if (!isLocale(lang)) notFound();
   const dict = (await getDictionary(lang)).admin;
   const me = await requireStaff(lang);
-  const [booking, beds, payments] = await Promise.all([getBooking(id), listBeds(), listPaymentsForBooking(id)]);
+  const [booking, beds, payments, links] = await Promise.all([
+    getBooking(id),
+    listBeds(),
+    listPaymentsForBooking(id),
+    listLinksForBooking(id),
+  ]);
   const text = dict.bookings;
 
   const back = (
@@ -181,6 +189,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
           </p>
         ) : null}
       </section>
+      <PaymentLinksSection lang={lang} dict={dict} booking={booking} links={links} enabled={razorpayEnabled()} />
     </StaffShell>
   );
 }

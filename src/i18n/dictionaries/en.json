@@ -419,7 +419,9 @@
       "noDepartures": "Nobody is due to leave.",
       "dueSince": "due since {date}",
       "openBookings": "All bookings",
-      "openCalendar": "Open the calendar"
+      "openCalendar": "Open the calendar",
+      "linksNeedAttention": "Money arrived through a payment link after its booking was cancelled. No receipt was issued: please open the booking and sort it out.",
+      "openBookingFor": "Open the booking for {name}"
     },
     "staff": {
       "heading": "Staff",
@@ -664,7 +666,8 @@
       "idTypeNeeded": "Please choose the type of ID, or leave the last 4 characters empty.",
       "consentNeeded": "Please read the words to the resident and tick the box once they agree.",
       "consentInFuture": "The date they agreed cannot be after today.",
-      "confirmNeeded": "Please tick the box to confirm."
+      "confirmNeeded": "Please tick the box to confirm.",
+      "linkAmountInvalid": "Please enter a whole number of rupees, from 1 to 5,00,000."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -951,7 +954,8 @@
       "methods": {
         "upi": "UPI",
         "bank": "Bank transfer",
-        "cash": "Cash"
+        "cash": "Cash",
+        "online": "Online (Razorpay)"
       },
       "newHeading": "Record a payment",
       "forBooking": "For the booking of {name}, {dates}.",
@@ -1306,6 +1310,49 @@
         "keepingNone": "Nobody is past the keeping period.",
         "keepingItem": "{name}, last stay ended {date}",
         "keepingLink": "Past the keeping period: {count}. Check and remove their details"
+      }
+    },
+    "paymentLinks": {
+      "heading": "Online payment links",
+      "intro": "Send the family a link to pay by UPI, card or net banking. The receipt is issued by itself when the money arrives.",
+      "off": "Online payment links are switched off until Snehabandh's Razorpay account is set up.",
+      "make": "Make a payment link",
+      "none": "No payment links yet.",
+      "newHeading": "Make a payment link",
+      "forBooking": "For {name}, {dates}.",
+      "amount": "Amount (₹)",
+      "amountHint": "Whole rupees, for example 12500.",
+      "covers": "What it covers",
+      "coversHint": "Shown to the family when they pay, for example \"December stay\".",
+      "optional": "(optional)",
+      "save": "Make the link",
+      "saving": "Making the link…",
+      "row": "{amount} · {status}",
+      "status": {
+        "creating": "Being made",
+        "created": "Waiting for payment",
+        "failed": "Not made",
+        "paid": "Paid, receipt issued",
+        "cancelled": "Cancelled",
+        "expired": "Expired",
+        "needs_attention": "Paid after the booking was cancelled"
+      },
+      "whatsapp": "Send on WhatsApp",
+      "whatsappMessage": "Namaste {name}. Here is the link to pay {amount} to Snehabandh for {covers}: {url}",
+      "yourStay": "your stay",
+      "description": "Snehabandh: {covers}",
+      "openLink": "Open the {amount} link",
+      "cancel": "Cancel the link",
+      "cancelling": "Cancelling…",
+      "seeReceipt": "See the receipt",
+      "needsAttention": "This link was paid (Razorpay reference {reference}) after the booking was cancelled, so no receipt was issued. Please refund the family from the Razorpay dashboard, or contact them to agree what to do.",
+      "back": "Back to the booking",
+      "cancelledBooking": "This booking was cancelled, so no payment link can be made for it.",
+      "results": {
+        "bookingCancelled": "This booking was cancelled, so no payment link can be made for it.",
+        "razorpayRefused": "Razorpay did not accept this. Please try again in a few minutes. If it keeps happening, the Razorpay settings may need checking.",
+        "notAllowed": "This link can no longer be changed.",
+        "failed": "That did not save. Please try again."
       }
     }
   },

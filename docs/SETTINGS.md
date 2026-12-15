@@ -76,10 +76,29 @@ be added twice**: on the website's Staff screen, and in Google Cloud under
 Google Auth Platform → Audience → Test users (up to 100). Publish the app
 there at launch, after which the second step is no longer needed.
 
+## Online payment links (Razorpay)
+
+Payment links stay switched off, and the booking screen says so, until all
+three of these are set:
+
+| Name | What it is | Where to find it |
+|---|---|---|
+| `RAZORPAY_KEY_ID` | Razorpay key id (starts `rzp_test_` in test mode, `rzp_live_` when live) | Razorpay Dashboard → Account & Settings → API Keys |
+| `RAZORPAY_KEY_SECRET` | The secret shown once with that key | Same place; keep it secret |
+| `RAZORPAY_WEBHOOK_SECRET` | A password you make up when adding the webhook | Dashboard → Account & Settings → Webhooks |
+
+Add the webhook in Razorpay with the address
+`https://snehabandh.vercel.app/api/razorpay/webhook` (later
+`https://www.snehabandh.org/api/razorpay/webhook`) and tick the events
+`payment_link.paid`, `payment_link.expired` and `payment_link.cancelled`.
+Start with the test-mode keys (no real money); switch to the live keys only
+once the owner has approved a test payment. Changing these needs a redeploy.
+
 ## Browser tests only
 
-`RESEND_API_URL` points email at a stand-in service during browser tests
-(`e2e/support/stand-in-services.mjs`, which also stands in for Supabase).
+`RESEND_API_URL` and `RAZORPAY_API_URL` point email and Razorpay at a
+stand-in service during browser tests (`e2e/support/stand-in-services.mjs`,
+which also stands in for Supabase).
 Never set it on the live site.
 
 ## In the Claude cloud workspace

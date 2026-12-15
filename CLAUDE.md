@@ -35,7 +35,7 @@ planning new work; update it when a decision changes.
 | `src/lib/staff/`, `src/lib/supabase/` | Who is signed in, roles, staff list, change log wording; Supabase connections |
 | `src/lib/inbox/` | Enquiry and visit stages, notes, staff reads and status changes |
 | `src/lib/bookings/` | Booking form rules, who is in which bed each night (calendar, Today), staff reads and changes |
-| `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling |
+| `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling; Razorpay payment links (`razorpay.ts`, `paymentLinks.ts`) and their signed messages (`src/app/api/razorpay/webhook/`) |
 | `src/lib/content/` | Website text, questions, team and photos that staff edit, and the cached public read (`siteContent()`) |
 | `src/lib/residents/` | Resident records and health notes (care staff only): form rules, staff reads and saves |
 | `src/lib/rooms/` | Room types, rooms and beds: form rules, staff reads and saves, the public room list |

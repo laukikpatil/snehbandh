@@ -19,6 +19,7 @@ import { handleAuth } from "./stand-in-auth.mjs";
 import { handleBookings } from "./stand-in-bookings.mjs";
 import { handleContent } from "./stand-in-content.mjs";
 import { handleInbox } from "./stand-in-inbox.mjs";
+import { handleLinks } from "./stand-in-links.mjs";
 import { handlePayments } from "./stand-in-payments.mjs";
 import { handleHealthNotes } from "./stand-in-health.mjs";
 import { handleResidents } from "./stand-in-residents.mjs";
@@ -58,6 +59,7 @@ createServer((request, response) => {
     if (handleInbox(req, reply, send, records) !== false) return;
     if (handleBookings(req, reply) !== false) return;
     if (handlePayments(req, reply) !== false) return;
+    if (handleLinks(req, reply) !== false) return;
     if (handleResidents(req, reply) !== false) return;
     if (handleHealthNotes(req, reply) !== false) return;
     if (handleRights(req, reply) !== false) return;
