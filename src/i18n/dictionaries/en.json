@@ -15,7 +15,8 @@
     "enquire": "Enquire",
     "visit": "Book a visit",
     "faq": "Questions",
-    "contact": "Contact"
+    "contact": "Contact",
+    "privacy": "Privacy"
   },
   "home": {
     "heading": "A caring home for active seniors",
@@ -1307,5 +1308,102 @@
         "keepingLink": "Past the keeping period: {count}. Check and remove their details"
       }
     }
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "intro": "How Snehabandh collects, uses and protects personal details, and the rights you have under India's Digital Personal Data Protection Act, 2023.",
+    "draftTag": "Draft – to be approved by Snehabandh",
+    "draftNote": "This notice is a draft. Snehabandh will check it, ideally with a lawyer, before the website is launched.",
+    "updatedLabel": "Last updated",
+    "updated": "15 December 2026",
+    "sections": [
+      {
+        "id": "who",
+        "heading": "Who we are",
+        "paragraphs": [
+          "Snehabandh is a registered non-profit organisation offering short and long stays for active senior citizens at Mattivade Road, Tal. Karnur, Kagal, Kolhapur, Maharashtra. Under India's Digital Personal Data Protection Act, 2023 (the DPDP Act), Snehabandh decides why and how your personal details are used, and is responsible for them."
+        ]
+      },
+      {
+        "id": "collect",
+        "heading": "What we collect",
+        "paragraphs": [
+          "When you send an enquiry or ask to visit: your name, phone number, who the stay is for, the dates and room type you are interested in, and any message you write.",
+          "When someone stays with us: the resident's name and phone number, the type of identity document they showed with only its last four characters (we do not keep copies of identity documents), emergency contacts, and the dates of each stay.",
+          "Health notes, with the resident's consent: their doctor, medicines, allergies and care needs, so that we can look after them safely.",
+          "Payments: the amount, date, how it was paid and the receipt number. If you pay online, the payment company handles your card or bank details; we never see or keep them.",
+          "We collect only what we need for these purposes."
+        ]
+      },
+      {
+        "id": "use",
+        "heading": "Why we use it",
+        "paragraphs": [
+          "To reply to your enquiry or visit request by phone or WhatsApp.",
+          "To arrange and manage a stay, contact the right person in an emergency, and care for residents safely.",
+          "To issue receipts and keep the accounts the law requires.",
+          "We do not sell personal details, use them for advertising, or send marketing messages."
+        ]
+      },
+      {
+        "id": "consent",
+        "heading": "Your consent",
+        "paragraphs": [
+          "We ask for your agreement before we use your details: a tick box on the enquiry and visit forms, and a recorded consent when a resident's details are first taken. We note the date and the wording agreed to.",
+          "You can withdraw your consent at any time by contacting us (see \"Contact us about your details\" below). Withdrawing consent does not affect what was done before, and we may need to keep payment records the law requires."
+        ]
+      },
+      {
+        "id": "who-sees",
+        "heading": "Who can see it",
+        "paragraphs": [
+          "Only Snehabandh staff who need the details for their work, after signing in. Health notes are visible only to care staff and senior administrators.",
+          "We use trusted service providers to run this website, and they handle details only on our instructions: Supabase (the database, stored in Mumbai, India), Vercel (the website), Resend (sending enquiry alerts to our inbox), Google (staff sign-in only) and, for online payments, Razorpay.",
+          "We share details with others only when the law requires it, for example with the police or a court, or in a medical emergency to protect someone's life."
+        ]
+      },
+      {
+        "id": "keep",
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "A resident's personal details, emergency contacts and health notes are removed one year after their last stay ends, unless they come back. Their name stays on past stays and receipts, which the accounts require.",
+          "Enquiries and visit requests are kept for up to one year so that we can follow up, then removed.",
+          "Payment records are kept for as long as Indian accounting and tax law requires."
+        ]
+      },
+      {
+        "id": "safe",
+        "heading": "How we keep it safe",
+        "paragraphs": [
+          "Details are stored in India and sent over secure, encrypted connections. Only signed-in staff can see them, and the database itself refuses anyone else. Every change staff make is recorded, without copying the personal details into the record.",
+          "We do not use advertising or tracking cookies. The website sets a cookie only when staff sign in."
+        ]
+      },
+      {
+        "id": "rights",
+        "heading": "Your rights",
+        "paragraphs": [
+          "You can ask us for a summary of the personal details we hold about you and how we use them.",
+          "You can ask us to correct or complete details that are wrong, or to remove them when they are no longer needed.",
+          "You can name another person to act for you if you are unable to, for example a family member.",
+          "You can raise a complaint with us, and if you are not satisfied with our answer, with the Data Protection Board of India."
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Contact us about your details",
+        "paragraphs": [
+          "To use any of these rights or to raise a concern, email info@snehabandh.org or speak to us at the home. We aim to reply within 30 days.",
+          "Grievance officer: name and phone number to be added."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Changes to this notice",
+        "paragraphs": [
+          "If we change how we use personal details, we will update this page and the date above."
+        ]
+      }
+    ]
   }
 }

@@ -54,6 +54,7 @@ describe("sitemapEntries", () => {
       "https://www.snehabandh.org/en/visit",
       "https://www.snehabandh.org/en/faq",
       "https://www.snehabandh.org/en/contact",
+      "https://www.snehabandh.org/en/privacy",
     ]);
     expect(entries[0].priority).toBe(1);
   });

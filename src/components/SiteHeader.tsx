@@ -34,7 +34,7 @@ export async function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionar
           {dict.site.name}
         </Link>
         <SiteNav
-          items={getNavItems(lang, dict)}
+          items={getNavItems(lang, dict, { menuOnly: true })}
           label={dict.nav.label}
           menuLabel={dict.nav.menu}
         />

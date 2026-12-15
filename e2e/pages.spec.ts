@@ -11,6 +11,7 @@ const pages = [
   { path: "/en/visit", heading: "Book a visit" },
   { path: "/en/faq", heading: "Common questions" },
   { path: "/en/contact", heading: "Contact us" },
+  { path: "/en/privacy", heading: "Privacy notice" },
 ];
 
 // On a phone the menu sits behind a "Menu" button; on desktop it is always open.
@@ -136,4 +137,16 @@ test("a visitor can open a question to read its answer", async ({ page }) => {
   await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test("the privacy notice is reached from the footer and is clearly a draft", async ({ page }) => {
+  await page.goto("/en");
+  // In the footer, not the top menu.
+  await openMenuIfHidden(page);
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Privacy" })).toHaveCount(0);
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await expect(page).toHaveURL(/\/en\/privacy$/);
+  await expect(page.getByText("Draft – to be approved by Snehabandh")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Your rights" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "How long we keep it" })).toBeVisible();
 });

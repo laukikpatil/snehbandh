@@ -192,6 +192,11 @@ them accommodation for short and long stays.
     was issued for; impossible dates are refused with a plain message.
   - Decided so far: Sign in with Google, beds rather than whole rooms,
     receipts shared as PDF, staff edit all public content.
+- A draft privacy notice (`/en/privacy`, linked from the footer) is built,
+  marked "Draft – to be approved by Snehabandh". Waiting on the owner: approve
+  the wording (ideally with a lawyer) and name a grievance officer. The draft
+  says enquiries are kept up to one year; removing old enquiries is still done
+  by hand, so either keep that promise by hand or ask for a removal tool.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
