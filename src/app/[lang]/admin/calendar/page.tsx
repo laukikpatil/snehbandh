@@ -69,8 +69,10 @@ async function Screen({
             <li>{text.reservedHint}</li>
             <li>{text.closedHint}</li>
           </ul>
-          {/* The table scrolls sideways on a phone; the bed column stays in view. */}
-          <div className="mt-3 overflow-x-auto rounded-xl border-2 border-sand bg-white" tabIndex={0} role="region" aria-label={text.heading}>
+          {/* The table scrolls sideways on a phone; the bed column stays in view.
+              "relative" keeps hidden screen-reader labels inside this box, so the
+              page itself never becomes wider than the phone. */}
+          <div className="relative mt-3 overflow-x-auto rounded-xl border-2 border-sand bg-white" tabIndex={0} role="region" aria-label={text.heading}>
             <table className="border-collapse text-base">
               <caption className="sr-only">
                 {text.caption.replace("{from}", longDate(from)).replace("{to}", longDate(addDays(to, -1)))}

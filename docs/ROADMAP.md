@@ -196,7 +196,11 @@ them accommodation for short and long stays.
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
   notes: doctor, medicines, allergies, care needs; care staff and super
-  admins only) are built; their database changes are live. Waiting on the owner: check the draft consent wording
+  admins only) are built; their database changes are live. Step 3 (a resident's
+  own data: printable copy, removal on request, a list of residents past the
+  1-year keeping period; super admins only) is built and its database change
+  is live; the 1-year period, printable copy and keeping the name for the
+  accounts are defaults the owner can change. Waiting on the owner: check the draft consent wording
   residents agree to, and mark care staff. Decided: resident records with contacts, health
   notes and consent (no ID copies); a care staff role for health notes;
   Razorpay payment links for stays; Marathi drafted by Claude and checked by
