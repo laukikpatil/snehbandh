@@ -150,3 +150,15 @@ test("the privacy notice is reached from the footer and is clearly a draft", asy
   await expect(page.getByRole("heading", { level: 2, name: "Your rights" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "How long we keep it" })).toBeVisible();
 });
+
+test("staff can reach the sign-in page from the footer, not the top menu", async ({ page }) => {
+  await page.goto("/en");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "Staff sign in" }),
+  ).toHaveCount(0);
+  await page.getByRole("contentinfo").getByRole("link", { name: "Staff sign in" }).click();
+  await expect(page).toHaveURL(/\/en\/admin/);
+  await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
+  expect(results.violations).toEqual([]);
+});

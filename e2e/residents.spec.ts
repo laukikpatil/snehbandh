@@ -109,8 +109,11 @@ test("staff add resident details with consent, emergency contacts and the stay; 
   await superAdmin.goto("/en/admin/changes");
   const entries = superAdmin.getByRole("listitem").filter({ hasText: /resident|emergency contact/ });
   await expect(entries.first()).toBeVisible();
+  // Lines name a record by its random ID ("#3f9c…"), which can contain any
+  // digits by chance, so the IDs are left out before looking for the details.
+  const shown = (await entries.allInnerTexts()).map((t) => t.replace(/#[0-9a-f-]{36}/g, "#…"));
   for (const secret of ["9012", "Ravi", "91234", "I agree"]) {
-    await expect(entries.filter({ hasText: secret })).toHaveCount(0);
+    expect(shown.filter((t) => t.includes(secret))).toEqual([]);
   }
 });
 
