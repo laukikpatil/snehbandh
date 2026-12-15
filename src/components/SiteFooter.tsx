@@ -52,9 +52,18 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </ul>
         </div>
       </div>
-      <p className="mx-auto max-w-5xl border-t border-white/30 px-4 py-4">
-        © {dict.site.name}. {footer.rights}
-      </p>
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 border-t border-white/30 px-4 py-2">
+        <p className="py-2">
+          © {dict.site.name}. {footer.rights}
+        </p>
+        {/* Staff screens are in English only, whatever the page language. */}
+        <Link
+          href="/en/admin"
+          className="flex min-h-12 items-center underline underline-offset-4"
+        >
+          {footer.staffSignIn}
+        </Link>
+      </div>
     </footer>
   );
 }
