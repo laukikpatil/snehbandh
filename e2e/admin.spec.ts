@@ -3,8 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Staff sign-in and the super admin's staff screens. Google and Supabase are
 // imitated by e2e/support/stand-in-auth.mjs: its "Choose an account" page
-// offers super@example.org (super admin), staff@example.org (staff) and
-// stranger@example.org (not on the staff list).
+// offers super@example.org (super admin), staff@example.org (staff),
+// carer@example.org (care staff) and stranger@example.org (not on the staff
+// list).
 
 const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 

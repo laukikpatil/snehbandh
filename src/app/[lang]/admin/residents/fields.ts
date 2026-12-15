@@ -26,3 +26,13 @@ export function contactFormFields(text: Dictionary["admin"]["residents"]): Recor
     { name: "phone", label: text.contactPhone, kind: "tel" },
   ];
 }
+
+export function healthFormFields(text: Dictionary["admin"]["residents"]["health"]): RecordField[] {
+  return [
+    { name: "doctorName", label: text.doctorName, optional: true },
+    { name: "doctorPhone", label: text.doctorPhone, kind: "tel", optional: true },
+    { name: "medicines", label: text.medicines, hint: text.medicinesHint, kind: "long", optional: true },
+    { name: "allergies", label: text.allergies, hint: text.allergiesHint, kind: "long", optional: true },
+    { name: "careNeeds", label: text.careNeeds, hint: text.careNeedsHint, kind: "long", optional: true },
+  ];
+}

@@ -5,6 +5,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { todayInIndia } from "@/lib/dates";
 import { readForm } from "@/lib/forms/runForm";
+import { saveHealthNotes as storeHealthNotes } from "@/lib/residents/healthNotesData";
+import { healthFields, parseHealthNotes } from "@/lib/residents/healthNotesForm";
 import { addContact, addResident, updateContact, updateResident, type SaveResult } from "@/lib/residents/residentData";
 import {
   contactFields,
@@ -14,6 +16,7 @@ import {
   parseResidentDetails,
   residentFields,
 } from "@/lib/residents/residentForm";
+import { canSeeHealthNotes } from "@/lib/staff/roles";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
 export type RecordFormState = {
@@ -97,5 +100,23 @@ export async function removeContact(
   await requireStaff(lang);
   const result = await updateContact(contactId, { active: false });
   if (result !== "saved") return { attempt: previous.attempt + 1, result };
+  redirect(`/${lang}/admin/residents/${residentId}?saved=1`);
+}
+
+/** Saves a resident's health notes. Only care staff and super admins; the database checks again. */
+export async function saveHealthNotes(
+  lang: string,
+  residentId: string,
+  previous: RecordFormState,
+  formData: FormData,
+): Promise<RecordFormState> {
+  const me = await requireStaff(lang);
+  const values = readForm(formData, healthFields);
+  const attempt = previous.attempt + 1;
+  if (!canSeeHealthNotes(me)) return problem(values, attempt, "notAllowed");
+  const parsed = parseHealthNotes(values);
+  if (!parsed.ok) return { status: "invalid", errors: parsed.errors, values, attempt };
+  const result = await storeHealthNotes(residentId, parsed.value);
+  if (result !== "saved") return problem(values, attempt, result);
   redirect(`/${lang}/admin/residents/${residentId}?saved=1`);
 }

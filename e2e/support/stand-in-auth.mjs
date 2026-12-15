@@ -5,12 +5,13 @@
 // database (supabase/migrations/*_staff_and_change_log.sql).
 import { createHash, randomUUID } from "node:crypto";
 
-/** Accounts the pretend Google offers. Only the first two are staff. */
-export const testAccounts = ["super@example.org", "staff@example.org", "stranger@example.org"];
+/** Accounts the pretend Google offers. All but the stranger are staff; the carer is care staff. */
+export const testAccounts = ["super@example.org", "staff@example.org", "carer@example.org", "stranger@example.org"];
 
 const staff = [
   { id: randomUUID(), email: "super@example.org", name: "Sunita Super", role: "super_admin", active: true, care: false },
   { id: randomUUID(), email: "staff@example.org", name: "Sanjay Staff", role: "staff", active: true, care: false },
+  { id: randomUUID(), email: "carer@example.org", name: "Kavita Carer", role: "staff", active: true, care: true },
 ];
 const changeLog = [];
 const codes = new Map(); // one-time code -> { email, challenge }

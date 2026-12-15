@@ -133,3 +133,84 @@ test("a resident that does not exist says so", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Residents" })).toBeVisible();
   await expectAccessible(page);
 });
+
+test("only care staff and super admins see and change a resident's health notes; the change log never copies them", async ({
+  browser,
+}, testInfo) => {
+  const room = `H-${testInfo.project.name}`;
+  const guest = `Vimal Kale ${testInfo.project.name}`;
+
+  const superAdmin = await newPage(browser, testInfo);
+  await signInAs(superAdmin, "super@example.org");
+  await superAdmin.goto("/en/admin/rooms/types/new");
+  await superAdmin.getByRole("textbox", { name: "Name" }).fill(`Health single ${testInfo.project.name}`);
+  await superAdmin.getByRole("button", { name: "Save room type" }).click();
+  await superAdmin.getByRole("link", { name: "Add a room", exact: true }).click();
+  await superAdmin.getByRole("textbox", { name: "Room number or name" }).fill(room);
+  await superAdmin.getByRole("radio", { name: `Health single ${testInfo.project.name}` }).check();
+  await superAdmin.getByRole("group", { name: "Number of beds" }).getByRole("radio", { name: "1" }).check();
+  await superAdmin.getByRole("button", { name: "Save room" }).click();
+  await expect(superAdmin.getByRole("listitem").filter({ hasText: `Room ${room}` })).toBeVisible();
+  const dates = new URLSearchParams({ stayLength: "long", arrival: inIndia(0), departure: "" });
+  await superAdmin.goto(`/en/admin/bookings/new?${dates}`);
+  await superAdmin.getByRole("radio", { name: new RegExp(`Room ${room}, bed A`) }).check();
+  await superAdmin.getByRole("textbox", { name: "Guest's name" }).fill(guest);
+  await superAdmin.getByRole("textbox", { name: "Phone number for this stay" }).fill("98765 11111");
+  await superAdmin.getByRole("button", { name: "Save booking" }).click();
+  await superAdmin.getByRole("link", { name: "Add resident details" }).click();
+  await superAdmin.getByRole("checkbox", { name: /has read or heard these words and agrees/ }).check();
+  await superAdmin.getByRole("button", { name: "Save resident" }).click();
+  await expect(superAdmin.getByRole("heading", { level: 1, name: guest })).toBeVisible();
+  const record = superAdmin.url();
+
+  // Care staff add the notes; a mistake is explained and the notes kept.
+  const carer = await newPage(browser, testInfo);
+  await signInAs(carer, "carer@example.org");
+  await carer.goto(record);
+  const health = carer.getByRole("region", { name: "Health notes" });
+  await expect(health).toContainText("No health notes yet.");
+  await health.getByRole("link", { name: "Add health notes" }).click();
+  await expect(carer.getByRole("heading", { level: 1, name: `Health notes for ${guest}` })).toBeVisible();
+  await expect(carer).not.toHaveURL(/Metformin|Penicillin/);
+  await carer.getByRole("textbox", { name: "Doctor's name" }).fill("Dr Patil");
+  await carer.getByRole("textbox", { name: "Doctor's phone number" }).fill("123");
+  await carer.getByRole("textbox", { name: "Medicines" }).fill("Metformin 500 mg, morning and night");
+  await carer.getByRole("textbox", { name: "Allergies" }).fill("Penicillin");
+  await carer.getByRole("button", { name: "Save health notes" }).click();
+  await expect(carer.getByRole("alert").filter({ hasText: "Please check the following" })).toContainText(
+    "Please enter a phone number with 10 to 15 digits",
+  );
+  await expect(carer.getByRole("textbox", { name: "Medicines" })).toHaveValue("Metformin 500 mg, morning and night");
+  await expectAccessible(carer);
+  await carer.getByRole("textbox", { name: "Doctor's phone number" }).fill("98220 12345");
+  await carer.getByRole("button", { name: "Save health notes" }).click();
+  await expect(carer.getByRole("status")).toHaveText("Saved.");
+  await expect(health).toContainText("Metformin 500 mg, morning and night");
+  await expect(health).toContainText("Penicillin");
+  await expect(health).toContainText("Last changed on");
+  await expect(health.getByRole("link", { name: "Call the doctor (Dr Patil)" })).toHaveAttribute("href", "tel:+919822012345");
+  await expectAccessible(carer);
+
+  // Other staff see that the notes exist only for care staff, and cannot open them.
+  const staff = await newPage(browser, testInfo);
+  await signInAs(staff, "staff@example.org");
+  await staff.goto(record);
+  await expect(staff.getByRole("region", { name: "Health notes" })).toContainText(
+    "Health notes are shown only to care staff and super admins.",
+  );
+  await expect(staff.getByText("Metformin")).toHaveCount(0);
+  await staff.goto(`${record}/health`);
+  await expect(staff.getByText("Only care staff and super admins can see or change health notes.")).toBeVisible();
+  await expect(staff.getByRole("textbox", { name: "Medicines" })).toHaveCount(0);
+  await expectAccessible(staff);
+
+  // Super admins see them too; the change log says they changed, never what they say.
+  await superAdmin.goto(record);
+  await expect(superAdmin.getByRole("region", { name: "Health notes" })).toContainText("Penicillin");
+  await superAdmin.goto("/en/admin/changes");
+  const entries = superAdmin.getByRole("listitem").filter({ hasText: "health notes" });
+  await expect(entries.first()).toBeVisible();
+  for (const secret of ["Metformin", "Penicillin", "Dr Patil", "12345"]) {
+    await expect(superAdmin.getByRole("main")).not.toContainText(secret);
+  }
+});

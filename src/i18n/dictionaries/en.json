@@ -479,7 +479,8 @@
         "team_members": "team member",
         "photos": "photo",
         "residents": "resident",
-        "emergency_contacts": "emergency contact"
+        "emergency_contacts": "emergency contact",
+        "health_notes": "health notes"
       },
       "fields": {
         "name": "Name",
@@ -528,7 +529,12 @@
         "care": "Care staff",
         "full_name": "Name",
         "id_last4": "Last 4 of ID",
-        "emergency_contacts.active": "Shown"
+        "emergency_contacts.active": "Shown",
+        "doctor_name": "Doctor's name",
+        "doctor_phone": "Doctor's phone",
+        "medicines": "Medicines",
+        "allergies": "Allergies",
+        "care_needs": "Care needs"
       },
       "values": {
         "role": {
@@ -1234,6 +1240,28 @@
       "results": {
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again."
+      },
+      "health": {
+        "heading": "Health notes",
+        "onlyCare": "Health notes are shown only to care staff and super admins.",
+        "none": "No health notes yet.",
+        "add": "Add health notes",
+        "change": "Change health notes",
+        "editHeading": "Health notes for {name}",
+        "intro": "Write only what staff need to look after the resident. Leave anything you do not know empty.",
+        "doctorName": "Doctor's name",
+        "doctorPhone": "Doctor's phone number",
+        "medicines": "Medicines",
+        "medicinesHint": "Name, dose and when, one per line. For example: Metformin 500 mg, morning and night.",
+        "allergies": "Allergies",
+        "allergiesHint": "Medicines or foods they must not have.",
+        "careNeeds": "Care needs",
+        "careNeedsHint": "For example help with stairs, diet, hearing or sight.",
+        "notRecorded": "Not recorded",
+        "updated": "Last changed on {date} by {by}",
+        "callDoctor": "Call the doctor ({name})",
+        "save": "Save health notes",
+        "notAllowed": "Only care staff and super admins can see or change health notes. A super admin can mark you as care staff on the Staff screen."
       }
     }
   }
