@@ -27,7 +27,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
     getBooking(id),
     listBeds(),
     listPaymentsForBooking(id),
-    listLinksForBooking(id),
+    listLinksForBooking(id, new Date()),
   ]);
   const text = dict.bookings;
 
