@@ -99,7 +99,14 @@ describe("readRazorpayMessage", () => {
       razorpayId: "plink_Abc123",
       paymentReference: "pay_Xyz789",
       amountPaise: 50000,
+      paidOn: null,
     });
+  });
+  it("dates the payment by when the family paid, in India", () => {
+    // 15 Dec 2026, 20:00 UTC is already 16 Dec in India.
+    const at = Date.UTC(2026, 11, 15, 20, 0) / 1000;
+    const late = { ...paid, payload: { ...paid.payload, payment: { entity: { ...paid.payload.payment.entity, created_at: at } } } };
+    expect(readRazorpayMessage(late)).toMatchObject({ kind: "paid", paidOn: "2026-12-16" });
   });
   it("reads expired and cancelled links", () => {
     const expired = { event: "payment_link.expired", payload: { payment_link: paid.payload.payment_link } };

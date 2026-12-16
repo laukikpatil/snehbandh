@@ -49,9 +49,6 @@ function serverFunction(name, input, reply) {
   if (input.p_amount_paise !== link.amount * 100) {
     return reply(400, { code: "23514", hint: "amount_mismatch", message: "Paid amount does not match" });
   }
-  if (!["created", "cancelled"].includes(link.status)) {
-    return reply(400, { code: "23514", hint: "link_not_open", message: "Payment link is not open" });
-  }
   const booking = bookings.find((b) => b.id === link.booking_id);
   const from = link.status;
   link.paid_reference = input.p_payment_reference;
@@ -64,7 +61,7 @@ function serverFunction(name, input, reply) {
         amount: link.amount,
         method: "online",
         reference: input.p_payment_reference,
-        paid_on: payment_today(),
+        paid_on: input.p_paid_on && input.p_paid_on < payment_today() ? input.p_paid_on : payment_today(),
         payer_name: booking.guest_name,
         covers: link.covers,
       },

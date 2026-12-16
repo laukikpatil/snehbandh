@@ -9,11 +9,13 @@ import { summarise, type ResidentStay, type ResidentSummary } from "./residentSt
 // database refuses anything their role does not allow and keeps personal
 // details out of the change log.
 
-export type SaveResult = "saved" | "notAllowed" | "failed";
+export type SaveResult = "saved" | "notAllowed" | "alreadyLinked" | "detailsRemoved" | "failed";
 
-function saveResult(error: { code?: string } | null): SaveResult {
+function saveResult(error: { code?: string; hint?: string } | null): SaveResult {
   if (!error) return "saved";
   if (error.code === "42501") return "notAllowed";
+  if (error.hint === "already_linked") return "alreadyLinked";
+  if (error.hint === "details_removed") return "detailsRemoved";
   return "failed";
 }
 

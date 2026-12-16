@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import { todayInIndia } from "@/lib/dates";
 
 // Talking to Razorpay: creating and cancelling payment links, and checking
 // that a message claiming a payment really came from Razorpay.
@@ -121,12 +122,14 @@ const messageSchema = z.object({
   event: z.string(),
   payload: z.object({
     payment_link: z.object({ entity: linkEntity }),
-    payment: z.object({ entity: z.object({ id: z.string(), amount: z.number().int() }) }).optional(),
+    payment: z
+      .object({ entity: z.object({ id: z.string(), amount: z.number().int(), created_at: z.number().int().positive().optional() }) })
+      .optional(),
   }),
 });
 
 export type RazorpayMessage =
-  | { kind: "paid"; linkId: string; razorpayId: string; paymentReference: string; amountPaise: number }
+  | { kind: "paid"; linkId: string; razorpayId: string; paymentReference: string; amountPaise: number; paidOn: string | null }
   | { kind: "closed"; linkId: string; razorpayId: string; status: "expired" | "cancelled" }
   | { kind: "ignored" };
 
@@ -147,6 +150,9 @@ export function readRazorpayMessage(body: unknown): RazorpayMessage {
       razorpayId: link.id,
       paymentReference: payload.payment.entity.id.slice(0, 60),
       amountPaise: link.amount_paid ?? payload.payment.entity.amount,
+      // The day the family paid (in India), not the day the message arrived:
+      // Razorpay may retry a message for up to a day.
+      paidOn: payload.payment.entity.created_at ? todayInIndia(new Date(payload.payment.entity.created_at * 1000)) : null,
     };
   }
   if (event === "payment_link.expired") return { kind: "closed", linkId, razorpayId: link.id, status: "expired" };

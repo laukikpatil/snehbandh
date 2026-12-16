@@ -66,6 +66,9 @@ async function Screen({
     );
   }
   const { resident, contacts, stays } = found;
+  // Once the details are removed nothing can be added back (the database
+  // refuses it too), so the change and add links are not shown.
+  const removed = resident.details_removed_on !== null;
   const where = (bedId: string) => {
     const bed = beds.find((b) => b.id === bedId);
     return bed ? text.where.replace("{room}", bed.roomLabel).replace("{bed}", bed.label) : "–";
@@ -110,24 +113,30 @@ async function Screen({
                 {text.call.replace("{name}", c.name).replace("{relationship}", c.relationship)}
               </a>
               <p className="mt-2">{c.phone}</p>
-              <Link href={`/${lang}/admin/residents/${resident.id}/contacts/${c.id}`} className={link}>
-                {text.changeContact.replace("{name}", c.name)}
-              </Link>
+              {removed ? null : (
+                <Link href={`/${lang}/admin/residents/${resident.id}/contacts/${c.id}`} className={link}>
+                  {text.changeContact.replace("{name}", c.name)}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
-        <p className="mt-3">
-          <Link href={`/${lang}/admin/residents/${resident.id}/contacts/new`} className={link}>
-            {text.addContact}
-          </Link>
-        </p>
+        {removed ? null : (
+          <p className="mt-3">
+            <Link href={`/${lang}/admin/residents/${resident.id}/contacts/new`} className={link}>
+              {text.addContact}
+            </Link>
+          </p>
+        )}
       </section>
 
-      <HealthNotesSection
-        text={text.health}
-        href={`/${lang}/admin/residents/${resident.id}/health`}
-        notes={careView ? notes : undefined}
-      />
+      {removed ? null : (
+        <HealthNotesSection
+          text={text.health}
+          href={`/${lang}/admin/residents/${resident.id}/health`}
+          notes={careView ? notes : undefined}
+        />
+      )}
 
       <section aria-labelledby="details-heading" className="mt-8">
         <h2 id="details-heading" className="text-2xl font-bold text-leaf-dark">
@@ -141,11 +150,13 @@ async function Screen({
             </div>
           ))}
         </dl>
-        <p className="mt-3">
-          <Link href={`/${lang}/admin/residents/${resident.id}/edit`} className={link}>
-            {text.changeDetails}
-          </Link>
-        </p>
+        {removed ? null : (
+          <p className="mt-3">
+            <Link href={`/${lang}/admin/residents/${resident.id}/edit`} className={link}>
+              {text.changeDetails}
+            </Link>
+          </p>
+        )}
       </section>
 
       <section aria-labelledby="stays-heading" className="mt-8">

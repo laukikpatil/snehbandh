@@ -426,7 +426,7 @@
       "dueSince": "due since {date}",
       "openBookings": "All bookings",
       "openCalendar": "Open the calendar",
-      "linksNeedAttention": "Money arrived through a payment link after its booking was cancelled. No receipt was issued: please open the booking and sort it out.",
+      "linksNeedAttention": "Money arrived through a payment link that was cancelled or expired, or whose booking was cancelled. No receipt was issued: please open the booking and sort it out.",
       "openBookingFor": "Open the booking for {name}"
     },
     "staff": {
@@ -641,7 +641,8 @@
           "false": "Removed"
         },
         "reason": {
-          "keeping_period": "Kept for one year, then removed automatically"
+          "keeping_period": "Kept for one year, then removed automatically",
+          "request": "Removed at the person's request"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -1268,7 +1269,9 @@
       "saved": "Saved.",
       "results": {
         "notAllowed": "Only staff can do this.",
-        "failed": "That did not save. Please try again."
+        "failed": "That did not save. Please try again.",
+        "alreadyLinked": "This stay already has a resident record. Open the stay to find it.",
+        "detailsRemoved": "This resident's personal details were removed, so nothing can be added back. If they come to stay again, add them as a new resident from their new booking."
       },
       "health": {
         "heading": "Health notes",
@@ -1357,7 +1360,7 @@
         "paid": "Paid, receipt issued",
         "cancelled": "Cancelled",
         "expired": "Expired",
-        "needs_attention": "Paid after the booking was cancelled"
+        "needs_attention": "Paid, but no receipt issued"
       },
       "whatsapp": "Send on WhatsApp",
       "whatsappMessage": "Namaste {name}. Here is the link to pay {amount} to Snehabandh for {covers}: {url}",
@@ -1367,7 +1370,7 @@
       "cancel": "Cancel the link",
       "cancelling": "Cancelling…",
       "seeReceipt": "See the receipt",
-      "needsAttention": "This link was paid (Razorpay reference {reference}) after the booking was cancelled, so no receipt was issued. Please refund the family from the Razorpay dashboard, or contact them to agree what to do.",
+      "needsAttention": "This link was paid (Razorpay reference {reference}) after it was cancelled or had expired, or after the booking was cancelled, so no receipt was issued. Check the booking: record the payment by hand if the stay goes ahead, or refund the family from the Razorpay dashboard.",
       "back": "Back to the booking",
       "cancelledBooking": "This booking was cancelled, so no payment link can be made for it.",
       "results": {
