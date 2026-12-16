@@ -12,6 +12,7 @@
     "about": "About us",
     "rooms": "Rooms",
     "life": "Daily life",
+    "events": "Events",
     "enquire": "Enquire",
     "visit": "Book a visit",
     "faq": "Questions",
@@ -53,7 +54,10 @@
     "lifeLink": "See a typical day",
     "visitHeading": "Come and see us",
     "visitBody": "The best way to decide is to visit, meet the residents and staff, and look around.",
-    "faqLink": "Read common questions"
+    "faqLink": "Read common questions",
+    "eventsHeading": "Events",
+    "eventsBody": "Celebrations, outings, talks and health camps. Families and friends are welcome.",
+    "eventsLink": "See upcoming events"
   },
   "notFound": {
     "heading": "We could not find that page",
@@ -489,7 +493,8 @@
         "photos": "photo",
         "residents": "resident",
         "emergency_contacts": "emergency contact",
-        "health_notes": "health notes"
+        "health_notes": "health notes",
+        "events": "event"
       },
       "fields": {
         "name": "Name",
@@ -678,7 +683,10 @@
       "consentNeeded": "Please read the words to the resident and tick the box once they agree.",
       "consentInFuture": "The date they agreed cannot be after today.",
       "confirmNeeded": "Please tick the box to confirm.",
-      "linkAmountInvalid": "Please enter a whole number of rupees, from 1 to 5,00,000."
+      "linkAmountInvalid": "Please enter a whole number of rupees, from 1 to 5,00,000.",
+      "timeInvalid": "Enter a time like 5:30 pm, or leave it empty.",
+      "startNeeded": "Enter the start time too, or leave both times empty.",
+      "endAfterStart": "The end time must be after the start time."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -1062,6 +1070,10 @@
           "title": "Our team",
           "body": "Names, roles and photographs on the About page."
         },
+        "events": {
+          "title": "Events",
+          "body": "Upcoming and past events on the Events page, with photographs."
+        },
         "photos": {
           "title": "Photographs",
           "body": "Photos for the home page, the gallery and each room type."
@@ -1178,7 +1190,8 @@
           "home": "Top of the home page",
           "gallery": "Photo gallery (Daily life page)",
           "room": "Room type: {name}",
-          "team": "Team member: {name}"
+          "team": "Team member: {name}",
+          "event": "Event: {name}"
         },
         "upload": "Add photograph",
         "uploading": "Sending the photograph…",
@@ -1193,6 +1206,39 @@
         "active": "Show on the website",
         "activeHint": "Untick to hide this photo without deleting it.",
         "save": "Save photograph"
+      },
+      "events": {
+        "heading": "Events",
+        "intro": "Events appear on the Events page: upcoming ones first, then recent ones with their photographs. Visitors call or WhatsApp to join.",
+        "add": "Add an event",
+        "none": "No events yet. The Events page says nothing is planned.",
+        "hidden": "Hidden",
+        "cancelledTag": "Cancelled",
+        "upcomingHeading": "Coming up",
+        "pastHeading": "Past",
+        "edit": "Change",
+        "editLabel": "Change {name}",
+        "newHeading": "Add an event",
+        "editHeading": "Change an event",
+        "title": "Name of the event",
+        "titleHint": "For example Diwali celebration or Free eye check-up.",
+        "date": "Date",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "timeHint": "Leave empty for an all-day event.",
+        "place": "Where",
+        "placeHint": "For example Main hall, Garden, or Rankala Lake, Kolhapur.",
+        "description": "What happens",
+        "descriptionHint": "A few lines for visitors. Leave a blank line between paragraphs.",
+        "cancelled": "Cancelled",
+        "cancelledHint": "Tick if the event will not take place. Visitors will see \"Cancelled\".",
+        "active": "Show on the website",
+        "activeHint": "Untick to hide this event without deleting it.",
+        "save": "Save event",
+        "photoHeading": "Photograph",
+        "noPhoto": "No photograph yet.",
+        "photoNote": "Only show residents' faces if they have agreed.",
+        "when": "{date}, {time}"
       }
     },
     "residents": {
@@ -1589,5 +1635,23 @@
         ]
       }
     ]
+  },
+  "events": {
+    "title": "Events",
+    "intro": "Celebrations, outings, talks and health camps at Snehabandh. Everyone is welcome: call or send a WhatsApp message to join.",
+    "upcomingHeading": "Coming up",
+    "pastHeading": "Recent events",
+    "noneUpcoming": "Nothing is planned just yet. Call or WhatsApp us to hear about the next event.",
+    "nonePast": "Photos of past events will appear here.",
+    "loading": "Loading events…",
+    "cancelled": "Cancelled",
+    "cancelledNote": "This event will not take place.",
+    "allDay": "All day",
+    "timeRange": "{start} to {end}",
+    "where": "Where",
+    "when": "When",
+    "call": "Call to join",
+    "whatsapp": "WhatsApp to join",
+    "whatsappMessage": "Hello Snehabandh, I would like to join \"{title}\" on {date}."
   }
 }

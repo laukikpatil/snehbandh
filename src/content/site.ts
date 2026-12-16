@@ -10,6 +10,7 @@ export const sitePages = [
   { key: "about", path: "/about", menu: true },
   { key: "rooms", path: "/rooms", menu: true },
   { key: "life", path: "/life", menu: true },
+  { key: "events", path: "/events", menu: true },
   { key: "enquire", path: "/enquire", menu: true },
   { key: "visit", path: "/visit", menu: true },
   { key: "faq", path: "/faq", menu: true },

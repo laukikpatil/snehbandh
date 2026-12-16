@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SitePhoto } from "@/components/SitePhoto";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { listPhotos, listTeam } from "@/lib/content/contentData";
+import { listEvents, listPhotos, listTeam } from "@/lib/content/contentData";
 import { photoUrl } from "@/lib/content/publicContent";
 import { listRoomTypes } from "@/lib/rooms/roomData";
 import { requireStaff } from "@/lib/staff/requireStaff";
@@ -32,7 +32,13 @@ async function Screen({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const me = await requireStaff(lang);
-  const [photos, types, team, query] = await Promise.all([listPhotos(), listRoomTypes(), listTeam(), searchParams]);
+  const [photos, types, team, events, query] = await Promise.all([
+    listPhotos(),
+    listRoomTypes(),
+    listTeam(),
+    listEvents(),
+    searchParams,
+  ]);
   const text = dict.website.photos;
   const places = [
     { value: "home", label: text.places.home },
@@ -41,12 +47,15 @@ async function Screen({
   ];
   const typeNames = new Map(types.map((t) => [t.id, t.name]));
   const teamNames = new Map(team.map((m) => [m.id, m.name]));
+  const eventNames = new Map(events.map((e) => [e.id, e.title]));
   const where = (p: (typeof photos)[number]) =>
     p.place === "room"
       ? text.places.room.replace("{name}", typeNames.get(p.room_type_id ?? "") ?? "")
       : p.place === "team"
         ? text.places.team.replace("{name}", teamNames.get(p.team_member_id ?? "") ?? "")
-        : text.places[p.place];
+        : p.place === "event"
+          ? text.places.event.replace("{name}", eventNames.get(p.event_id ?? "") ?? "")
+          : text.places[p.place];
   return (
     <WebsiteScreen lang={lang} dict={dict} me={me} heading={text.heading} intro={text.intro}>
       <SavedNotice show={query.saved === "1"} text={dict.website.saved} />

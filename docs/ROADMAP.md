@@ -197,8 +197,9 @@ them accommodation for short and long stays.
   the wording (ideally with a lawyer) and name a grievance officer. The draft
   says enquiries are kept up to one year; since 16 December 2026 the database
   removes enquiries and visit requests a year after they arrive, every night.
-- Phase 4 part 1 (public Events page, volunteer sign-up) is drafted in
-  `docs/PHASE-4-PLAN.md`, waiting for the owner's approval (16 December 2026).
+- Phase 4 part 1 (public Events page, volunteer sign-up) is planned in
+  `docs/PHASE-4-PLAN.md`, approved on 16 December 2026. Step 1 (Events page,
+  staff event screens, event photos) is built and its database change is live.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health

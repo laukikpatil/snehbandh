@@ -1,6 +1,6 @@
 # Phase 4 plan, part 1: events and volunteers
 
-Status: draft, waiting for the owner's approval (16 December 2026).
+Status: approved by the owner on 16 December 2026; step 1 built, step 2 next.
 
 Phase 4 ("Engagement" in `docs/ROADMAP.md`) is planned in parts. This first
 part adds a public Events page and a volunteer sign-up form. Both are free to
@@ -32,7 +32,9 @@ plans.
 
 1. Events: database table with staff-only changes, the public Events page,
    staff add/change/cancel screens, photo upload (same as other website
-   photos), home page and menu links.
+   photos), home page and menu links. **Built**; its database change is live. The
+   Marathi text for the Events page was added in this step too, because the
+   checks require every public page in both languages.
 2. Volunteers: the form with server checks and the same hidden spam trap as
    the enquiry form, the email to the inbox, the Inbox tab with stages and notes,
    automatic removal after a year, privacy notice update.

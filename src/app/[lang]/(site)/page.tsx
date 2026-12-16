@@ -27,7 +27,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { home, placeholder } = dict;
   const content = await siteContent();
   const intro = content.text.home_intro;
-  const cardPhotos = { rooms: Object.values(content.roomPhotos)[0], life: content.gallery[0] };
+  const cardPhotos = {
+    rooms: Object.values(content.roomPhotos)[0],
+    life: content.gallery[0],
+    events: content.events.find((e) => e.photo)?.photo ?? undefined,
+  };
 
   return (
     <>
@@ -64,10 +68,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ul>
       </PageSection>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
         {[
           { id: "rooms", heading: home.roomsHeading, body: home.roomsBody, link: home.roomsLink },
           { id: "life", heading: home.lifeHeading, body: home.lifeBody, link: home.lifeLink },
+          { id: "events", heading: home.eventsHeading, body: home.eventsBody, link: home.eventsLink },
         ].map((part) => (
           <section key={part.id} aria-labelledby={`${part.id}-heading`} className="rounded-xl bg-white p-5">
             {cardPhotos[part.id as keyof typeof cardPhotos] ? (

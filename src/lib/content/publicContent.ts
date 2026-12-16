@@ -4,6 +4,7 @@ import { z } from "zod";
 import { organisation } from "@/content/organisation";
 import {
   buildSiteContent,
+  eventRowSchema,
   faqRowSchema,
   photoRowSchema,
   teamRowSchema,
@@ -36,16 +37,20 @@ async function contentRows(facilityId: string): Promise<ContentRows | null> {
     return z.array(schema).parse(await response.json());
   };
   try {
-    const [text, faq, team, photos] = await Promise.all([
+    const [text, faq, team, photos, events] = await Promise.all([
       read("site_text", "key,value", textRowSchema),
       read("faq_items", "id,question,answer,sort_order", faqRowSchema, { active: "is.true", order: "sort_order.asc,id.asc" }),
       read("team_members", "id,name,role,sort_order", teamRowSchema, { active: "is.true", order: "sort_order.asc,id.asc" }),
-      read("photos", "id,path,place,room_type_id,team_member_id,alt_text,sort_order", photoRowSchema, {
+      read("photos", "id,path,place,room_type_id,team_member_id,event_id,alt_text,sort_order", photoRowSchema, {
         active: "is.true",
         order: "sort_order.asc,id.asc",
       }),
+      read("events", "id,title,event_date,start_time,end_time,place,description,cancelled", eventRowSchema, {
+        active: "is.true",
+        order: "event_date.asc",
+      }),
     ]);
-    return { text, faq, team, photos };
+    return { text, faq, team, photos, events };
   } catch {
     // If the database cannot be reached, the placeholders are shown instead.
     return null;

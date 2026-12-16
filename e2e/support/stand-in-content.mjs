@@ -1,15 +1,17 @@
 // The website content part of the Supabase stand-in (see
-// stand-in-services.mjs): page text, questions, team, photos and the photo
+// stand-in-services.mjs): page text, questions, team, events, photos and the photo
 // storage bucket. It follows the same rules as the real database
 // (supabase/migrations/*_website_content.sql): visitors read what is shown,
 // only active staff change it, nothing is deleted.
 import { randomUUID } from "node:crypto";
 import { activeStaff, log, signedInEmail } from "./stand-in-auth.mjs";
 
-const tables = { site_text: [], faq_items: [], team_members: [], photos: [] };
+const tables = { site_text: [], faq_items: [], team_members: [], events: [], photos: [] };
 const files = new Map();
 const eq = (q, name) => q.get(name)?.replace(/^eq\./, "");
 const order = (a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at);
+const byDate = (a, b) => a.event_date.localeCompare(b.event_date) || (a.start_time ?? "").localeCompare(b.start_time ?? "");
+const sorting = { site_text: () => 0, events: byDate };
 
 /** Handles a request about website content or photo files; returns false otherwise. */
 export function handleContent({ method, url, body, raw, headers }, reply, send) {
@@ -37,7 +39,7 @@ export function handleContent({ method, url, body, raw, headers }, reply, send) 
     return reply(400, { message: "unsupported" });
   }
 
-  const table = path.match(/^\/rest\/v1\/(site_text|faq_items|team_members|photos)$/)?.[1];
+  const table = path.match(/^\/rest\/v1\/(site_text|faq_items|team_members|events|photos)$/)?.[1];
   if (!table) return false;
   const rows = tables[table];
 
@@ -47,7 +49,7 @@ export function handleContent({ method, url, body, raw, headers }, reply, send) 
     const shown = rows
       .filter((r) => (!key || r.key === key) && (!id || r.id === id))
       .filter((r) => table === "site_text" || staff || r.active)
-      .sort(table === "site_text" ? () => 0 : order);
+      .sort(sorting[table] ?? order);
     return reply(200, shown);
   }
   if (!staff) return reply(403, { code: "42501", message: "new row violates row-level security policy" });
@@ -57,7 +59,8 @@ export function handleContent({ method, url, body, raw, headers }, reply, send) 
     const added = (Array.isArray(input) ? input : [input]).map((row) => ({
       id: randomUUID(),
       created_at: new Date().toISOString(),
-      sort_order: 0,
+      ...(table === "events" ? { cancelled: false } : { sort_order: 0 }),
+      ...(table === "photos" ? { event_id: null } : {}),
       active: true,
       ...row,
       ...(table === "photos" ? { created_by: me } : {}),

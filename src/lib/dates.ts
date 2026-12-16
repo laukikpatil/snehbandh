@@ -48,6 +48,14 @@ export function shortDate(isoDate: string): string {
   );
 }
 
+/** A time of day from the database ("17:00" or "17:00:00"), e.g. "5:00 pm". */
+export function clockTime(time: string): string {
+  const [hours, minutes] = time.split(":").map(Number);
+  return new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(
+    new Date(Date.UTC(2000, 0, 1, hours, minutes)),
+  );
+}
+
 /** "14 December 2026", as printed on receipts. */
 export function plainDate(isoDate: string): string {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(

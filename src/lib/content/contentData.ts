@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { organisation } from "@/content/organisation";
 import { createStaffClient } from "@/lib/supabase/server";
-import type { FaqInput, NewPhotoInput, PhotoInput, TeamInput } from "./contentForms";
+import type { EventInput, FaqInput, NewPhotoInput, PhotoInput, TeamInput } from "./contentForms";
 import { textGroups, type TextGroup, type TextKey } from "./textFields";
 
 // Reading and changing website content as the signed-in staff member. The
@@ -62,15 +62,29 @@ const teamSchema = z.object({ id: z.string(), name: z.string(), role: z.string()
 const photoSchema = z.object({
   id: z.string(),
   path: z.string(),
-  place: z.enum(["home", "gallery", "room", "team"]),
+  place: z.enum(["home", "gallery", "room", "team", "event"]),
   room_type_id: z.string().nullable(),
   team_member_id: z.string().nullable(),
+  event_id: z.string().nullable(),
   alt_text: z.string(),
   sort_order: z.number(),
   active: z.boolean(),
 });
 
+const eventSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  event_date: z.string(),
+  start_time: z.string().nullable(),
+  end_time: z.string().nullable(),
+  place: z.string(),
+  description: z.string(),
+  cancelled: z.boolean(),
+  active: z.boolean(),
+});
+
 export type FaqItem = z.infer<typeof faqSchema>;
+export type StoredEvent = z.infer<typeof eventSchema>;
 export type TeamMember = z.infer<typeof teamSchema>;
 export type StoredPhoto = z.infer<typeof photoSchema>;
 
@@ -89,7 +103,20 @@ async function list<T>(table: string, columns: string, schema: z.ZodType<T>): Pr
 export const listFaq = () => list("faq_items", "id, question, answer, sort_order, active", faqSchema);
 export const listTeam = () => list("team_members", "id, name, role, sort_order, active", teamSchema);
 export const listPhotos = () =>
-  list("photos", "id, path, place, room_type_id, team_member_id, alt_text, sort_order, active", photoSchema);
+  list("photos", "id, path, place, room_type_id, team_member_id, event_id, alt_text, sort_order, active", photoSchema);
+
+/** All events, newest date first. */
+export async function listEvents(): Promise<StoredEvent[]> {
+  const supabase = await createStaffClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select("id, title, event_date, start_time, end_time, place, description, cancelled, active")
+    .eq("facility_id", facility)
+    .order("event_date", { ascending: false })
+    .order("start_time", { ascending: false, nullsFirst: false });
+  if (error) throw new Error(`Could not read events (${error.code})`);
+  return z.array(eventSchema).parse(data);
+}
 
 async function save(table: string, id: string | null, row: Record<string, unknown>): Promise<ContentResult> {
   const supabase = await createStaffClient();
@@ -108,6 +135,18 @@ export const saveFaq = (id: string | null, input: FaqInput) =>
 
 export const saveTeamMember = (id: string | null, input: TeamInput) =>
   save("team_members", id, { name: input.name, role: input.role, sort_order: input.sortOrder, active: input.active });
+
+export const saveEvent = (id: string | null, input: EventInput) =>
+  save("events", id, {
+    title: input.title,
+    event_date: input.date,
+    start_time: input.startTime,
+    end_time: input.endTime,
+    place: input.place,
+    description: input.description,
+    cancelled: input.cancelled,
+    active: input.active,
+  });
 
 export const savePhoto = (id: string, input: PhotoInput) =>
   save("photos", id, { alt_text: input.altText, sort_order: input.sortOrder, active: input.active });
@@ -141,6 +180,7 @@ export async function addPhoto(file: Blob, input: NewPhotoInput): Promise<Conten
     place: input.place,
     room_type_id: input.roomTypeId,
     team_member_id: input.teamMemberId,
+    event_id: input.eventId,
     alt_text: input.altText,
     sort_order: 0,
   });
