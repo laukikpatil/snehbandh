@@ -72,7 +72,9 @@ export function handleBookings({ method, url, body, headers }, reply) {
   if (path === "/rest/v1/bookings" && method === "PATCH") {
     const booking = bookings.find((b) => b.id === q.get("id")?.replace(/^eq\./, ""));
     if (!staff || !booking) return reply(200, []);
-    const { status } = JSON.parse(body);
+    const change = JSON.parse(body);
+    if (change.status === undefined) return changeDates(booking, change, me, reply);
+    const { status } = change;
     const allowed = { reserved: ["checked_in", "cancelled"], checked_in: ["checked_out"] };
     if (!(allowed[booking.status] ?? []).includes(status)) {
       return reply(400, { code: "23514", hint: "stage", message: "A booking cannot go there" });
@@ -121,4 +123,26 @@ function nextDay(isoDate) {
   const date = new Date(`${isoDate}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + 1);
   return date.toISOString().slice(0, 10);
+}
+
+/** New dates for a booking, with the same rules as public.booking_date_rules(). */
+function changeDates(booking, { stay_length, arrival, departure }, me, reply) {
+  const refuse = (hint) => reply(400, { code: "23514", hint, message: "Those dates cannot be used" });
+  if (!["reserved", "checked_in"].includes(booking.status)) return refuse("stage");
+  if (booking.status === "checked_in" && arrival !== booking.arrival) return refuse("stage");
+  if (arrival !== booking.arrival && arrival < todayInIndia()) return refuse("past_date");
+  if (booking.status === "checked_in" && departure !== booking.departure && departure !== null && departure <= todayInIndia()) {
+    return refuse("past_date");
+  }
+  if (clash(booking.bed_id, arrival, departure, booking.id)) {
+    return reply(409, { code: "23P01", message: "conflicting key value violates exclusion constraint" });
+  }
+  const before = { stay_length: booking.stay_length, arrival: booking.arrival, departure: booking.departure };
+  const after = { stay_length, arrival, departure };
+  const details = Object.fromEntries(
+    Object.keys(after).filter((k) => before[k] !== after[k]).map((k) => [k, { from: before[k], to: after[k] }]),
+  );
+  Object.assign(booking, after);
+  if (Object.keys(details).length) log(me, "changed", booking, details, "bookings");
+  return reply(200, [{ id: booking.id }]);
 }

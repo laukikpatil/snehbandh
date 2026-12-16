@@ -150,3 +150,65 @@ test("the bookings list and calendar explain themselves when empty or full", asy
   await page.goto("/en/admin/bookings/not-a-booking");
   await expect(page.getByText("This booking could not be found.")).toBeVisible();
 });
+
+test("staff change a booking's dates: an early arrival, a clash, and a longer stay", async ({ browser }, testInfo) => {
+  const room = `D-${testInfo.project.name}`;
+  const guest = `Vimal Rao ${testInfo.project.name}`;
+  const superAdmin = await newPage(browser, testInfo);
+  await signInAs(superAdmin, "super@example.org");
+  await superAdmin.goto("/en/admin/rooms/types/new");
+  await superAdmin.getByRole("textbox", { name: "Name" }).fill(`Dates single ${testInfo.project.name}`);
+  await superAdmin.getByRole("button", { name: "Save room type" }).click();
+  await superAdmin.getByRole("link", { name: "Add a room", exact: true }).click();
+  await superAdmin.getByRole("textbox", { name: "Room number or name" }).fill(room);
+  await superAdmin.getByRole("radio", { name: `Dates single ${testInfo.project.name}` }).check();
+  await superAdmin.getByRole("group", { name: "Number of beds" }).getByRole("radio", { name: "1" }).check();
+  await superAdmin.getByRole("button", { name: "Save room" }).click();
+  await expect(superAdmin.getByRole("listitem").filter({ hasText: `Room ${room}` })).toBeVisible();
+
+  const staff = await newPage(browser, testInfo);
+  await signInAs(staff, "staff@example.org");
+  const bookFor = async (name: string, from: number, to: number) => {
+    const dates = new URLSearchParams({ stayLength: "short", arrival: inIndia(from), departure: inIndia(to) });
+    await staff.goto(`/en/admin/bookings/new?${dates}`);
+    await staff.getByRole("radio", { name: new RegExp(`Room ${room}, bed A`) }).check();
+    await staff.getByRole("textbox", { name: "Guest's name" }).fill(name);
+    await staff.getByRole("textbox", { name: "Phone number for this stay" }).fill("98765 33333");
+    await staff.getByRole("button", { name: "Save booking" }).click();
+    await expect(staff.getByRole("heading", { level: 1, name: `Booking for ${name}` })).toBeVisible();
+  };
+  await bookFor(`Next Guest ${testInfo.project.name}`, 20, 22);
+  await bookFor(guest, 5, 7);
+  const bookingAddress = staff.url();
+
+  // The guest comes early: move the arrival to today, then check in.
+  await expect(staff.getByRole("button", { name: "Check in" })).toHaveCount(0);
+  await staff.getByRole("link", { name: "Change dates" }).click();
+  await expect(staff.getByRole("heading", { level: 1, name: "Change the dates" })).toBeVisible();
+  await expectAccessible(staff);
+  await staff.getByLabel("Arrival day").fill(inIndia(-1));
+  await staff.getByRole("button", { name: "Save the new dates" }).click();
+  await expect(staff.getByRole("alert").filter({ hasText: "Those dates are in the past" })).toBeVisible();
+  await expectAccessible(staff);
+  await staff.getByLabel("Arrival day").fill(inIndia(0));
+  await staff.getByRole("button", { name: "Save the new dates" }).click();
+  await expect(staff.getByRole("heading", { level: 1, name: `Booking for ${guest}` })).toBeVisible();
+  await staff.getByRole("button", { name: "Check in" }).click();
+  await expect(staff.getByText("Status: Checked in")).toBeVisible();
+
+  // Staying longer: the arrival stays fixed; a clash with the next guest is refused.
+  await staff.getByRole("link", { name: "Change dates" }).click();
+  await expect(staff.getByText(/is staying now, so only the departure can change/)).toBeVisible();
+  await expect(staff.getByLabel("Arrival day")).toHaveCount(0);
+  await staff.getByLabel("Departure day").fill(inIndia(21));
+  await staff.getByRole("button", { name: "Save the new dates" }).click();
+  await expect(
+    staff.getByRole("alert").filter({ hasText: "The bed is already booked for some of the new nights" }),
+  ).toBeVisible();
+  await expect(staff.getByLabel("Departure day")).toHaveValue(inIndia(21));
+  await expectAccessible(staff);
+  await staff.getByLabel("Departure day").fill(inIndia(15));
+  await staff.getByRole("button", { name: "Save the new dates" }).click();
+  await expect(staff).toHaveURL(bookingAddress);
+  await expect(staff.getByText("Status: Checked in")).toBeVisible();
+});

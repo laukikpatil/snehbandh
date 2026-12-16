@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { checkOut, createBooking, setBookingStatus, type SaveResult } from "@/lib/bookings/bookingData";
+import { changeDates, checkOut, createBooking, setBookingStatus, type SaveResult } from "@/lib/bookings/bookingData";
 import { parseGuest, parseStayDates } from "@/lib/bookings/bookingForm";
 import { todayInIndia } from "@/lib/dates";
 import { readForm } from "@/lib/forms/runForm";
@@ -51,4 +51,20 @@ export async function changeBookingStage(
   if (result !== "saved") return { attempt, result };
   refresh();
   return { attempt };
+}
+
+export async function saveNewDates(
+  lang: string,
+  id: string,
+  previous: BookingFormState,
+  formData: FormData,
+): Promise<BookingFormState> {
+  await requireStaff(lang);
+  const values = readForm(formData, ["stayLength", "arrival", "departure"]);
+  const attempt = previous.attempt + 1;
+  const dates = parseStayDates(values);
+  if (!dates.ok) return { status: "invalid", errors: dates.errors, values, attempt };
+  const result = await changeDates(id, dates.value);
+  if (result !== "saved") return { status: "problem", errors: {}, values, attempt, result };
+  redirect(`/${lang}/admin/bookings/${id}`);
 }

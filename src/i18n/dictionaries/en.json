@@ -918,17 +918,29 @@
         "stage": "That cannot be done at this stage. Please reload the page.",
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again.",
-        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, cancel this booking and book again from today."
+        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, change the arrival date to today first.",
+        "pastDate": "Those dates are in the past. Please choose today or a later day. To end a stay today, use Check out instead."
       },
       "paymentsHeading": "Payments",
       "noPayments": "No payments recorded for this booking yet.",
       "recordPayment": "Record a payment",
-      "checkInFrom": "Check in becomes available on the arrival day, {date}.",
+      "checkInFrom": "Check in becomes available on the arrival day, {date}. If the guest comes early, change the dates first.",
       "addResident": "Add resident details",
       "openResident": "Open the resident record",
       "residentHeading": "Resident",
       "noResident": "No resident record yet. Add one when the guest arrives, with their consent.",
-      "phoneRemoved": "Removed with the resident's details"
+      "phoneRemoved": "Removed with the resident's details",
+      "editDates": {
+        "link": "Change dates",
+        "heading": "Change the dates",
+        "forGuest": "For {name}, {where}.",
+        "stayingNote": "{name} is staying now, so only the departure can change. To end the stay today, use Check out on the booking instead.",
+        "arrivalFixed": "Arrival: {date}",
+        "save": "Save the new dates",
+        "saving": "Saving…",
+        "finished": "This booking is finished, so its dates cannot change.",
+        "taken": "The bed is already booked for some of the new nights. Choose other dates, or cancel this booking and book a bed that is free."
+      }
     },
     "calendar": {
       "heading": "Calendar",
