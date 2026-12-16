@@ -1445,7 +1445,7 @@
             "Enter the amount and what it covers, then tap \"Make the link\".",
             "Tap \"Send on WhatsApp\" to send the link to the family. They can pay by UPI, card or net banking.",
             "When they pay, the receipt is issued by itself and shows on the booking.",
-            "If \"Today\" shows a link paid after the booking was cancelled, no receipt was issued: refund the family from the Razorpay dashboard or agree with them what to do."
+            "If \"Today\" says money arrived but no receipt was issued (the link was cancelled or had expired, or the booking was cancelled), open the booking: record the payment by hand if the stay goes ahead, or refund the family from the Razorpay dashboard."
           ]
         },
         {
