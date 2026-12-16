@@ -542,7 +542,8 @@
         "doctor_phone": "Doctor's phone",
         "medicines": "Medicines",
         "allergies": "Allergies",
-        "care_needs": "Care needs"
+        "care_needs": "Care needs",
+        "reason": "Why"
       },
       "values": {
         "role": {
@@ -637,6 +638,9 @@
         "emergency_contacts.active": {
           "true": "Yes",
           "false": "Removed"
+        },
+        "reason": {
+          "keeping_period": "Kept for one year, then removed automatically"
         }
       },
       "hidden": "changed (personal details not shown)",
