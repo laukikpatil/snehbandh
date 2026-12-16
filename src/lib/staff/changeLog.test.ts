@@ -73,3 +73,31 @@ describe("change log sentences", () => {
     expect(entry.lines).toEqual(["Access: In use → Not in use", "Room type: – → Twin room"]);
   });
 });
+
+describe("removals by the keeping period", () => {
+  it("say what was removed and why, with no personal details", async () => {
+    const { default: en } = await import("@/i18n/dictionaries/en.json");
+    const c = en.admin.changes;
+    const wording: ChangeLogText = {
+      actions: c.actions,
+      tables: c.tables,
+      fields: c.fields,
+      values: c.values,
+      hidden: c.hidden,
+      empty: c.emptyValue,
+    };
+    const entry = describeChange(
+      {
+        ...base,
+        changed_by: "keeping-period",
+        action: "removed",
+        table_name: "enquiries",
+        record_id: "e1",
+        details: { reason: "keeping_period" },
+      },
+      wording,
+    );
+    expect(entry.summary).toBe("Removed enquiry: #e1");
+    expect(entry.lines).toEqual(["Why: Kept for one year, then removed automatically"]);
+  });
+});

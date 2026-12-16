@@ -172,7 +172,7 @@ test("an unpaid link can be cancelled, and money for a cancelled booking is flag
   expect((await razorpaySays(request, "payment_link.paid", open!)).status()).toBe(200);
 
   await superAdmin.goto(booking);
-  await expect(superAdmin.getByText(`₹${second} · Paid after the booking was cancelled`)).toBeVisible();
+  await expect(superAdmin.getByText(`₹${second} · Paid, but no receipt issued`)).toBeVisible();
   await expect(superAdmin.getByText(/no receipt was issued/)).toBeVisible();
   await expect(superAdmin.getByText("No payments recorded for this booking yet.")).toBeVisible();
   await superAdmin.goto("/en/admin");

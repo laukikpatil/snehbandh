@@ -303,7 +303,11 @@ test("a super admin gives a resident a copy of their data and removes their deta
   await expect(admin.getByRole("heading", { level: 1, name: guest })).toBeVisible();
   await expect(admin.getByText(/Personal details removed on .* \(at the resident's request\)/)).toBeVisible();
   await expect(admin.getByText("No emergency contact yet.", { exact: false })).toBeVisible();
-  await expect(admin.getByRole("region", { name: "Health notes" })).toContainText("No health notes yet.");
+  // Nothing can be added back: the health notes and every add or change link are gone.
+  await expect(admin.getByRole("region", { name: "Health notes" })).toHaveCount(0);
+  for (const name of ["Add an emergency contact", "Change details", "Add health notes"]) {
+    await expect(admin.getByRole("link", { name })).toHaveCount(0);
+  }
   await expect(admin.getByRole("main")).not.toContainText("4321");
   await expect(admin.getByRole("link", { name: "Remove personal details" })).toHaveCount(0);
   await expectAccessible(admin);

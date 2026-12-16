@@ -195,8 +195,8 @@ them accommodation for short and long stays.
 - A draft privacy notice (`/en/privacy`, linked from the footer) is built,
   marked "Draft – to be approved by Snehabandh". Waiting on the owner: approve
   the wording (ideally with a lawyer) and name a grievance officer. The draft
-  says enquiries are kept up to one year; removing old enquiries is still done
-  by hand, so either keep that promise by hand or ask for a removal tool.
+  says enquiries are kept up to one year; since 16 December 2026 the database
+  removes enquiries and visit requests a year after they arrive, every night.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
@@ -260,3 +260,11 @@ data location must be designed in from phase 2 rather than added later.
   accessibility checks.
 - Every change is reviewed through a preview link before it goes live.
 - Error monitoring and database backups from the first production release.
+
+## After phase 3 (16 December 2026)
+
+- Built without needing the owner's input: nightly removal of enquiries and
+  visit requests after a year; a stuck online payment link is cancelled at
+  Razorpay; "Change dates" on a booking (early arrival, longer stay); a Help
+  page for staff; `docs/LAUNCH-CHECKLIST.md`; and fixes from a careful review
+  of phase 3.

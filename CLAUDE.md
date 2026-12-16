@@ -43,6 +43,7 @@ planning new work; update it when a decision changes.
 | `src/lib/seo.ts` | Page titles, descriptions, main addresses and sitemap entries for search engines |
 | `supabase/migrations/` | Database changes; how they are applied is in `supabase/README.md` |
 | `docs/SETTINGS.md` | Settings and secret keys the site needs, in plain language |
+| `docs/LAUNCH-CHECKLIST.md` | Go-live steps in order: content, accounts, domain, email, payments, final phone test |
 | `src/i18n/` | Languages: `config.ts` (Marathi is a draft until checked), `dictionaries/en.json` (all user-facing text), `dictionaries/mr.json` (Marathi for the public pages; missing keys fall back to English) |
 | `src/proxy.ts` | Redirects addresses without a language to `/en` |
 | `src/app/globals.css` | Brand colours and base text size |

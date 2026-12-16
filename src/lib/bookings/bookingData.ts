@@ -9,7 +9,7 @@ import type { BedRow, BookingStatus, StayRow } from "./occupancy";
 // Reading and changing bookings as the signed-in staff member. The database
 // refuses double bookings and anything their role does not allow.
 
-export type SaveResult = "saved" | "taken" | "bedUnusable" | "stage" | "tooEarly" | "notAllowed" | "failed";
+export type SaveResult = "saved" | "taken" | "bedUnusable" | "stage" | "tooEarly" | "pastDate" | "notAllowed" | "failed";
 
 function saveResult(error: { code?: string; hint?: string | null; message?: string } | null): SaveResult {
   if (!error) return "saved";
@@ -17,6 +17,7 @@ function saveResult(error: { code?: string; hint?: string | null; message?: stri
   if (error.hint === "bed_unusable") return "bedUnusable";
   if (error.hint === "stage") return "stage";
   if (error.hint === "too_early") return "tooEarly";
+  if (error.hint === "past_date") return "pastDate";
   if (error.code === "42501") return "notAllowed";
   return "failed";
 }
@@ -143,6 +144,19 @@ export async function setBookingStatus(id: string, status: Extract<BookingStatus
   if (!isId(id)) return "notAllowed";
   const supabase = await createStaffClient();
   const { data, error } = await supabase.from("bookings").update({ status }).eq("id", id).select("id");
+  if (!error && (data ?? []).length === 0) return "notAllowed";
+  return saveResult(error);
+}
+
+/** New dates for a reserved booking, or a new departure for a staying guest. */
+export async function changeDates(id: string, dates: StayDates): Promise<SaveResult> {
+  if (!isId(id)) return "notAllowed";
+  const supabase = await createStaffClient();
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({ stay_length: dates.stayLength, arrival: dates.arrival, departure: dates.departure })
+    .eq("id", id)
+    .select("id");
   if (!error && (data ?? []).length === 0) return "notAllowed";
   return saveResult(error);
 }

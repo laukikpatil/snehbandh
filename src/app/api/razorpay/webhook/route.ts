@@ -6,7 +6,7 @@ import { readRazorpayMessage, signatureIsValid } from "@/lib/payments/razorpay";
 // gives one receipt. Answers 200 once handled (or safely ignored) so that
 // Razorpay stops retrying, and 500 when it should try again later.
 
-const refusedForGood = new Set(["unknown_link", "amount_mismatch", "link_not_open"]);
+const refusedForGood = new Set(["unknown_link", "amount_mismatch"]);
 
 export async function POST(request: Request): Promise<Response> {
   const rawBody = await request.text();
@@ -29,6 +29,7 @@ export async function POST(request: Request): Promise<Response> {
           p_razorpay_id: message.razorpayId,
           p_payment_reference: message.paymentReference,
           p_amount_paise: message.amountPaise,
+          p_paid_on: message.paidOn,
         })
       : await callServerFunction("record_payment_link_closed", {
           p_link_id: message.linkId,

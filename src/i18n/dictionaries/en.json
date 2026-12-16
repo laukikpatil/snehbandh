@@ -368,7 +368,8 @@
       "calendar": "Calendar",
       "payments": "Payments",
       "website": "Website",
-      "residents": "Residents"
+      "residents": "Residents",
+      "help": "Help"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -425,7 +426,7 @@
       "dueSince": "due since {date}",
       "openBookings": "All bookings",
       "openCalendar": "Open the calendar",
-      "linksNeedAttention": "Money arrived through a payment link after its booking was cancelled. No receipt was issued: please open the booking and sort it out.",
+      "linksNeedAttention": "Money arrived through a payment link that was cancelled or expired, or whose booking was cancelled. No receipt was issued: please open the booking and sort it out.",
       "openBookingFor": "Open the booking for {name}"
     },
     "staff": {
@@ -542,7 +543,8 @@
         "doctor_phone": "Doctor's phone",
         "medicines": "Medicines",
         "allergies": "Allergies",
-        "care_needs": "Care needs"
+        "care_needs": "Care needs",
+        "reason": "Why"
       },
       "values": {
         "role": {
@@ -637,6 +639,10 @@
         "emergency_contacts.active": {
           "true": "Yes",
           "false": "Removed"
+        },
+        "reason": {
+          "keeping_period": "Kept for one year, then removed automatically",
+          "request": "Removed at the person's request"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -914,17 +920,29 @@
         "stage": "That cannot be done at this stage. Please reload the page.",
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again.",
-        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, cancel this booking and book again from today."
+        "tooEarly": "A guest can be checked in from their arrival day. If they have come early, change the arrival date to today first.",
+        "pastDate": "Those dates are in the past. Please choose today or a later day. To end a stay today, use Check out instead."
       },
       "paymentsHeading": "Payments",
       "noPayments": "No payments recorded for this booking yet.",
       "recordPayment": "Record a payment",
-      "checkInFrom": "Check in becomes available on the arrival day, {date}.",
+      "checkInFrom": "Check in becomes available on the arrival day, {date}. If the guest comes early, change the dates first.",
       "addResident": "Add resident details",
       "openResident": "Open the resident record",
       "residentHeading": "Resident",
       "noResident": "No resident record yet. Add one when the guest arrives, with their consent.",
-      "phoneRemoved": "Removed with the resident's details"
+      "phoneRemoved": "Removed with the resident's details",
+      "editDates": {
+        "link": "Change dates",
+        "heading": "Change the dates",
+        "forGuest": "For {name}, {where}.",
+        "stayingNote": "{name} is staying now, so only the departure can change. To end the stay today, use Check out on the booking instead.",
+        "arrivalFixed": "Arrival: {date}",
+        "save": "Save the new dates",
+        "saving": "Saving…",
+        "finished": "This booking is finished, so its dates cannot change.",
+        "taken": "The bed is already booked for some of the new nights. Choose other dates, or cancel this booking and book a bed that is free."
+      }
     },
     "calendar": {
       "heading": "Calendar",
@@ -1251,7 +1269,9 @@
       "saved": "Saved.",
       "results": {
         "notAllowed": "Only staff can do this.",
-        "failed": "That did not save. Please try again."
+        "failed": "That did not save. Please try again.",
+        "alreadyLinked": "This stay already has a resident record. Open the stay to find it.",
+        "detailsRemoved": "This resident's personal details were removed, so nothing can be added back. If they come to stay again, add them as a new resident from their new booking."
       },
       "health": {
         "heading": "Health notes",
@@ -1340,7 +1360,7 @@
         "paid": "Paid, receipt issued",
         "cancelled": "Cancelled",
         "expired": "Expired",
-        "needs_attention": "Paid after the booking was cancelled"
+        "needs_attention": "Paid, but no receipt issued"
       },
       "whatsapp": "Send on WhatsApp",
       "whatsappMessage": "Namaste {name}. Here is the link to pay {amount} to Snehabandh for {covers}: {url}",
@@ -1350,7 +1370,7 @@
       "cancel": "Cancel the link",
       "cancelling": "Cancelling…",
       "seeReceipt": "See the receipt",
-      "needsAttention": "This link was paid (Razorpay reference {reference}) after the booking was cancelled, so no receipt was issued. Please refund the family from the Razorpay dashboard, or contact them to agree what to do.",
+      "needsAttention": "This link was paid (Razorpay reference {reference}) after it was cancelled or had expired, or after the booking was cancelled, so no receipt was issued. Check the booking: record the payment by hand if the stay goes ahead, or refund the family from the Razorpay dashboard.",
       "back": "Back to the booking",
       "cancelledBooking": "This booking was cancelled, so no payment link can be made for it.",
       "results": {
@@ -1359,6 +1379,118 @@
         "notAllowed": "This link can no longer be changed.",
         "failed": "That did not save. Please try again."
       }
+    },
+    "help": {
+      "heading": "Help for staff",
+      "intro": "Short steps for everyday work. Tap a topic to jump to it. The names in quotes are the buttons you will see.",
+      "contentsLabel": "Topics",
+      "superOnly": "Super admins only.",
+      "topics": [
+        {
+          "id": "inbox",
+          "heading": "Answer an enquiry or visit request",
+          "steps": [
+            "Open \"Inbox\". New enquiries and visit requests are listed first.",
+            "Tap \"Open\" on one, then \"Call\" or \"WhatsApp\" to reach the person.",
+            "Write what was said under \"Add a note\" and tap \"Save note\". Notes cannot be changed later, so keep them short and factual.",
+            "Under \"What happened?\", tap \"Mark as reviewed\", \"Approve\" or \"Decline\" (for a visit: \"Mark as confirmed\", \"Mark as visited\" or \"Cancel the visit\").",
+            "Enquiries and visit requests are removed automatically one year after they arrive."
+          ]
+        },
+        {
+          "id": "booking",
+          "heading": "Make a booking",
+          "steps": [
+            "From an approved enquiry tap \"Make a booking\", or open \"Bookings\" and tap \"New booking\".",
+            "Choose short or long stay, the arrival day and the departure day (a long stay can leave the departure empty), then tap \"Find free beds\".",
+            "Choose a free bed, check the guest's name and phone number, and tap \"Save booking\".",
+            "If someone else books the same bed at the same moment, you will be asked to choose another bed. Two guests can never be booked into one bed."
+          ]
+        },
+        {
+          "id": "checkin",
+          "heading": "Check a guest in or out",
+          "steps": [
+            "\"Today\" lists who arrives and who leaves today. Tap the guest's name to open the booking.",
+            "Tap \"Check in\" when the guest arrives. It is available from the arrival day.",
+            "When the guest leaves, tap \"Check out\". The bed is free again from today."
+          ]
+        },
+        {
+          "id": "dates",
+          "heading": "Change dates or cancel a booking",
+          "steps": [
+            "Open the booking and tap \"Change dates\".",
+            "Guest coming early: change the arrival day to today, save, then tap \"Check in\".",
+            "Guest staying longer or leaving sooner: change the departure day. To leave today, use \"Check out\" instead.",
+            "If the bed is booked for some of the new nights, you will be told. Choose other dates, or cancel and book a free bed.",
+            "To cancel a booking that has not started, tap \"Cancel the booking\"."
+          ]
+        },
+        {
+          "id": "payment",
+          "heading": "Record a payment and give a receipt",
+          "steps": [
+            "Open the booking and tap \"Record a payment\".",
+            "Enter the amount, how it was paid and any reference (for example the UPI reference), then tap \"Save and issue receipt\".",
+            "On the receipt, tap \"Save as PDF or print\". On a phone, choose \"Save as PDF\" as the printer, then share the file on WhatsApp.",
+            "If a receipt is wrong, a super admin taps \"Cancel the receipt\" with a reason; then record the payment again to issue a correct one."
+          ]
+        },
+        {
+          "id": "link",
+          "heading": "Send an online payment link",
+          "steps": [
+            "Open the booking and tap \"Make a payment link\". (This shows only once Snehabandh's Razorpay account is set up.)",
+            "Enter the amount and what it covers, then tap \"Make the link\".",
+            "Tap \"Send on WhatsApp\" to send the link to the family. They can pay by UPI, card or net banking.",
+            "When they pay, the receipt is issued by itself and shows on the booking.",
+            "If \"Today\" says money arrived but no receipt was issued (the link was cancelled or had expired, or the booking was cancelled), open the booking: record the payment by hand if the stay goes ahead, or refund the family from the Razorpay dashboard."
+          ]
+        },
+        {
+          "id": "resident",
+          "heading": "Add a resident's details",
+          "steps": [
+            "Open the booking and tap \"Add resident details\".",
+            "Read the consent words to the resident, or let them read them, then tick the box. Without this the details cannot be saved.",
+            "For an ID, write only the type and the last 4 characters. Never write the whole number or take a copy of the ID.",
+            "On the resident's page, tap \"Add an emergency contact\". Every resident should have at least one.",
+            "Care staff and super admins can add health notes: doctor, medicines, allergies and care needs. Other staff do not see them."
+          ]
+        },
+        {
+          "id": "rights",
+          "heading": "A resident asks for their details, or for them to be removed",
+          "steps": [
+            "Open the resident from \"Residents\".",
+            "Tap \"Print or save a copy for the resident\" to give them everything Snehabandh holds about them.",
+            "Tap \"Remove personal details\" to remove their phone, ID, contacts and health notes. Their name stays on past stays and receipts, which the accounts need.",
+            "A year after a resident's last stay, \"Residents\" shows them under \"Past the keeping period\". Open each one, check, and remove their details."
+          ],
+          "superAdminOnly": true
+        },
+        {
+          "id": "website",
+          "heading": "Change the website",
+          "steps": [
+            "Open \"Website\" and choose what to change: contact details, home and about text, questions, team or photographs.",
+            "Changes show on the website straight away. Use \"See this page on the website\" to check."
+          ]
+        },
+        {
+          "id": "staff",
+          "heading": "Add or remove a staff member",
+          "steps": [
+            "Open \"Staff\", enter the person's name and the Gmail address they will sign in with, choose their role, and tap \"Add staff member\".",
+            "Until the website has its own domain, also add their Gmail address in Google Cloud (Google Auth Platform → Audience → Test users).",
+            "Tap \"Make care staff\" for people who need to see health notes.",
+            "When someone leaves, tap \"Remove access\". They can no longer sign in."
+          ],
+          "superAdminOnly": true
+        }
+      ],
+      "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
     }
   },
   "privacy": {

@@ -27,7 +27,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
     getBooking(id),
     listBeds(),
     listPaymentsForBooking(id),
-    listLinksForBooking(id),
+    listLinksForBooking(id, new Date()),
   ]);
   const text = dict.bookings;
 
@@ -119,13 +119,21 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/admin/b
             ) : (
               <p className="w-full text-ink-soft">{text.checkInFrom.replace("{date}", longDate(booking.arrival))}</p>
             )}
+            <Link href={`/${lang}/admin/bookings/${booking.id}/dates`} className={`${bigButton} border-2 border-leaf bg-white text-leaf-dark hover:bg-sand`}>
+              {text.editDates.link}
+            </Link>
             {stage("cancelled", text.cancel)}
           </div>
         ) : null}
         {booking.status === "checked_in" ? (
           <div className="mt-3">
             <p className="mb-3 text-ink-soft">{text.checkOutHint}</p>
-            {stage("checked_out", text.checkOut, true)}
+            <div className="flex flex-wrap gap-3">
+              {stage("checked_out", text.checkOut, true)}
+              <Link href={`/${lang}/admin/bookings/${booking.id}/dates`} className={`${bigButton} border-2 border-leaf bg-white text-leaf-dark hover:bg-sand`}>
+                {text.editDates.link}
+              </Link>
+            </div>
           </div>
         ) : null}
         {booking.status === "checked_out" || booking.status === "cancelled" ? (
