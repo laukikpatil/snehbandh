@@ -152,7 +152,7 @@ test("the bookings list and calendar explain themselves when empty or full", asy
 });
 
 test("staff change a booking's dates: an early arrival, a clash, and a longer stay", async ({ browser }, testInfo) => {
-  const room = `D-${testInfo.project.name}`;
+  const room = `CD-${testInfo.project.name}`;
   const guest = `Vimal Rao ${testInfo.project.name}`;
   const superAdmin = await newPage(browser, testInfo);
   await signInAs(superAdmin, "super@example.org");
