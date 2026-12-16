@@ -368,7 +368,8 @@
       "calendar": "Calendar",
       "payments": "Payments",
       "website": "Website",
-      "residents": "Residents"
+      "residents": "Residents",
+      "help": "Help"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -1375,6 +1376,118 @@
         "notAllowed": "This link can no longer be changed.",
         "failed": "That did not save. Please try again."
       }
+    },
+    "help": {
+      "heading": "Help for staff",
+      "intro": "Short steps for everyday work. Tap a topic to jump to it. The names in quotes are the buttons you will see.",
+      "contentsLabel": "Topics",
+      "superOnly": "Super admins only.",
+      "topics": [
+        {
+          "id": "inbox",
+          "heading": "Answer an enquiry or visit request",
+          "steps": [
+            "Open \"Inbox\". New enquiries and visit requests are listed first.",
+            "Tap \"Open\" on one, then \"Call\" or \"WhatsApp\" to reach the person.",
+            "Write what was said under \"Add a note\" and tap \"Save note\". Notes cannot be changed later, so keep them short and factual.",
+            "Under \"What happened?\", tap \"Mark as reviewed\", \"Approve\" or \"Decline\" (for a visit: \"Mark as confirmed\", \"Mark as visited\" or \"Cancel the visit\").",
+            "Enquiries and visit requests are removed automatically one year after they arrive."
+          ]
+        },
+        {
+          "id": "booking",
+          "heading": "Make a booking",
+          "steps": [
+            "From an approved enquiry tap \"Make a booking\", or open \"Bookings\" and tap \"New booking\".",
+            "Choose short or long stay, the arrival day and the departure day (a long stay can leave the departure empty), then tap \"Find free beds\".",
+            "Choose a free bed, check the guest's name and phone number, and tap \"Save booking\".",
+            "If someone else books the same bed at the same moment, you will be asked to choose another bed. Two guests can never be booked into one bed."
+          ]
+        },
+        {
+          "id": "checkin",
+          "heading": "Check a guest in or out",
+          "steps": [
+            "\"Today\" lists who arrives and who leaves today. Tap the guest's name to open the booking.",
+            "Tap \"Check in\" when the guest arrives. It is available from the arrival day.",
+            "When the guest leaves, tap \"Check out\". The bed is free again from today."
+          ]
+        },
+        {
+          "id": "dates",
+          "heading": "Change dates or cancel a booking",
+          "steps": [
+            "Open the booking and tap \"Change dates\".",
+            "Guest coming early: change the arrival day to today, save, then tap \"Check in\".",
+            "Guest staying longer or leaving sooner: change the departure day. To leave today, use \"Check out\" instead.",
+            "If the bed is booked for some of the new nights, you will be told. Choose other dates, or cancel and book a free bed.",
+            "To cancel a booking that has not started, tap \"Cancel the booking\"."
+          ]
+        },
+        {
+          "id": "payment",
+          "heading": "Record a payment and give a receipt",
+          "steps": [
+            "Open the booking and tap \"Record a payment\".",
+            "Enter the amount, how it was paid and any reference (for example the UPI reference), then tap \"Save and issue receipt\".",
+            "On the receipt, tap \"Save as PDF or print\". On a phone, choose \"Save as PDF\" as the printer, then share the file on WhatsApp.",
+            "If a receipt is wrong, a super admin taps \"Cancel the receipt\" with a reason; then record the payment again to issue a correct one."
+          ]
+        },
+        {
+          "id": "link",
+          "heading": "Send an online payment link",
+          "steps": [
+            "Open the booking and tap \"Make a payment link\". (This shows only once Snehabandh's Razorpay account is set up.)",
+            "Enter the amount and what it covers, then tap \"Make the link\".",
+            "Tap \"Send on WhatsApp\" to send the link to the family. They can pay by UPI, card or net banking.",
+            "When they pay, the receipt is issued by itself and shows on the booking.",
+            "If \"Today\" shows a link paid after the booking was cancelled, no receipt was issued: refund the family from the Razorpay dashboard or agree with them what to do."
+          ]
+        },
+        {
+          "id": "resident",
+          "heading": "Add a resident's details",
+          "steps": [
+            "Open the booking and tap \"Add resident details\".",
+            "Read the consent words to the resident, or let them read them, then tick the box. Without this the details cannot be saved.",
+            "For an ID, write only the type and the last 4 characters. Never write the whole number or take a copy of the ID.",
+            "On the resident's page, tap \"Add an emergency contact\". Every resident should have at least one.",
+            "Care staff and super admins can add health notes: doctor, medicines, allergies and care needs. Other staff do not see them."
+          ]
+        },
+        {
+          "id": "rights",
+          "heading": "A resident asks for their details, or for them to be removed",
+          "steps": [
+            "Open the resident from \"Residents\".",
+            "Tap \"Print or save a copy for the resident\" to give them everything Snehabandh holds about them.",
+            "Tap \"Remove personal details\" to remove their phone, ID, contacts and health notes. Their name stays on past stays and receipts, which the accounts need.",
+            "A year after a resident's last stay, \"Residents\" shows them under \"Past the keeping period\". Open each one, check, and remove their details."
+          ],
+          "superAdminOnly": true
+        },
+        {
+          "id": "website",
+          "heading": "Change the website",
+          "steps": [
+            "Open \"Website\" and choose what to change: contact details, home and about text, questions, team or photographs.",
+            "Changes show on the website straight away. Use \"See this page on the website\" to check."
+          ]
+        },
+        {
+          "id": "staff",
+          "heading": "Add or remove a staff member",
+          "steps": [
+            "Open \"Staff\", enter the person's name and the Gmail address they will sign in with, choose their role, and tap \"Add staff member\".",
+            "Until the website has its own domain, also add their Gmail address in Google Cloud (Google Auth Platform → Audience → Test users).",
+            "Tap \"Make care staff\" for people who need to see health notes.",
+            "When someone leaves, tap \"Remove access\". They can no longer sign in."
+          ],
+          "superAdminOnly": true
+        }
+      ],
+      "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
     }
   },
   "privacy": {

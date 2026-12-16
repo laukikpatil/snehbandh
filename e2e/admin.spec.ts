@@ -125,3 +125,16 @@ test.describe("Managing staff (super admin)", () => {
     await expectAccessible(page);
   });
 });
+
+test("staff find short step-by-step help from the staff menu", async ({ page }) => {
+  await signInAs(page, "staff@example.org");
+  await page.getByRole("navigation", { name: "Staff menu" }).getByRole("link", { name: "Help" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Help for staff" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Topics" }).getByRole("link", { name: "Change dates or cancel a booking" }).click();
+  await expect(page).toHaveURL(/#dates$/);
+  const topic = page.getByRole("region", { name: "Change dates or cancel a booking" });
+  await expect(topic.getByRole("listitem").first()).toContainText("Change dates");
+  await expect(page).toHaveTitle(/\S/);
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
