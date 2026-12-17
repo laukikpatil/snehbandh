@@ -5,7 +5,7 @@ import { StaffShell } from "@/components/admin/StaffShell";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { dateTimeInIndia, longDate } from "@/lib/dates";
-import { listEnquiries, listVisits } from "@/lib/inbox/inboxData";
+import { listEnquiries, listVisits, listVolunteers } from "@/lib/inbox/inboxData";
 import type { InboxKind } from "@/lib/inbox/statuses";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
@@ -34,7 +34,12 @@ async function InboxScreen({
   const dict = fullDict.admin;
   const me = await requireStaff(lang);
   const showAll = (await searchParams).show === "all";
-  const [enquiries, visits] = await Promise.all([listEnquiries(!showAll), listVisits(!showAll)]);
+  const [enquiries, visits, volunteers] = await Promise.all([
+    listEnquiries(!showAll),
+    listVisits(!showAll),
+    listVolunteers(!showAll),
+  ]);
+  const help: Record<string, string> = fullDict.volunteer.help;
   const text = dict.inbox;
   const times: Record<string, string> = fullDict.visit.times;
 
@@ -94,6 +99,28 @@ async function InboxScreen({
           ))}
         </ul>
       </section>
+
+      <section aria-labelledby="volunteers-heading" className="mt-10">
+        <h2 id="volunteers-heading" className="text-2xl font-bold text-leaf-dark">
+          {text.volunteersHeading}
+        </h2>
+        {volunteers.length === 0 ? <p className="mt-3">{text.noVolunteers}</p> : null}
+        <ul className="mt-3 space-y-3">
+          {volunteers.map((v) => (
+            <Row
+              key={v.id}
+              lang={lang}
+              dict={dict}
+              kind="volunteer"
+              id={v.id}
+              name={v.name}
+              status={text.volunteerStatus[v.status]}
+              isNew={v.status === "new"}
+              line={text.helpWithLine.replace("{help}", v.help_with.map((h) => help[h] ?? h).join(", "))}
+            />
+          ))}
+        </ul>
+      </section>
     </StaffShell>
   );
 }
@@ -118,7 +145,8 @@ function Row({
   line: string;
 }) {
   const text = dict.inbox;
-  const href = `/${lang}/admin/inbox/${kind === "enquiry" ? "enquiries" : "visits"}/${id}`;
+  const folder: Record<InboxKind, string> = { enquiry: "enquiries", visit: "visits", volunteer: "volunteers" };
+  const href = `/${lang}/admin/inbox/${folder[kind]}/${id}`;
   return (
     <li className={`rounded-xl border-2 bg-white p-4 ${isNew ? "border-leaf" : "border-sand"}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">

@@ -2,6 +2,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { longDate } from "@/lib/dates";
 import type { Enquiry } from "@/lib/enquiry";
 import type { Visit } from "@/lib/visits/visit";
+import type { Volunteer } from "@/lib/volunteers/volunteer";
 
 // The message typed in for the visitor when they tap "Send on WhatsApp" on
 // the confirmation screen. Only what they just entered, nothing more.
@@ -25,5 +26,15 @@ export function visitWhatsAppText(visit: Visit, dict: Dictionary): string {
     `${labels.date}: ${longDate(visit.visitDate)}`,
     `${labels.timeOfDay}: ${dict.visit.times[visit.timeOfDay]}`,
     `${labels.visitors}: ${visit.visitors}`,
+  ].join("\n");
+}
+
+export function volunteerWhatsAppText(volunteer: Volunteer, dict: Dictionary): string {
+  const labels = dict.volunteerEmail;
+  return [
+    dict.whatsapp.volunteer,
+    `${labels.name}: ${volunteer.name}`,
+    `${labels.helpWith}: ${volunteer.helpWith.map((h) => dict.volunteer.help[h]).join(", ")}`,
+    `${labels.availability}: ${volunteer.availability}`,
   ].join("\n");
 }

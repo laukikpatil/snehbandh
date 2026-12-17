@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { isEnquiryStatus, isVisitStatus, nextEnquiryStatuses, nextVisitStatuses } from "./statuses";
+import {
+  isEnquiryStatus,
+  isVisitStatus,
+  isVolunteerStatus,
+  nextEnquiryStatuses,
+  nextVisitStatuses,
+  nextVolunteerStatuses,
+} from "./statuses";
 
 describe("enquiry stages", () => {
   it("a new enquiry can be marked reviewed, approved or declined", () => {
@@ -31,5 +38,22 @@ describe("visit stages", () => {
   it("knows its own stages", () => {
     expect(isVisitStatus("visited")).toBe(true);
     expect(isVisitStatus("approved")).toBe(false);
+  });
+});
+
+describe("volunteer stages", () => {
+  it("a new sign-up is contacted, then becomes active or does not go ahead", () => {
+    expect(nextVolunteerStatuses("new")).toEqual(["contacted", "active", "not_going_ahead"]);
+    expect(nextVolunteerStatuses("contacted")).toEqual(["active", "not_going_ahead"]);
+  });
+
+  it("an active volunteer can stop, and a closed sign-up can be reopened", () => {
+    expect(nextVolunteerStatuses("active")).toEqual(["contacted", "not_going_ahead"]);
+    expect(nextVolunteerStatuses("not_going_ahead")).toEqual(["contacted"]);
+  });
+
+  it("knows its own stages", () => {
+    expect(isVolunteerStatus("active")).toBe(true);
+    expect(isVolunteerStatus("visited")).toBe(false);
   });
 });

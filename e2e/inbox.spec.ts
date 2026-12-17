@@ -123,5 +123,5 @@ test("staff confirm a visit request and mark it visited", async ({ browser }, te
 test("an address for an enquiry that does not exist says so plainly", async ({ page }) => {
   await signInAs(page, "staff@example.org");
   await page.goto("/en/admin/inbox/enquiries/not-a-real-id");
-  await expect(page.getByText("This enquiry or visit request could not be found.")).toBeVisible();
+  await expect(page.getByText("This enquiry, visit request or volunteer sign-up could not be found.")).toBeVisible();
 });

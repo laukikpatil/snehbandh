@@ -1,16 +1,17 @@
 // The inbox part of the Supabase stand-in (see stand-in-services.mjs). Staff
-// read the enquiries and visit requests the website saved, change their
+// read the enquiries, visit requests and volunteer sign-ups the website saved, change their
 // status and add notes, following the same rules as the real database
 // (supabase/migrations/*_inbox.sql).
 import { randomUUID } from "node:crypto";
 import { activeStaff, log, signedInEmail } from "./stand-in-auth.mjs";
 
 const notes = [];
-const tables = { enquiries: "enquiry_id", visit_requests: "visit_request_id" };
+const tables = { enquiries: "enquiry_id", visit_requests: "visit_request_id", volunteers: "volunteer_id" };
 const denied = { code: "42501", message: "permission denied" };
 const hidden = {
   enquiries: ["name", "phone", "preferred_dates", "message", "consent_text", "decline_reason"],
   visit_requests: ["name", "phone", "consent_text"],
+  volunteers: ["name", "phone", "email", "availability", "message", "consent_text"],
 };
 
 /** A saved row as the database would return it to staff. */
@@ -21,6 +22,7 @@ const asRow = (record) => ({
   decline_reason: null,
   preferred_dates: null,
   message: null,
+  email: null,
   ...record.row,
   ...record.changes,
 });
@@ -81,7 +83,7 @@ export function handleInbox({ method, url, body, headers }, reply, send, records
     if (method === "POST") {
       if (!staff) return reply(403, { code: "42501", message: "row-level security" });
       const input = JSON.parse(body);
-      notes.push({ id: randomUUID(), created_at: new Date().toISOString(), written_by: me, enquiry_id: null, visit_request_id: null, ...input });
+      notes.push({ id: randomUUID(), created_at: new Date().toISOString(), written_by: me, enquiry_id: null, visit_request_id: null, volunteer_id: null, ...input });
       return reply(201);
     }
   }

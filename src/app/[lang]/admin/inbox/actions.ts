@@ -2,9 +2,9 @@
 
 import { refresh } from "next/cache";
 import { readForm } from "@/lib/forms/runForm";
-import { addNote, setEnquiryStatus, setVisitStatus, type SaveResult } from "@/lib/inbox/inboxData";
+import { addNote, setEnquiryStatus, setVisitStatus, setVolunteerStatus, type SaveResult } from "@/lib/inbox/inboxData";
 import { parseDeclineReason, parseNote } from "@/lib/inbox/noteForm";
-import { isEnquiryStatus, isVisitStatus, type InboxKind } from "@/lib/inbox/statuses";
+import { isEnquiryStatus, isVisitStatus, isVolunteerStatus, type InboxKind } from "@/lib/inbox/statuses";
 import { requireStaff } from "@/lib/staff/requireStaff";
 
 export type InboxActionState = {
@@ -34,6 +34,8 @@ export async function changeStatus(
     result = await setEnquiryStatus(id, status, reason.reason);
   } else if (kind === "visit" && isVisitStatus(status)) {
     result = await setVisitStatus(id, status);
+  } else if (kind === "volunteer" && isVolunteerStatus(status)) {
+    result = await setVolunteerStatus(id, status);
   } else {
     result = "failed";
   }

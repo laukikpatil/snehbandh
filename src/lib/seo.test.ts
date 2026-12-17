@@ -60,6 +60,7 @@ describe("sitemapEntries", () => {
       "https://www.snehabandh.org/en/events",
       "https://www.snehabandh.org/en/enquire",
       "https://www.snehabandh.org/en/visit",
+      "https://www.snehabandh.org/en/volunteer",
       "https://www.snehabandh.org/en/faq",
       "https://www.snehabandh.org/en/contact",
       "https://www.snehabandh.org/en/privacy",

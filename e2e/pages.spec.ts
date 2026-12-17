@@ -10,6 +10,7 @@ const pages = [
   { path: "/en/events", heading: "Events" },
   { path: "/en/enquire", heading: "Enquire about a stay" },
   { path: "/en/visit", heading: "Book a visit" },
+  { path: "/en/volunteer", heading: "Volunteer with us" },
   { path: "/en/faq", heading: "Common questions" },
   { path: "/en/contact", heading: "Contact us" },
   { path: "/en/privacy", heading: "Privacy notice" },

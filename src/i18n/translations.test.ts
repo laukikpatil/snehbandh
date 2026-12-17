@@ -39,7 +39,7 @@ function missing(english: unknown, translation: unknown, path = ""): string[] {
 }
 
 // Sections staff or the NGO inbox read; these stay in English.
-const englishOnly = new Set(["admin", "enquiryEmail", "visitEmail", "address"]);
+const englishOnly = new Set(["admin", "enquiryEmail", "visitEmail", "volunteerEmail", "address"]);
 
 describe("the Marathi draft", () => {
   it("uses only English keys, with lists of the same length", () => {
