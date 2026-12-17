@@ -83,6 +83,7 @@ async function Today({ lang, dict }: { lang: string; dict: Dictionary["admin"] }
         <ul className="mt-3 space-y-1 text-lg">
           <li>{countText(text.newEnquiries, counts.enquiries)}</li>
           <li>{countText(text.newVisits, counts.visits)}</li>
+          <li>{countText(text.newVolunteers, counts.volunteers)}</li>
         </ul>
         <Link href={`/${lang}/admin/inbox`} className={link}>
           {text.openInbox}

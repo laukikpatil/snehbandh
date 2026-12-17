@@ -15,6 +15,7 @@
     "events": "Events",
     "enquire": "Enquire",
     "visit": "Book a visit",
+    "volunteer": "Volunteer",
     "faq": "Questions",
     "contact": "Contact",
     "privacy": "Privacy"
@@ -254,10 +255,13 @@
       "phoneInvalid": "Please enter a phone number with 10 to 15 digits, for example +91 98765 43210.",
       "choose": "Please choose one of the options.",
       "consent": "Please tick the box to agree, so that we can contact you about your enquiry.",
+      "consentVolunteer": "Please tick the box to agree, so that we can contact you about volunteering.",
       "dateInvalid": "Please choose a date.",
       "datePast": "Please choose a date from today onwards.",
       "dateTooFar": "Please choose a date within the next 12 months.",
-      "visitorsInvalid": "Please enter a number from 1 to 10."
+      "visitorsInvalid": "Please enter a number from 1 to 10.",
+      "emailInvalid": "Please enter an email address like name@example.com, or leave it empty.",
+      "chooseSome": "Please tick at least one way you would like to help."
     }
   },
   "enquire": {
@@ -314,7 +318,8 @@
   },
   "whatsapp": {
     "enquiry": "Hello Snehabandh, I have just sent a stay enquiry through your website.",
-    "visit": "Hello Snehabandh, I have just asked to visit through your website."
+    "visit": "Hello Snehabandh, I have just asked to visit through your website.",
+    "volunteer": "Hello Snehabandh, I have just offered to volunteer through your website."
   },
   "faq": {
     "title": "Common questions",
@@ -431,7 +436,12 @@
       "openBookings": "All bookings",
       "openCalendar": "Open the calendar",
       "linksNeedAttention": "Money arrived through a payment link that was cancelled or expired, or whose booking was cancelled. No receipt was issued: please open the booking and sort it out.",
-      "openBookingFor": "Open the booking for {name}"
+      "openBookingFor": "Open the booking for {name}",
+      "newVolunteers": {
+        "zero": "No new volunteer sign-ups.",
+        "one": "1 new volunteer sign-up",
+        "other": "{count} new volunteer sign-ups"
+      }
     },
     "staff": {
       "heading": "Staff",
@@ -494,7 +504,8 @@
         "residents": "resident",
         "emergency_contacts": "emergency contact",
         "health_notes": "health notes",
-        "events": "event"
+        "events": "event",
+        "volunteers": "volunteer sign-up"
       },
       "fields": {
         "name": "Name",
@@ -549,7 +560,14 @@
         "medicines": "Medicines",
         "allergies": "Allergies",
         "care_needs": "Care needs",
-        "reason": "Why"
+        "reason": "Why",
+        "volunteers.status": "Stage",
+        "title": "Name",
+        "event_date": "Date",
+        "start_time": "Start time",
+        "end_time": "End time",
+        "cancelled": "Cancelled",
+        "events.active": "Shown on the website"
       },
       "values": {
         "role": {
@@ -648,6 +666,20 @@
         "reason": {
           "keeping_period": "Kept for one year, then removed automatically",
           "request": "Removed at the person's request"
+        },
+        "volunteers.status": {
+          "new": "New",
+          "contacted": "Contacted",
+          "active": "Active volunteer",
+          "not_going_ahead": "Not going ahead"
+        },
+        "cancelled": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "events.active": {
+          "true": "Shown",
+          "false": "Hidden"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -767,7 +799,7 @@
     },
     "inbox": {
       "heading": "Inbox",
-      "intro": "Stay enquiries and visit requests from the website. Call or WhatsApp the person, add a note, then mark what happened.",
+      "intro": "Stay enquiries, visit requests and volunteer sign-ups from the website. Call or WhatsApp the person, add a note, then mark what happened.",
       "showOpen": "Showing only those that need attention.",
       "showAll": "Showing everything, including finished ones.",
       "toAll": "Show everything",
@@ -782,10 +814,11 @@
       "openLabel": "Open {kind} from {name}",
       "kinds": {
         "enquiry": "enquiry",
-        "visit": "visit request"
+        "visit": "visit request",
+        "volunteer": "volunteer sign-up"
       },
       "back": "Back to inbox",
-      "notFound": "This enquiry or visit request could not be found.",
+      "notFound": "This enquiry, visit request or volunteer sign-up could not be found.",
       "enquiryHeading": "Enquiry from {name}",
       "visitHeading": "Visit request from {name}",
       "call": "Call {phone}",
@@ -804,7 +837,11 @@
         "timeOfDay": "Time",
         "visitors": "People coming",
         "status": "Status",
-        "declineReason": "Reason for declining"
+        "declineReason": "Reason for declining",
+        "email": "Email",
+        "helpWith": "Would like to help with",
+        "availability": "Free",
+        "volunteerMessage": "Message"
       },
       "notGiven": "Not given",
       "enquiryStatus": {
@@ -832,7 +869,8 @@
       },
       "reopen": {
         "reviewed": "Reopen",
-        "confirmed": "Reopen"
+        "confirmed": "Reopen",
+        "contacted": "Reopen"
       },
       "declineReason": "Reason for declining",
       "declineReasonHint": "Only staff see this.",
@@ -849,7 +887,23 @@
         "notAllowed": "Only staff can do this.",
         "failed": "That did not save. Please try again."
       },
-      "makeBooking": "Make a booking"
+      "makeBooking": "Make a booking",
+      "volunteersHeading": "Volunteer sign-ups",
+      "noVolunteers": "No volunteer sign-ups waiting.",
+      "helpWithLine": "Would like to help with: {help}",
+      "volunteerHeading": "Volunteer sign-up from {name}",
+      "volunteerStatus": {
+        "new": "New",
+        "contacted": "Contacted",
+        "active": "Active volunteer",
+        "not_going_ahead": "Not going ahead"
+      },
+      "volunteerActions": {
+        "contacted": "Mark as contacted",
+        "active": "Mark as active volunteer",
+        "not_going_ahead": "Not going ahead"
+      },
+      "keepNote": "Removed automatically a year after its stage last changed, unless marked as an active volunteer."
     },
     "bookings": {
       "heading": "Bookings",
@@ -1559,6 +1613,7 @@
         "heading": "What we collect",
         "paragraphs": [
           "When you send an enquiry or ask to visit: your name, phone number, who the stay is for, the dates and room type you are interested in, and any message you write.",
+          "When you offer to volunteer: your name, phone number, email address if you give one, how you would like to help, when you are free, and any message you write.",
           "When someone stays with us: the resident's name and phone number, the type of identity document they showed with only its last four characters (we do not keep copies of identity documents), emergency contacts, and the dates of each stay.",
           "Health notes, with the resident's consent: their doctor, medicines, allergies and care needs, so that we can look after them safely.",
           "Payments: the amount, date, how it was paid and the receipt number. If you pay online, the payment company handles your card or bank details; we never see or keep them.",
@@ -1570,6 +1625,7 @@
         "heading": "Why we use it",
         "paragraphs": [
           "To reply to your enquiry or visit request by phone or WhatsApp.",
+          "To talk to you about volunteering, and to stay in touch while you volunteer with us.",
           "To arrange and manage a stay, contact the right person in an emergency, and care for residents safely.",
           "To issue receipts and keep the accounts the law requires.",
           "We do not sell personal details, use them for advertising, or send marketing messages."
@@ -1579,7 +1635,7 @@
         "id": "consent",
         "heading": "Your consent",
         "paragraphs": [
-          "We ask for your agreement before we use your details: a tick box on the enquiry and visit forms, and a recorded consent when a resident's details are first taken. We note the date and the wording agreed to.",
+          "We ask for your agreement before we use your details: a tick box on the enquiry, visit and volunteer forms, and a recorded consent when a resident's details are first taken. We note the date and the wording agreed to.",
           "You can withdraw your consent at any time by contacting us (see \"Contact us about your details\" below). Withdrawing consent does not affect what was done before, and we may need to keep payment records the law requires."
         ]
       },
@@ -1598,6 +1654,7 @@
         "paragraphs": [
           "A resident's personal details, emergency contacts and health notes are removed one year after their last stay ends, unless they come back. Their name stays on past stays and receipts, which the accounts require.",
           "Enquiries and visit requests are kept for up to one year so that we can follow up, then removed.",
+          "Volunteer sign-ups are removed one year after staff last updated them, unless the person is an active volunteer. When someone stops volunteering, the year starts then.",
           "Payment records are kept for as long as Indian accounting and tax law requires."
         ]
       },
@@ -1653,5 +1710,44 @@
     "call": "Call to join",
     "whatsapp": "WhatsApp to join",
     "whatsappMessage": "Hello Snehabandh, I would like to join \"{title}\" on {date}."
+  },
+  "volunteer": {
+    "title": "Volunteer with us",
+    "intro": "Give a few hours to spend time with our residents: teach a skill, join an outing, help at a health camp or a celebration. Tell us a little about yourself and we will call you.",
+    "whyHeading": "Why volunteers matter",
+    "why": "Our residents are active and curious. A new face, a game of chess, a song or a story makes their week. Volunteers of every age are welcome, for an afternoon or every week.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "email": "Your email address",
+    "helpWith": "How would you like to help?",
+    "helpWithHint": "Tick all that interest you.",
+    "help": {
+      "teaching": "Teaching, talks or hobbies",
+      "outings": "Outings and walks",
+      "health": "Health camps",
+      "driving": "Driving",
+      "events": "Celebrations and events",
+      "other": "Something else"
+    },
+    "availability": "When are you free?",
+    "availabilityHint": "For example: Saturday mornings, or one evening a week.",
+    "message": "Anything else you would like us to know?",
+    "messageHint": "For example a skill you would like to share.",
+    "consent": "I agree that Snehabandh may contact me by phone, WhatsApp or email about volunteering, and may keep these details for that purpose.",
+    "submit": "Send",
+    "sentHeading": "Thank you for offering to help.",
+    "sentBody": "Our team will call you on the number you gave us to talk about how you could volunteer."
+  },
+  "volunteerEmail": {
+    "subject": "New volunteer sign-up from {name}",
+    "intro": "Someone has offered to volunteer through the website.",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "helpWith": "Would like to help with",
+    "availability": "Free",
+    "message": "Message",
+    "notGiven": "Not given",
+    "consent": "They agreed to be contacted about volunteering."
   }
 }

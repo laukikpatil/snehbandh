@@ -3,7 +3,7 @@ import "server-only";
 // Saves rows in the Supabase database through its web interface.
 // Settings (see docs/SETTINGS.md): SUPABASE_URL, SUPABASE_SECRET_KEY.
 
-export type Table = "enquiries" | "visit_requests";
+export type Table = "enquiries" | "visit_requests" | "volunteers";
 type Settings = Record<string, string | undefined>;
 const TIMEOUT_MS = 10_000;
 

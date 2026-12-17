@@ -13,6 +13,7 @@ export const sitePages = [
   { key: "events", path: "/events", menu: true },
   { key: "enquire", path: "/enquire", menu: true },
   { key: "visit", path: "/visit", menu: true },
+  { key: "volunteer", path: "/volunteer", menu: true },
   { key: "faq", path: "/faq", menu: true },
   { key: "contact", path: "/contact", menu: true },
   { key: "privacy", path: "/privacy", menu: false },

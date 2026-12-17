@@ -1,6 +1,6 @@
 # Phase 4 plan, part 1: events and volunteers
 
-Status: approved by the owner on 16 December 2026; step 1 built, step 2 next.
+Status: approved by the owner on 16 December 2026; steps 1 and 2 built, step 3 next.
 
 Phase 4 ("Engagement" in `docs/ROADMAP.md`) is planned in parts. This first
 part adds a public Events page and a volunteer sign-up form. Both are free to
@@ -16,7 +16,7 @@ plans.
 | Joining an event | Each event shows **Call** and **WhatsApp** buttons, with the event's name already filled into the WhatsApp message. No sign-up list to keep. |
 | Volunteer form | **Basics only**: name, phone, email (optional), how they would like to help (tick boxes: teaching or talks, outings, health camps, driving, events, other), when they are free, a short message, and agreement to the privacy notice. |
 | Where sign-ups go | **Email plus the staff Inbox**, like enquiries: an email to the enquiry inbox, and an Inbox entry with Call, WhatsApp, notes and stages: New, Contacted, Active volunteer, Not going ahead. |
-| Keeping period | A sign-up that never became an active volunteer is removed automatically one year after it arrives, like enquiries. Active volunteers are kept until a staff member marks them "Not going ahead"; then the one-year clock starts. The privacy notice is updated to say so. |
+| Keeping period | A sign-up is removed automatically one year after staff last changed its stage, unless it is marked as an active volunteer. Active volunteers are kept until a staff member marks them "Not going ahead"; then the one-year clock starts. The privacy notice is updated to say so. |
 
 ## What visitors and staff will see
 
