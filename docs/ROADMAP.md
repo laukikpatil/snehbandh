@@ -203,6 +203,8 @@ them accommodation for short and long stays.
   Step 2 (Volunteer page and form, email alert, Volunteers in the staff Inbox
   and on Today, removal a year after the stage last changed unless active) is
   built and its database change is live (17 December 2026).
+  Step 3 (Marathi for both pages, and Help topics for events and volunteers,
+  including asking before showing anyone's face in a photograph) is built.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health

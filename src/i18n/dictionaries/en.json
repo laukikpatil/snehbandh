@@ -1498,6 +1498,16 @@
           ]
         },
         {
+          "id": "volunteers",
+          "heading": "Answer a volunteer sign-up",
+          "steps": [
+            "New volunteer sign-ups are under \"Volunteer sign-ups\" in \"Inbox\", and \"Today\" shows how many are waiting.",
+            "Tap \"Open\", then \"Call\" or \"WhatsApp\" to talk to the person. Write what was agreed under \"Add a note\".",
+            "Tap \"Mark as contacted\". Once they start helping, tap \"Mark as active volunteer\"; if they will not, tap \"Not going ahead\".",
+            "When an active volunteer stops, tap \"Not going ahead\". A sign-up is removed automatically a year after its stage last changed, unless it is marked as an active volunteer."
+          ]
+        },
+        {
           "id": "booking",
           "heading": "Make a booking",
           "steps": [
@@ -1576,6 +1586,17 @@
           "steps": [
             "Open \"Website\" and choose what to change: contact details, home and about text, questions, team or photographs.",
             "Changes show on the website straight away. Use \"See this page on the website\" to check."
+          ]
+        },
+        {
+          "id": "events",
+          "heading": "Add an event or its photographs",
+          "steps": [
+            "Open \"Website\", then \"Events\", and tap \"Add an event\".",
+            "Fill in the name, date, start and end time (leave the times empty for an all-day event), where it happens and what happens, then tap \"Save event\". It shows on the Events page straight away.",
+            "If plans change, open the event with \"Change\" and tick \"Cancelled\". Visitors see that it will not take place. To hide it completely, untick \"Show on the website\".",
+            "After the event, open it again, choose a photograph, describe it under \"Describe the photo\" and tap \"Add photograph\".",
+            "Ask before you photograph or post anyone. Only show residents' or visitors' faces if they have agreed."
           ]
         },
         {
