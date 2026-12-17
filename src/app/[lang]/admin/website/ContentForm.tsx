@@ -15,7 +15,7 @@ export type ContentField = {
   label: string;
   hint?: string;
   optional?: boolean;
-  kind?: "text" | "tel" | "email" | "number" | "long" | "checkbox" | "choice";
+  kind?: "text" | "tel" | "email" | "number" | "long" | "checkbox" | "choice" | "date" | "time";
   options?: { value: string; label: string }[];
 };
 
@@ -81,7 +81,7 @@ export function ContentForm({ dict, action, fields, start, saveLabel }: Props) {
             hint={f.hint}
             optionalText={f.optional ? text.optional : undefined}
             multiline={f.kind === "long"}
-            type={f.kind === "email" ? "email" : f.kind === "tel" ? "tel" : "text"}
+            type={f.kind === "email" || f.kind === "tel" || f.kind === "date" || f.kind === "time" ? f.kind : "text"}
             inputMode={f.kind === "tel" ? "tel" : f.kind === "number" ? "numeric" : undefined}
             autoComplete="off"
             defaultValue={v[f.name]}

@@ -7,6 +7,10 @@ import { expect, test, type Page } from "@playwright/test";
 // browser tests (see playwright.config.ts), because it replaces placeholders
 // that they check.
 
+// In order, in one worker: the events journey uses the phone and WhatsApp
+// numbers that the first journey saves.
+test.describe.configure({ mode: "default" });
+
 const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 async function expectAccessible(page: Page) {
@@ -150,4 +154,83 @@ test("staff correct the questions, add a team member with a photo, and manage ga
   await page.goto("/en/admin/changes");
   await expect(page.getByRole("listitem").filter({ hasText: "question: Who can stay at Snehabandh?" }).first()).toBeVisible();
   await expect(page.getByRole("listitem").filter({ hasText: `team member: ${name}` }).first()).toBeVisible();
+});
+
+test("staff add an event with a photo, visitors see it and can join, and a cancelled event says so", async ({ page }, testInfo) => {
+  const inIndia = (days: number) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(Date.now() + days * 864e5));
+  const soon = `Diwali celebration ${testInfo.project.name}`;
+  const before = `Eye camp ${testInfo.project.name}`;
+  await signInAs(page, "staff@example.org");
+  const jpeg = await page.screenshot({ type: "jpeg", quality: 60 });
+
+  await page.goto("/en/admin/website/events");
+  await expectAccessible(page);
+  const addEvent = async (title: string, date: string, start: string, end: string) => {
+    await page.getByRole("link", { name: "Add an event" }).click();
+    await page.getByRole("textbox", { name: /Name of the event/ }).fill(title);
+    await page.getByLabel("Date").fill(date);
+    await page.getByLabel(/Start time/).fill(start);
+    await page.getByLabel(/End time/).fill(end);
+    await page.getByRole("textbox", { name: /Where/ }).fill("Main hall");
+    await page.getByRole("textbox", { name: /What happens/ }).fill("Lamps, sweets and music.\n\nFamilies welcome.");
+    await page.getByRole("button", { name: "Save event" }).click();
+  };
+
+  // An end time before the start is explained, and what was typed is kept.
+  await addEvent(soon, inIndia(10), "18:00", "17:00");
+  await expect(page.getByRole("alert").filter({ hasText: "Please check the following" })).toContainText(
+    "The end time must be after the start time.",
+  );
+  await expect(page.getByRole("textbox", { name: /Name of the event/ })).toHaveValue(soon);
+  await expectAccessible(page);
+  await page.getByLabel(/End time/).fill("19:30");
+  await page.getByRole("button", { name: "Save event" }).click();
+  await expect(saved(page)).toBeVisible();
+  await addEvent(before, inIndia(-10), "10:00", "");
+  await expect(saved(page)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Coming up" })).toContainText(soon);
+  await expect(page.getByRole("region", { name: "Past" })).toContainText(before);
+
+  await page.getByRole("link", { name: `Change ${before}` }).click();
+  await page.locator("input[type=file]").setInputFiles({ name: "camp.jpg", mimeType: "image/jpeg", buffer: jpeg });
+  await page.getByRole("textbox", { name: /Describe the photo/ }).fill(`Doctors at the ${before}`);
+  await page.getByRole("button", { name: "Add photograph" }).click();
+  await expect(saved(page)).toBeVisible();
+  await expectAccessible(page);
+
+  // Visitors: the coming event with join buttons, the past one with its photo.
+  await page.goto("/en/events");
+  const coming = page.getByRole("region", { name: "Coming up" }).getByRole("article", { name: soon });
+  await expect(coming).toContainText("6:00 pm to 7:30 pm");
+  await expect(coming).toContainText("Families welcome.");
+  await expect(coming.getByRole("link", { name: "Call to join" })).toHaveAttribute("href", /^tel:\+/);
+  await expect(coming.getByRole("link", { name: "WhatsApp to join" })).toHaveAttribute(
+    "href",
+    new RegExp(`^https://wa\\.me/\\d+\\?text=.*${encodeURIComponent(soon)}`),
+  );
+  const past = page.getByRole("region", { name: "Recent events" }).getByRole("article", { name: before });
+  await expect(past.getByRole("img", { name: `Doctors at the ${before}` })).toBeVisible();
+  await expect(past.getByRole("link", { name: "Call to join" })).toHaveCount(0);
+  await expectAccessible(page);
+
+  // Cancelled: still listed, marked, without join buttons.
+  await page.goto("/en/admin/website/events");
+  await page.getByRole("link", { name: `Change ${soon}` }).click();
+  await page.getByRole("checkbox", { name: /Cancelled/ }).check();
+  await page.getByRole("button", { name: "Save event" }).click();
+  await expect(saved(page)).toBeVisible();
+  await page.goto("/en/events");
+  const off = page.getByRole("article", { name: new RegExp(soon) });
+  await expect(off).toContainText("This event will not take place.");
+  await expect(off.getByRole("link", { name: "Call to join" })).toHaveCount(0);
+
+  // Hidden: gone from the public page.
+  await page.goto("/en/admin/website/events");
+  await page.getByRole("link", { name: `Change ${soon}` }).click();
+  await page.getByRole("checkbox", { name: /Show on the website/ }).uncheck();
+  await page.getByRole("button", { name: "Save event" }).click();
+  await expect(saved(page)).toBeVisible();
+  await page.goto("/en/events");
+  await expect(page.getByRole("article", { name: new RegExp(soon) })).toHaveCount(0);
 });

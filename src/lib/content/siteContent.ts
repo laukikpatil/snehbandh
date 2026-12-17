@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Organisation } from "@/content/organisation";
+import { shortTime, type PublicEvent } from "./events";
 import type { TextKey } from "./textFields";
 
 // What visitors see, put together from the database rows staff edit, with
@@ -11,11 +12,23 @@ export const teamRowSchema = z.object({ id: z.string(), name: z.string(), role: 
 export const photoRowSchema = z.object({
   id: z.string(),
   path: z.string(),
-  place: z.enum(["home", "gallery", "room", "team"]),
+  place: z.enum(["home", "gallery", "room", "team", "event"]),
   room_type_id: z.string().nullable(),
   team_member_id: z.string().nullable(),
+  event_id: z.string().nullable().optional(),
   alt_text: z.string(),
   sort_order: z.number(),
+});
+
+export const eventRowSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  event_date: z.string(),
+  start_time: z.string().nullable(),
+  end_time: z.string().nullable(),
+  place: z.string(),
+  description: z.string(),
+  cancelled: z.boolean(),
 });
 
 export type ContentRows = {
@@ -23,6 +36,8 @@ export type ContentRows = {
   faq: z.infer<typeof faqRowSchema>[];
   team: z.infer<typeof teamRowSchema>[];
   photos: z.infer<typeof photoRowSchema>[];
+  /** Missing when the events could not be read. */
+  events?: z.infer<typeof eventRowSchema>[];
 };
 
 export type Photo = { src: string; alt: string };
@@ -39,6 +54,8 @@ export type SiteContent = {
   homePhoto: Photo | null;
   gallery: Photo[];
   roomPhotos: Record<string, Photo>;
+  /** Every shown event, in no particular order; see splitEvents. */
+  events: PublicEvent[];
 };
 
 const byOrder = <T extends { sort_order: number }>(a: T, b: T) => a.sort_order - b.sort_order;
@@ -86,6 +103,17 @@ export function buildSiteContent(
     homePhoto: firstFor((p) => p.place === "home"),
     gallery: photos.filter((p) => p.place === "gallery").map(photo),
     roomPhotos,
+    events: (rows?.events ?? []).map((e) => ({
+      id: e.id,
+      title: e.title,
+      date: e.event_date,
+      startTime: shortTime(e.start_time),
+      endTime: shortTime(e.end_time),
+      place: e.place,
+      description: e.description,
+      cancelled: e.cancelled,
+      photo: firstFor((p) => p.place === "event" && p.event_id === e.id),
+    })),
   };
 }
 

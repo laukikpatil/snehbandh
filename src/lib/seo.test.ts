@@ -57,6 +57,7 @@ describe("sitemapEntries", () => {
       "https://www.snehabandh.org/en/about",
       "https://www.snehabandh.org/en/rooms",
       "https://www.snehabandh.org/en/life",
+      "https://www.snehabandh.org/en/events",
       "https://www.snehabandh.org/en/enquire",
       "https://www.snehabandh.org/en/visit",
       "https://www.snehabandh.org/en/faq",

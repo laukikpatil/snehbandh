@@ -7,6 +7,7 @@ const pages = [
   { path: "/en/about", heading: "About us" },
   { path: "/en/rooms", heading: "Rooms and facilities" },
   { path: "/en/life", heading: "Life at Snehabandh" },
+  { path: "/en/events", heading: "Events" },
   { path: "/en/enquire", heading: "Enquire about a stay" },
   { path: "/en/visit", heading: "Book a visit" },
   { path: "/en/faq", heading: "Common questions" },

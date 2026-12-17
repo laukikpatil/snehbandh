@@ -20,7 +20,7 @@ export default async function WebsitePage({ params }: PageProps<"/[lang]/admin/w
 async function Screen({ lang, dict }: { lang: string; dict: Dictionary["admin"] }) {
   const me = await requireStaff(lang);
   const text = dict.website;
-  const sections = (["contact", "text", "questions", "team", "photos"] as const).map((key) => ({ key, ...text.sections[key] }));
+  const sections = (["contact", "text", "questions", "team", "events", "photos"] as const).map((key) => ({ key, ...text.sections[key] }));
   return (
     <StaffShell lang={lang} dict={dict} staff={me} current="website">
       <h1 className="text-3xl font-bold text-leaf-dark">{text.heading}</h1>

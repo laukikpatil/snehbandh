@@ -38,6 +38,7 @@ describe("buildSiteContent", () => {
         homePhoto: null,
         gallery: [],
         roomPhotos: {},
+        events: [],
       });
     }
   });
@@ -91,6 +92,44 @@ describe("buildSiteContent", () => {
     expect(content.homePhoto).toEqual({ src: "https://photos.example/h1.jpg", alt: "Photo h1" });
     expect(content.roomPhotos.single?.src).toBe("https://photos.example/r1.jpg");
     expect(content.team?.[0].photo?.alt).toBe("Photo p1");
+  });
+
+  it("turns event rows into events with their photo and short times", () => {
+    const content = buildSiteContent(
+      {
+        text: [],
+        faq: [],
+        team: [],
+        photos: [photo("e1", "gallery", { place: "event", event_id: "ev1" } as Partial<ContentRows["photos"][number]>)],
+        events: [
+          {
+            id: "ev1",
+            title: "Diwali",
+            event_date: "2026-11-08",
+            start_time: "17:00:00",
+            end_time: null,
+            place: "Main hall",
+            description: "Lamps.",
+            cancelled: false,
+          },
+        ],
+      },
+      organisation,
+      url,
+    );
+    expect(content.events).toEqual([
+      {
+        id: "ev1",
+        title: "Diwali",
+        date: "2026-11-08",
+        startTime: "17:00",
+        endTime: null,
+        place: "Main hall",
+        description: "Lamps.",
+        cancelled: false,
+        photo: { src: "https://photos.example/e1.jpg", alt: "Photo e1" },
+      },
+    ]);
   });
 });
 

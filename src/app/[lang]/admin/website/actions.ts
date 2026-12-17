@@ -8,6 +8,7 @@ import {
   addFaqDrafts,
   addPhoto,
   listFaq,
+  saveEvent,
   saveFaq,
   savePhoto,
   saveTeamMember,
@@ -15,9 +16,11 @@ import {
   type ContentResult,
 } from "@/lib/content/contentData";
 import {
+  eventFields,
   faqFields,
   looksLikeJpeg,
   newPhotoFields,
+  parseEvent,
   parseFaq,
   parseNewPhoto,
   parsePhoto,
@@ -87,6 +90,15 @@ export async function saveTeamForm(lang: string, id: string | null, previous: Co
     return parsed.ok ? saveTeamMember(id, parsed.value) : { errors: parsed.errors };
   });
   if (state.status === "saved") redirect(`/${lang}/admin/website/team?saved=1`);
+  return state;
+}
+
+export async function saveEventForm(lang: string, id: string | null, previous: ContentFormState, formData: FormData) {
+  const state = await run(lang, eventFields, previous, formData, async (values) => {
+    const parsed = parseEvent(values);
+    return parsed.ok ? saveEvent(id, parsed.value) : { errors: parsed.errors };
+  });
+  if (state.status === "saved") redirect(`/${lang}/admin/website/events?saved=1`);
   return state;
 }
 
