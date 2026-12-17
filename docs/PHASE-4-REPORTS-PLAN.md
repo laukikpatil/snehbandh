@@ -1,6 +1,6 @@
 # Phase 4 plan, part 2: reports for staff
 
-Status: draft, waiting for the owner's approval (17 December 2026).
+Status: approved by the owner on 17 December 2026; all three steps built the same day, and its database change is live.
 
 A new **Reports** screen in the staff area shows, month by month, how full the
 home was, the money received, how enquiries turned into stays, and volunteer

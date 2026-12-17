@@ -378,6 +378,7 @@
       "payments": "Payments",
       "website": "Website",
       "residents": "Residents",
+      "reports": "Reports",
       "help": "Help"
     },
     "roles": {
@@ -1609,9 +1610,94 @@
             "When someone leaves, tap \"Remove access\". They can no longer sign in."
           ],
           "superAdminOnly": true
+        },
+        {
+          "id": "reports",
+          "heading": "Read the monthly reports",
+          "superAdminOnly": true,
+          "steps": [
+            "Open \"Reports\". It shows this month so far; choose another month and tap \"Show\".",
+            "\"Beds used\" is the share of nights a bed was booked, out of all beds in use. Cancelled bookings are left out.",
+            "\"Money received\" adds up receipts by the day the money was paid. Cancelled receipts are left out.",
+            "\"Became a booking\" counts that month's enquiries that now have a booking. Enquiries are removed after a year, so older months show fewer.",
+            "Tap \"Download as a spreadsheet\" to get the 12 months as a file for your accountant or trustees."
+          ]
         }
       ],
       "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
+    },
+    "reports": {
+      "heading": "Reports",
+      "intro": "How the home did each month: beds used, money received, enquiries, volunteers and events. Totals only, no names.",
+      "onlySuperAdmins": "Only super admins can see reports.",
+      "month": "Month",
+      "show": "Show",
+      "monthHeading": "{month}",
+      "soFar": "This month is not over yet: the numbers so far, with bookings already made for the rest of the month.",
+      "empty": "Nothing recorded for these months yet. Numbers appear here as bookings, payments and enquiries come in.",
+      "percent": "{n}%",
+      "notApplicable": "–",
+      "beds": {
+        "heading": "Beds used",
+        "used": "Beds used",
+        "booked": "Nights booked",
+        "nightsOf": "{booked} of {available}",
+        "short": "Short-stay nights",
+        "long": "Long-stay nights"
+      },
+      "money": {
+        "heading": "Money received",
+        "total": "Money received",
+        "cash": "Cash",
+        "upi": "UPI",
+        "bank": "Bank transfer",
+        "online": "Online payment link"
+      },
+      "enquiries": {
+        "heading": "Enquiries",
+        "received": "Stay enquiries",
+        "booked": "Became a booking",
+        "bookedOf": "{n} ({percent})",
+        "visits": "Visit requests"
+      },
+      "volunteers": {
+        "heading": "Volunteers and events",
+        "new": "New volunteer sign-ups",
+        "active": "Active volunteers now",
+        "events": "Events held"
+      },
+      "enquiriesNote": "Enquiries and visit requests are removed a year after they arrive, so older months show fewer of them.",
+      "yearHeading": "The last 12 months",
+      "tableLabel": "The last 12 months, newest first",
+      "table": {
+        "month": "Month",
+        "bedsUsed": "Beds used",
+        "money": "Money received",
+        "enquiries": "Enquiries",
+        "booked": "Became a booking",
+        "volunteers": "New volunteers"
+      },
+      "download": "Download as a spreadsheet",
+      "downloadHint": "The 12 months up to the chosen month, for your accountant or trustees. Opens in Excel or Google Sheets.",
+      "howCounted": "Nights booked count every night a bed is booked, leaving out cancelled bookings; nights available use today's list of beds in use. Money is counted by the day it was paid, leaving out cancelled receipts.",
+      "helpLink": "How to read the reports",
+      "columns": {
+        "month": "Month",
+        "nightsAvailable": "Nights available",
+        "nightsShort": "Short-stay nights",
+        "nightsLong": "Long-stay nights",
+        "bedsUsedPercent": "Beds used (%)",
+        "moneyCash": "Cash (₹)",
+        "moneyUpi": "UPI (₹)",
+        "moneyBank": "Bank transfer (₹)",
+        "moneyOnline": "Online payment link (₹)",
+        "moneyTotal": "Total received (₹)",
+        "enquiries": "Stay enquiries",
+        "enquiriesBooked": "Enquiries that became a booking",
+        "visits": "Visit requests",
+        "volunteersNew": "New volunteer sign-ups",
+        "eventsHeld": "Events held"
+      }
     }
   },
   "privacy": {
