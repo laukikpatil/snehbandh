@@ -60,6 +60,7 @@ async function CashBook({
   const label = accountLabel(dict, account);
   const shown = lines.map((line, i) => {
     const stay = line.source === "stay_payment";
+    const bill = line.source === "bill_payment";
     return {
       ...line,
       key: `${line.source_id}-${i}`,
@@ -67,10 +68,16 @@ async function CashBook({
       what: stay
         ? text.stayPayment.replace("{number}", line.description ?? "")
         : (line.category ?? (line.amount > 0 ? text.transferIn : text.transferOut)),
-      href: stay ? `/${lang}/admin/payments/${line.source_id}` : `/${lang}/admin/accounts/entries/${line.source_id}`,
+      href: stay
+        ? `/${lang}/admin/payments/${line.source_id}`
+        : bill
+          ? `/${lang}/admin/accounts/bills/${line.source_id}`
+          : `/${lang}/admin/accounts/entries/${line.source_id}`,
       openLabel: stay
         ? text.openReceiptLabel.replace("{number}", line.description ?? "")
-        : text.openEntryLabel.replace("{date}", shortDate(line.line_date)).replace("{amount}", formatRupees(Math.abs(line.amount))),
+        : bill
+          ? text.openBillLabel.replace("{vendor}", line.party ?? "")
+          : text.openEntryLabel.replace("{date}", shortDate(line.line_date)).replace("{amount}", formatRupees(Math.abs(line.amount))),
     };
   });
   const Details = ({ line }: { line: (typeof shown)[number] }) => (

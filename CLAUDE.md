@@ -38,7 +38,7 @@ planning new work; update it when a decision changes.
 | `src/lib/payments/` | Payment form rules, receipts: staff reads, recording and cancelling; Razorpay payment links (`razorpay.ts`, `paymentLinks.ts`) and their signed messages (`src/app/api/razorpay/webhook/`) |
 | `src/lib/content/` | Website text, questions, team and photos that staff edit, and the cached public read (`siteContent()`) |
 | `src/lib/residents/` | Resident records and health notes (care staff only): form rules, staff reads and saves |
-| `src/lib/accounts/` | Accounts (cash boxes, bank accounts, kinds of money, money in, transfers, cash books) for super admins and accounts staff: form rules, reads and saves |
+| `src/lib/accounts/` | Accounts (cash boxes, bank accounts, kinds of money, money in, transfers, cash books, bills and their payments, approvals, the accounts inbox and bill photos) for super admins and accounts staff: form rules, reads and saves |
 | `src/lib/reports/` | Monthly report totals for super admins (Reports screen and spreadsheet download) |
 | `src/lib/rooms/` | Room types, rooms and beds: form rules, staff reads and saves, the public room list |
 | `src/test/testDatabase.ts` | In-memory Postgres with all migrations, for testing database access rules |

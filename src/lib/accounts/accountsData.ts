@@ -9,18 +9,44 @@ import type { CategoryInput, Income, MoneyAccountInput, SettingsInput, Transfer 
 // mark) read or record, and only super admins change the settings
 // (supabase/migrations/*_accounts_foundations.sql).
 
-export type AccountsResult = "saved" | "future" | "account" | "category" | "locked" | "duplicate" | "notAllowed" | "failed";
+export type AccountsResult =
+  | "saved"
+  | "future"
+  | "account"
+  | "category"
+  | "locked"
+  | "duplicate"
+  | "overpaid"
+  | "billCancelled"
+  | "ownPayment"
+  | "billHasPayments"
+  | "submissionClosed"
+  | "notAllowed"
+  | "failed";
 
-function accountsResult(error: { code?: string; hint?: string | null } | null): AccountsResult {
+const hints: Record<string, AccountsResult> = {
+  future: "future",
+  account: "account",
+  category: "category",
+  entry_locked: "locked",
+  bill_locked: "locked",
+  payment_locked: "locked",
+  overpaid: "overpaid",
+  bill_cancelled: "billCancelled",
+  own_payment: "ownPayment",
+  bill_has_payments: "billHasPayments",
+  submission_closed: "submissionClosed",
+};
+
+export function accountsResult(error: { code?: string; hint?: string | null } | null): AccountsResult {
   if (!error) return "saved";
-  if (error.hint === "future" || error.hint === "account" || error.hint === "category") return error.hint;
-  if (error.hint === "entry_locked") return "locked";
+  if (error.hint && hints[error.hint]) return hints[error.hint];
   if (error.code === "23505") return "duplicate";
   if (error.code === "42501") return "notAllowed";
   return "failed";
 }
 
-const isId = (id: string) => z.uuid().safeParse(id).success;
+export const isId = (id: string) => z.uuid().safeParse(id).success;
 const facility = organisation.facilityId;
 
 const accountSchema = z.object({
@@ -71,7 +97,7 @@ export type MoneyEntry = z.infer<typeof entrySchema>;
 const lineSchema = z.object({
   line_date: z.string(),
   amount: z.number(),
-  source: z.enum(["entry", "stay_payment"]),
+  source: z.enum(["entry", "stay_payment", "bill_payment"]),
   source_id: z.string(),
   description: z.string().nullable(),
   party: z.string().nullable(),

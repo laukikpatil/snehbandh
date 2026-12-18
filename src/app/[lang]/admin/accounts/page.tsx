@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { listAccounts, readBalances } from "@/lib/accounts/accountsData";
-import { todayInIndia } from "@/lib/dates";
+import { listSubmissions, listWaitingPayments } from "@/lib/accounts/billsData";
+import { plainDate, todayInIndia } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff, canSeeAccounts } from "@/lib/staff/roles";
@@ -34,7 +35,12 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
     return <AccountsScreen lang={lang} dict={dict} me={me} heading={text.heading} back={false}>{null}</AccountsScreen>;
   }
   const today = todayInIndia(new Date());
-  const [accounts, balances] = await Promise.all([listAccounts(), readBalances(today)]);
+  const [accounts, balances, waiting, inbox] = await Promise.all([
+    listAccounts(),
+    readBalances(today),
+    listWaitingPayments(),
+    listSubmissions({ status: "new" }),
+  ]);
   const shown = accounts.filter((a) => a.active || (balances.get(a.id) ?? 0) !== 0);
 
   return (
@@ -44,10 +50,52 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
         <Link href={`/${lang}/admin/accounts/money-in`} className={button}>
           {text.recordIncome}
         </Link>
+        <Link href={`/${lang}/admin/accounts/bills/new`} className={button}>
+          {text.recordBill}
+        </Link>
         <Link href={`/${lang}/admin/accounts/transfer`} className={secondButton}>
           {text.recordTransfer}
         </Link>
       </div>
+      <ul className="mt-4 flex flex-wrap gap-x-6">
+        <li>
+          <Link href={`/${lang}/admin/accounts/bills`} className={linkClass}>
+            {text.billsLink}
+          </Link>
+        </li>
+        <li>
+          <Link href={`/${lang}/admin/accounts/inbox`} className={linkClass}>
+            {text.inboxLink}
+            {inbox.length > 0 ? ` (${text.inboxCount.replace("{count}", String(inbox.length))})` : ""}
+          </Link>
+        </li>
+      </ul>
+
+      <h2 className="mt-8 text-2xl font-bold text-leaf-dark">{text.waitingHeading}</h2>
+      {waiting.length === 0 ? (
+        <p className="mt-3 text-lg">{text.waitingNone}</p>
+      ) : (
+        <ul className="mt-3 space-y-3">
+          {waiting.map((p) => (
+            <li key={p.id} className="rounded-xl border-2 border-saffron bg-white p-4">
+              <p className="text-lg">
+                {text.waitingRow
+                  .replace("{amount}", formatRupees(p.amount))
+                  .replace("{vendor}", p.bills.vendor)
+                  .replace("{date}", plainDate(p.paid_on))
+                  .replace("{email}", p.created_by)}
+              </p>
+              <Link
+                href={`/${lang}/admin/accounts/bills/${p.bill_id}#payment-${p.id}`}
+                aria-label={text.openToDecideLabel.replace("{amount}", formatRupees(p.amount)).replace("{vendor}", p.bills.vendor)}
+                className={linkClass}
+              >
+                {text.openToDecide}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <h2 className="mt-8 text-2xl font-bold text-leaf-dark">{text.balancesHeading}</h2>
       {shown.length === 0 ? (

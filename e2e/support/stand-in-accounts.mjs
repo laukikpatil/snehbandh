@@ -3,7 +3,8 @@
 // (supabase/migrations/*_accounts_foundations.sql): only accounts staff
 // (super admins and staff with the accounts mark) read or record, only super
 // admins change the settings, entries are never edited, only cancelled, and
-// stay payments flow into the cash box or bank account.
+// stay payments flow into the cash box or bank account. Bill payments are
+// added by stand-in-bills.mjs.
 import { randomUUID } from "node:crypto";
 import { isAccountsStaff, isSuperAdmin, log, signedInEmail } from "./stand-in-auth.mjs";
 import { payments } from "./stand-in-payments.mjs";
@@ -12,12 +13,12 @@ const todayInIndia = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ko
 const eq = (q, name) => q.get(name)?.replace(/^eq\./, "");
 const firstOfMonth = () => `${todayInIndia().slice(0, 7)}-01`;
 
-const accounts = [
+export const accounts = [
   { id: randomUUID(), name: "Cash box", kind: "cash", last_digits: null, opening_balance: 5000, opening_date: firstOfMonth(), active: true },
   { id: randomUUID(), name: "Bank account (to be named)", kind: "bank", last_digits: null, opening_balance: 0, opening_date: firstOfMonth(), active: true },
 ];
-const settings = { approval_limit: 10000, stay_cash_account: accounts[0].id, stay_bank_account: accounts[1].id };
-const categories = [
+export const settings = { approval_limit: 10000, stay_cash_account: accounts[0].id, stay_bank_account: accounts[1].id };
+export const categories = [
   ["Donations received", "in"],
   ["Grants", "in"],
   ["Bank interest", "in"],
@@ -27,6 +28,8 @@ const categories = [
   ["Other expenses", "out"],
 ].map(([name, direction]) => ({ id: randomUUID(), name, direction, active: true }));
 const entries = [];
+/** Other modules add lines here (bill payments, in stand-in-bills.mjs). */
+export const extraLines = [];
 
 const denied = (reply) => reply(403, { code: "42501", message: "row-level security" });
 const refuse = (reply, hint, message) => reply(400, { code: "23514", hint, message });
@@ -56,6 +59,7 @@ function lines() {
       recorded_at: new Date().toISOString(),
     });
   }
+  for (const more of extraLines) out.push(...more());
   return out.filter((l) => {
     const account = accounts.find((a) => a.id === l.account_id);
     return account && l.line_date >= account.opening_date;

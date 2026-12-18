@@ -12,7 +12,7 @@ export type IncomeMethod = (typeof incomeMethods)[number];
 type Errors = Partial<Record<string, string>>;
 export type Parsed<T> = { ok: true; value: T } | { ok: false; errors: Errors };
 
-function parse<T>(schema: z.ZodType<T>, input: Record<string, string>): Parsed<T> {
+export function parse<T>(schema: z.ZodType<T>, input: Record<string, string>): Parsed<T> {
   const result = schema.safeParse(input);
   if (result.success) return { ok: true, value: result.data };
   const errors: Errors = {};
@@ -20,7 +20,7 @@ function parse<T>(schema: z.ZodType<T>, input: Record<string, string>): Parsed<T
   return { ok: false, errors };
 }
 
-const optionalText = (max: number, min = 1) =>
+export const optionalText = (max: number, min = 1) =>
   z
     .string()
     .trim()
@@ -28,10 +28,10 @@ const optionalText = (max: number, min = 1) =>
     .refine((v) => v === "" || v.length >= min, "tooShort")
     .transform((v) => (v === "" ? null : v));
 
-const requiredText = (max: number) => z.string().trim().min(1, "required").min(2, "tooShort").max(max, "tooLong");
+export const requiredText = (max: number) => z.string().trim().min(1, "required").min(2, "tooShort").max(max, "tooLong");
 
 /** Whole rupees, written with or without commas and ₹, from `min` up to 10 crore. */
-const rupees = (min: number, code: string) =>
+export const rupees = (min: number, code: string) =>
   z
     .string()
     .trim()
@@ -40,7 +40,7 @@ const rupees = (min: number, code: string) =>
     .refine((v) => /^-?\d{1,9}$/.test(v) && Number(v) >= min && Number(v) <= 100_000_000, code)
     .transform(Number);
 
-const pastDate = (today: string) =>
+export const pastDate = (today: string) =>
   z
     .string()
     .trim()
@@ -48,7 +48,7 @@ const pastDate = (today: string) =>
     .refine(isIsoDate, "dateInvalid")
     .refine((v) => v <= today, "dateInFuture");
 
-const choice = z.string().trim().min(1, "choose");
+export const choice = z.string().trim().min(1, "choose");
 
 const incomeSchema = (today: string) =>
   z.object({

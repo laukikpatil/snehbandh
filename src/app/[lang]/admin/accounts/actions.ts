@@ -34,6 +34,8 @@ export type AccountsFormState = {
   values: Record<string, string>;
   attempt: number;
   result?: Exclude<AccountsResult, "saved">;
+  /** A question to settle before saving, with links to look at (e.g. a bill that may be recorded already). */
+  warning?: { heading: string; text: string; links: { href: string; label: string }[] };
 };
 
 type Who = "accounts" | "superAdmin";
