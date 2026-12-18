@@ -11,6 +11,10 @@ describe("formatRupees", () => {
   it("shows whole rupees only", () => {
     expect(formatRupees(1499.6)).toBe("₹1,500");
   });
+
+  it("puts the minus sign before the rupee sign, for an overdrawn account", () => {
+    expect(formatRupees(-25000)).toBe("−₹25,000");
+  });
 });
 
 describe("rupeesInWords", () => {

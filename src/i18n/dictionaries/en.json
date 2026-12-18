@@ -379,7 +379,8 @@
       "website": "Website",
       "residents": "Residents",
       "reports": "Reports",
-      "help": "Help"
+      "help": "Help",
+      "accounts": "Accounts"
     },
     "roles": {
       "super_admin": "Super admin",
@@ -476,7 +477,10 @@
       },
       "makeCare": "Make care staff",
       "removeCare": "Stop being care staff",
-      "careLabel": "Care staff: can see residents' health notes"
+      "careLabel": "Care staff: can see residents' health notes",
+      "makeAccounts": "Give accounts access",
+      "removeAccounts": "Remove accounts access",
+      "accountsLabel": "Accounts staff: can see and record money in and out"
     },
     "changes": {
       "heading": "Change log",
@@ -506,7 +510,11 @@
         "emergency_contacts": "emergency contact",
         "health_notes": "health notes",
         "events": "event",
-        "volunteers": "volunteer sign-up"
+        "volunteers": "volunteer sign-up",
+        "money_accounts": "money account",
+        "money_categories": "kind of money",
+        "accounts_settings": "accounts settings",
+        "money_entries": "money entry"
       },
       "fields": {
         "name": "Name",
@@ -568,7 +576,25 @@
         "start_time": "Start time",
         "end_time": "End time",
         "cancelled": "Cancelled",
-        "events.active": "Shown on the website"
+        "events.active": "Shown on the website",
+        "accounts": "Accounts access",
+        "kind": "Kind",
+        "last_digits": "Account ending",
+        "opening_balance": "Opening balance",
+        "opening_date": "Opening date",
+        "money_accounts.active": "In use",
+        "money_categories.active": "Shown",
+        "direction": "Money in or out",
+        "approval_limit": "Approval limit",
+        "stay_cash_account": "Cash stay payments go into",
+        "stay_bank_account": "Other stay payments go into",
+        "entry_date": "Date",
+        "account_id": "Account",
+        "to_account_id": "To account",
+        "category_id": "Kind of money",
+        "party": "Received from",
+        "reference": "Reference",
+        "money_entries.status": "Status"
       },
       "values": {
         "role": {
@@ -681,6 +707,40 @@
         "events.active": {
           "true": "Shown",
           "false": "Hidden"
+        },
+        "accounts": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "money_accounts.active": {
+          "true": "Yes",
+          "false": "No"
+        },
+        "money_categories.active": {
+          "true": "Shown",
+          "false": "Hidden"
+        },
+        "kind": {
+          "cash": "Cash",
+          "bank": "Bank",
+          "income": "Money in",
+          "transfer": "Money moved"
+        },
+        "direction": {
+          "in": "Money in",
+          "out": "Money out"
+        },
+        "money_entries.status": {
+          "recorded": "Recorded",
+          "cancelled": "Cancelled"
+        },
+        "money_entries.method": {
+          "cash": "Cash",
+          "upi": "UPI",
+          "bank": "Bank transfer",
+          "cheque": "Cheque",
+          "card": "Card",
+          "online": "Online"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -719,7 +779,13 @@
       "linkAmountInvalid": "Please enter a whole number of rupees, from 1 to 5,00,000.",
       "timeInvalid": "Enter a time like 5:30 pm, or leave it empty.",
       "startNeeded": "Enter the start time too, or leave both times empty.",
-      "endAfterStart": "The end time must be after the start time."
+      "endAfterStart": "The end time must be after the start time.",
+      "dateInFuture": "The date cannot be after today.",
+      "moneyInvalid": "Please enter whole rupees from 1 to 10,00,00,000, using numbers only, for example 12,500.",
+      "sameAccount": "Please choose a different account to move the money to.",
+      "lastDigitsInvalid": "Please enter exactly 4 numbers: the last 4 digits of the account number.",
+      "openingInvalid": "Please enter whole rupees using numbers only, for example 25,000. Use a minus sign if the account was overdrawn.",
+      "limitInvalid": "Please enter whole rupees from 0 to 1,00,00,000, using numbers only, for example 10,000."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -1622,6 +1688,18 @@
             "\"Became a booking\" counts that month's enquiries that now have a booking. Enquiries are removed after a year, so older months show fewer.",
             "Tap \"Download as a spreadsheet\" to get the 12 months as a file for your accountant or trustees."
           ]
+        },
+        {
+          "id": "accounts",
+          "heading": "Keep the accounts",
+          "steps": [
+            "Only super admins and staff with accounts access see \"Accounts\". A super admin gives access on the Staff screen with \"Give accounts access\".",
+            "\"Accounts\" shows the balance of each cash box and bank account today. Tap \"Open the cash book\" to see every rupee in and out, month by month.",
+            "Stay payments appear on their own once a receipt is issued: cash goes to the cash box, UPI, bank and online payments to the bank account.",
+            "For other money received, such as a grant or bank interest, tap \"Record money in\". When cash is paid into the bank, tap \"Move money between accounts\".",
+            "A saved entry cannot be changed. If it is wrong, open it, cancel it with a reason, and record it again.",
+            "A super admin sets up the accounts in \"Accounts settings\": rename the example accounts, enter each opening balance from the passbook or a cash count, and add kinds of money."
+          ]
         }
       ],
       "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
@@ -1697,6 +1775,161 @@
         "visits": "Visit requests",
         "volunteersNew": "New volunteer sign-ups",
         "eventsHeld": "Events held"
+      }
+    },
+    "accounts": {
+      "heading": "Accounts",
+      "intro": "Money held in each cash box and bank account, and every rupee in and out. Stay payments appear here on their own when a receipt is issued.",
+      "onlyAccounts": "Only super admins and staff with accounts access can see the accounts. A super admin can give you access on the Staff screen.",
+      "balancesHeading": "Balances today",
+      "noAccounts": "No accounts yet. A super admin can add a cash box or bank account in Settings.",
+      "kinds": {
+        "cash": "Cash",
+        "bank": "Bank"
+      },
+      "accountName": "{name}",
+      "bankDigits": "Account ending {digits}",
+      "notInUse": "Not in use",
+      "openBook": "Open the cash book",
+      "openBookLabel": "Open the cash book for {name}",
+      "recordIncome": "Record money in",
+      "recordTransfer": "Move money between accounts",
+      "settingsLink": "Accounts settings",
+      "placeholderNote": "The accounts \"Cash box\" and \"Bank account (to be named)\" are examples to start with. A super admin can rename them, set their opening balances and add more in Settings.",
+      "backToAccounts": "Back to accounts",
+      "book": {
+        "heading": "Cash book: {name}",
+        "month": "Month",
+        "show": "Show",
+        "opening": "Balance at the start of {month}: {amount}",
+        "closing": "Balance at the end of {month}: {amount}",
+        "soFar": "This month so far.",
+        "empty": "Nothing went in or out of this account in {month}.",
+        "tableCaption": "Money in and out of {name} in {month}",
+        "date": "Date",
+        "details": "Details",
+        "moneyIn": "In",
+        "moneyOut": "Out",
+        "balance": "Balance",
+        "stayPayment": "Stay payment, receipt {number}",
+        "transferIn": "Moved in",
+        "transferOut": "Moved out",
+        "open": "Open",
+        "openEntryLabel": "Open the entry from {date} for {amount}",
+        "openReceiptLabel": "Open receipt {number}",
+        "notFound": "This account could not be found.",
+        "inLine": "In: {amount}",
+        "outLine": "Out: {amount}",
+        "balanceLine": "Balance: {amount}"
+      },
+      "form": {
+        "incomeHeading": "Record money in",
+        "incomeIntro": "For money received that is not a stay payment: a grant, bank interest, or a donation until donations have their own screen. Stay payments are recorded on the booking, and appear here on their own.",
+        "transferHeading": "Move money between accounts",
+        "transferIntro": "For example, cash taken from the cash box and paid into the bank. Neither money in nor money out: it only moves.",
+        "date": "Date",
+        "account": "Into which account?",
+        "from": "From which account?",
+        "to": "To which account?",
+        "category": "What kind of money is it?",
+        "choose": "Choose…",
+        "amount": "Amount, in rupees",
+        "amountHint": "Whole rupees only, for example 12,500.",
+        "method": "How was it received?",
+        "methods": {
+          "cash": "Cash",
+          "upi": "UPI",
+          "bank": "Bank transfer",
+          "cheque": "Cheque",
+          "card": "Card",
+          "online": "Online"
+        },
+        "party": "Received from",
+        "partyHint": "The person or organisation that paid.",
+        "description": "What it is for",
+        "descriptionHint": "A few words, for example \"Interest for the quarter\".",
+        "reference": "Reference",
+        "referenceHint": "For UPI, the transaction number; for a bank transfer, the UTR; for a cheque, its number.",
+        "optional": "(optional)",
+        "checkFirst": "Please check the details: a saved entry cannot be changed, only cancelled.",
+        "save": "Save",
+        "saving": "Saving…",
+        "transferDescription": "Why it was moved",
+        "transferDescriptionHint": "A few words, for example \"Cash paid into the bank\"."
+      },
+      "results": {
+        "future": "The date cannot be after today.",
+        "account": "That account is not in use on that date. Check the date, or the account's opening date in Settings.",
+        "category": "That kind of money cannot be used here. Please choose another.",
+        "locked": "A cancelled entry cannot be changed.",
+        "duplicate": "There is already one with that name.",
+        "notAllowed": "You are not allowed to do this.",
+        "failed": "That did not save. Please try again."
+      },
+      "entry": {
+        "incomeTitle": "Money in",
+        "transferTitle": "Money moved",
+        "notFound": "This entry could not be found.",
+        "date": "Date",
+        "amount": "Amount",
+        "account": "Account",
+        "from": "From",
+        "to": "To",
+        "category": "Kind of money",
+        "method": "How",
+        "party": "Received from",
+        "description": "What it is for",
+        "reference": "Reference",
+        "recordedBy": "Recorded by {email}",
+        "cancelledNotice": "This entry was cancelled and is not counted. Reason: {reason}",
+        "cancelHeading": "Cancel this entry",
+        "cancelHint": "Only if it is wrong. It stays in the records, marked cancelled, and is no longer counted. Then record it again correctly.",
+        "cancelReason": "Why is it being cancelled?",
+        "cancel": "Cancel the entry",
+        "cancelling": "Cancelling…"
+      },
+      "settings": {
+        "heading": "Accounts settings",
+        "onlySuperAdmins": "Only a super admin can change the accounts settings.",
+        "generalHeading": "Approvals and stay payments",
+        "approvalLimit": "Approval limit, in rupees",
+        "approvalLimitHint": "Bills and expenses above this amount will need a super admin's approval (from the next step of the accounts).",
+        "stayCash": "Stay payments in cash go into",
+        "stayBank": "Stay payments by UPI, bank or online go into",
+        "saveSettings": "Save settings",
+        "saved": "Saved.",
+        "accountsHeading": "Cash boxes and bank accounts",
+        "accountsHint": "The opening balance is the money in the account on the opening date, from the bank passbook or a count of the cash. Nothing before that date is counted.",
+        "addAccountHeading": "Add an account",
+        "name": "Account name",
+        "nameHint": "For example \"Office cash box\" or \"Bank of Maharashtra, Kagal\".",
+        "kind": "Cash or bank?",
+        "lastDigits": "Last 4 digits of the account number",
+        "lastDigitsHint": "Only for bank accounts. Never the full number.",
+        "openingBalance": "Opening balance, in rupees",
+        "openingDate": "Opening date",
+        "addAccount": "Add the account",
+        "saveAccount": "Save changes",
+        "editAccount": "Change {name}",
+        "stopUsing": "Stop using",
+        "useAgain": "Use again",
+        "categoriesHeading": "Kinds of money",
+        "categoriesHint": "Used to group money in and out for reports and your accountant. Hiding one keeps it on past entries.",
+        "moneyInHeading": "Money in",
+        "moneyOutHeading": "Money out",
+        "addCategoryHeading": "Add a kind of money",
+        "categoryName": "Name of this kind of money",
+        "direction": "Money in or money out?",
+        "directions": {
+          "in": "Money in",
+          "out": "Money out"
+        },
+        "addCategory": "Add",
+        "hide": "Hide",
+        "show": "Show again",
+        "hidden": "(hidden)",
+        "saving": "Saving…",
+        "openingSummary": "Opening balance {amount} on {date}"
       }
     }
   },

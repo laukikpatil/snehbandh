@@ -1,6 +1,7 @@
-/** Whole rupees in the Indian style, e.g. 150000 becomes "₹1,50,000". */
+/** Whole rupees in the Indian style, e.g. 150000 becomes "₹1,50,000", and -500 becomes "−₹500". */
 export function formatRupees(amount: number): string {
-  return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+  const n = Math.round(amount);
+  return `${n < 0 ? "−" : ""}₹${Math.abs(n).toLocaleString("en-IN")}`;
 }
 
 const ones = [

@@ -10,6 +10,7 @@ export const staffRowSchema = z.object({
   role: z.enum(staffRoles),
   active: z.boolean(),
   care: z.boolean(),
+  accounts: z.boolean(),
 });
 
 export type SignInState =
@@ -30,7 +31,7 @@ export async function getSignInState(): Promise<SignInState> {
 
   const { data: row, error } = await supabase
     .from("staff")
-    .select("id, email, name, role, active, care")
+    .select("id, email, name, role, active, care, accounts")
     .eq("email", email)
     .eq("active", true)
     .maybeSingle();

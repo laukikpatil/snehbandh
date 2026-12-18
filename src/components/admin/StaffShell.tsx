@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/app/[lang]/admin/actions";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { canManageStaff, type StaffMember } from "@/lib/staff/roles";
+import { canManageStaff, canSeeAccounts, type StaffMember } from "@/lib/staff/roles";
 
 type Props = {
   lang: string;
   dict: Dictionary["admin"];
   staff: StaffMember;
-  current: "today" | "inbox" | "bookings" | "residents" | "calendar" | "payments" | "rooms" | "website" | "staff" | "changes" | "reports" | "help";
+  current: "today" | "inbox" | "bookings" | "residents" | "calendar" | "payments" | "accounts" | "rooms" | "website" | "staff" | "changes" | "reports" | "help";
   children: ReactNode;
 };
 
@@ -21,6 +21,7 @@ export function StaffShell({ lang, dict, staff, current, children }: Props) {
     { key: "residents", href: `/${lang}/admin/residents`, label: dict.nav.residents },
     { key: "calendar", href: `/${lang}/admin/calendar`, label: dict.nav.calendar },
     { key: "payments", href: `/${lang}/admin/payments`, label: dict.nav.payments },
+    ...(canSeeAccounts(staff) ? [{ key: "accounts", href: `/${lang}/admin/accounts`, label: dict.nav.accounts }] : []),
     { key: "rooms", href: `/${lang}/admin/rooms`, label: dict.nav.rooms },
     { key: "website", href: `/${lang}/admin/website`, label: dict.nav.website },
     ...(canManageStaff(staff.role)

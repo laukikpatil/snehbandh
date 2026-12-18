@@ -9,6 +9,7 @@
 //   staff list (see stand-in-auth.mjs)
 // - /rest/v1/room_types, rooms, rpc/save_room: rooms (stand-in-rooms.mjs)
 // - /rest/v1/rpc/monthly_report: reports for super admins (stand-in-reports.mjs)
+// - /rest/v1/money_*, accounts_settings, rpc/cash_book, rpc/account_balances: the accounts (stand-in-accounts.mjs)
 // - staff reading and handling enquiries, visits and notes (stand-in-inbox.mjs)
 // - bookings, check-in and check-out, free beds (stand-in-bookings.mjs)
 // - payments and receipts (stand-in-payments.mjs)
@@ -16,6 +17,7 @@
 // A request mentioning "Service Down" is refused, to test the failure screen.
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
+import { handleAccounts } from "./stand-in-accounts.mjs";
 import { handleAuth } from "./stand-in-auth.mjs";
 import { handleBookings } from "./stand-in-bookings.mjs";
 import { handleContent } from "./stand-in-content.mjs";
@@ -66,6 +68,7 @@ createServer((request, response) => {
     if (handleHealthNotes(req, reply) !== false) return;
     if (handleRights(req, reply) !== false) return;
     if (handleReports(req, reply) !== false) return;
+    if (handleAccounts(req, reply) !== false) return;
     if (handleContent(req, reply, send) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });

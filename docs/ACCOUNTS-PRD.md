@@ -1,6 +1,6 @@
 # Accounts: product requirements (PRD)
 
-Status: draft, waiting for the owner's approval (18 December 2026).
+Status: approved by the owner on 18 December 2026; step 1 under way with placeholder accounts (a cash box and a bank account) and a ₹10,000 approval limit, which a super admin can change.
 
 This document describes the **Accounts** part of the staff screens: how the
 Snehabandh team records every rupee that comes in and goes out (stay
@@ -244,7 +244,7 @@ accountant must confirm the details before launch.
 Each step is a pull request with tests, screenshots at phone and desktop
 width, and a Help page topic.
 
-1. **Foundations:** accounts (cash box, bank accounts), categories, the
+1. **Foundations** (built 18 December 2026): accounts (cash box, bank accounts), categories, the
    Accounts staff mark, the cash book with running balances, transfers, and
    stay payments flowing in automatically.
 2. **Bills and expenses:** recording vendor bills and expenses by hand, with

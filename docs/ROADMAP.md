@@ -212,7 +212,12 @@ them accommodation for short and long stays.
 - Accounts (donations with 80G receipts, vendor bills and expenses with
   receipt scanning, salaries and payslips, cash book and bank matching, hand-over
   to the accountant) are described in `docs/ACCOUNTS-PRD.md`, drafted on
-  18 December 2026 and waiting for the owner's approval.
+  18 December 2026 and approved the same day. Step 1 (cash boxes and bank
+  accounts, kinds of money, the Accounts staff mark, cash books with running
+  balances, money in, moving money between accounts, stay payments flowing in)
+  is built; its database change is live. It starts with an example cash box
+  and bank account and a ₹10,000 approval limit, which a super admin changes in
+  Accounts settings.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
