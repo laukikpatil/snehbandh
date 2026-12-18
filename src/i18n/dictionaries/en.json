@@ -518,7 +518,10 @@
         "money_entries": "money entry",
         "bills": "bill",
         "bill_payments": "bill payment",
-        "bill_submissions": "sent bill"
+        "bill_submissions": "sent bill",
+        "employees": "employee",
+        "salaries": "salary",
+        "staff_advances": "salary advance"
       },
       "fields": {
         "name": "Name",
@@ -546,7 +549,7 @@
         "bed_id": "Bed",
         "amount": "Amount (₹)",
         "method": "Paid by",
-        "paid_on": "Paid on",
+        "paid_on": "Date paid",
         "receipt_number": "Receipt no.",
         "payments.status": "Status",
         "cancel_reason": "Reason for cancelling",
@@ -608,7 +611,19 @@
         "bill_id": "Bill",
         "submission_id": "Sent bill",
         "decided_by": "Decided by",
-        "submitted_by": "Sent by"
+        "submitted_by": "Sent by",
+        "job_title": "Job",
+        "joined_on": "Date of joining",
+        "monthly_salary": "Monthly salary",
+        "pf": "PF",
+        "esi": "ESI",
+        "professional_tax": "Professional tax",
+        "employees.active": "Working here",
+        "employee_id": "Employee",
+        "month": "Month",
+        "salaries.status": "Status",
+        "staff_advances.status": "Status",
+        "given_on": "Date given"
       },
       "values": {
         "role": {
@@ -777,6 +792,30 @@
           "bank": "Bank transfer",
           "cheque": "Cheque",
           "card": "Card"
+        },
+        "salaries.status": {
+          "waiting_approval": "Waiting for approval",
+          "paid": "Paid",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled"
+        },
+        "staff_advances.status": {
+          "waiting_approval": "Waiting for approval",
+          "paid": "Paid",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled"
+        },
+        "salaries.method": {
+          "bank": "Bank transfer",
+          "upi": "UPI",
+          "cash": "Cash",
+          "cheque": "Cheque"
+        },
+        "staff_advances.method": {
+          "bank": "Bank transfer",
+          "upi": "UPI",
+          "cash": "Cash",
+          "cheque": "Cheque"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -827,7 +866,11 @@
       "gstinInvalid": "Please enter the 15-character GSTIN printed on the bill, for example 27ABCDE1234F1Z5, or leave it blank.",
       "dueBeforeBill": "The due date cannot be before the bill date.",
       "moreThanLeft": "That is more than is left to pay on this bill.",
-      "photoTooBig": "That photo could not be used. Please take it again, or choose a JPEG or PNG photo."
+      "photoTooBig": "That photo could not be used. Please take it again, or choose a JPEG or PNG photo.",
+      "monthInvalid": "Please choose a month that has started.",
+      "leaveTooMuch": "Leave without pay cannot be more than the monthly salary.",
+      "recoveryTooMuch": "That is more than the advance still to recover.",
+      "deductionsTooMuch": "The deductions add up to more than the pay. Please check them."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -1755,6 +1798,19 @@
             "If the website warns that a bill may be recorded already, open the earlier one and check before recording it again.",
             "A wrong payment or bill is cancelled with a reason, never deleted."
           ]
+        },
+        {
+          "id": "salaries",
+          "heading": "Pay salaries",
+          "steps": [
+            "A super admin adds each employee under Accounts, then \"Salaries\", then \"Employees\", with their monthly salary and which deductions apply. Only a super admin can change someone's pay.",
+            "Each month, open \"Salaries\", choose the month, and tap \"Record salary\" next to each person.",
+            "Fill in overtime, leave without pay and the deductions your accountant gives (PF, ESI, professional tax, TDS). Deductions are filled in from last month to save typing: check them.",
+            "If overtime makes the pay more than the monthly salary, a super admin who did not record it must approve it.",
+            "Open the payslip to print it or save it as a PDF and share it on WhatsApp.",
+            "Give an advance from the employee's page, and take it back later under \"Advance recovered\" when recording a salary.",
+            "A wrong salary is cancelled with a reason, never deleted, and the month can then be recorded again."
+          ]
         }
       ],
       "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
@@ -1877,7 +1933,11 @@
         "outLine": "Out: {amount}",
         "balanceLine": "Balance: {amount}",
         "billPayment": "Paid",
-        "openBillLabel": "Open the bill from {vendor}"
+        "openBillLabel": "Open the bill from {vendor}",
+        "salaryLine": "Salary for {month}",
+        "advanceLine": "Salary advance",
+        "openSalaryLabel": "Open the payslip for {name}",
+        "openEmployeeLabel": "Open the page for {name}"
       },
       "form": {
         "incomeHeading": "Record money in",
@@ -1926,7 +1986,13 @@
         "billCancelled": "This bill was cancelled, so it cannot be paid.",
         "ownPayment": "You recorded this payment, so another super admin must approve it.",
         "billHasPayments": "Cancel this bill's payments first, then cancel the bill.",
-        "submissionClosed": "This sent bill was already dealt with by someone else."
+        "submissionClosed": "This sent bill was already dealt with by someone else.",
+        "employee": "That employee is no longer marked as working here.",
+        "month": "That month is before they joined, or has not started yet.",
+        "salaryRecorded": "That month's salary is already recorded for this employee.",
+        "tooMuchLeave": "Leave without pay cannot be more than the monthly salary.",
+        "advanceTooMuch": "That is more than the advance still to recover.",
+        "advanceRecovered": "Part of this advance was already recovered from a salary, so it cannot be cancelled."
       },
       "entry": {
         "incomeTitle": "Money in",
@@ -2001,7 +2067,11 @@
       "waitingRow": "{amount} to {vendor} · {date} · recorded by {email}",
       "openToDecide": "Open to approve or reject",
       "openToDecideLabel": "Open to approve or reject: {amount} to {vendor}",
-      "recordBill": "Record a bill or expense"
+      "recordBill": "Record a bill or expense",
+      "salariesLink": "Salaries",
+      "waitingSalaryRow": "{amount} salary for {name}, {month} · recorded by {email}",
+      "waitingAdvanceRow": "{amount} advance to {name} · {date} · recorded by {email}",
+      "openSalaryLabel": "Open to approve or reject: {amount} for {name}"
     },
     "bills": {
       "heading": "Bills and expenses",
@@ -2164,6 +2234,206 @@
           "recorded": "Recorded",
           "not_needed": "Not needed"
         }
+      }
+    },
+    "salaries": {
+      "heading": "Salaries",
+      "intro": "Each employee's salary for the month. A super admin sets each person's monthly salary; record here what was paid.",
+      "month": "Month",
+      "show": "Show",
+      "monthHeading": "Salaries for {month}",
+      "totals": "Paid {paid} · waiting for approval {waiting}",
+      "noEmployees": "No employees yet. A super admin adds them under Employees.",
+      "employeesLink": "Employees",
+      "row": "{job} · monthly salary {amount}",
+      "notYet": "Not recorded yet",
+      "states": {
+        "waiting_approval": "Waiting for approval",
+        "paid": "Paid",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "netLine": "{amount} paid on {date}",
+      "record": "Record salary",
+      "recordLabel": "Record salary: {name}, {month}",
+      "openPayslip": "Open payslip",
+      "openPayslipLabel": "Open payslip: {name}, {month}",
+      "employees": {
+        "heading": "Employees",
+        "intro": "Everyone paid a salary. Their pay is private: only accounts staff and super admins see it.",
+        "superOnly": "Only a super admin can add employees or change their pay.",
+        "empty": "No employees yet.",
+        "row": "{job} · joined {date} · monthly salary {amount}",
+        "left": "No longer working here",
+        "open": "Open",
+        "openLabel": "Open the page for {name}",
+        "addHeading": "Add an employee",
+        "name": "Full name",
+        "jobTitle": "Job",
+        "jobTitleHint": "For example \"Cook\" or \"Caretaker\".",
+        "joinedOn": "Date of joining",
+        "monthlySalary": "Monthly salary, in rupees",
+        "monthlySalaryHint": "Before any deductions. Whole rupees only.",
+        "deductionsHeading": "Deductions that apply",
+        "deductionsHint": "Your accountant gives the amounts each month; these only remind whoever records the salary.",
+        "pf": "PF",
+        "esi": "ESI",
+        "professionalTax": "Professional tax",
+        "save": "Save the employee",
+        "saving": "Saving…",
+        "saved": "Saved."
+      },
+      "employee": {
+        "notFound": "This employee could not be found.",
+        "back": "Back to employees",
+        "job": "Job",
+        "joinedOn": "Date of joining",
+        "monthlySalary": "Monthly salary",
+        "deductions": "Deductions that apply",
+        "none": "None",
+        "status": "Working here",
+        "yes": "Yes",
+        "no": "No",
+        "advanceLeft": "Advance still to recover: {amount}",
+        "salariesHeading": "Salaries",
+        "noSalaries": "No salaries recorded yet.",
+        "salaryRow": "{month}: {amount} · {state}",
+        "advancesHeading": "Advances",
+        "noAdvances": "No advances given.",
+        "advanceRow": "{amount} on {date} from {account} · {note}",
+        "advanceState": "{state}",
+        "advanceReason": "Reason: {reason}",
+        "recordedBy": "Recorded by {email}",
+        "decidedBy": "Decided by {email}",
+        "giveHeading": "Give an advance",
+        "giveHint": "Money given ahead of salary. Recover it later from their salaries. Above the approval limit, a super admin must approve it.",
+        "givenOn": "Date given",
+        "account": "Paid from",
+        "amount": "Amount, in rupees",
+        "method": "How was it paid?",
+        "methods": {
+          "bank": "Bank transfer",
+          "upi": "UPI",
+          "cash": "Cash",
+          "cheque": "Cheque"
+        },
+        "note": "What it is for",
+        "noteHint": "For example \"Festival advance\".",
+        "saveAdvance": "Save the advance",
+        "savingAdvance": "Saving…",
+        "advanceSaved": "Saved.",
+        "advanceWaiting": "Saved. It is above the approval limit, so it waits for a super admin.",
+        "approve": "Approve the advance",
+        "approving": "Approving…",
+        "rejectReason": "Why is it being rejected?",
+        "reject": "Reject the advance",
+        "rejecting": "Rejecting…",
+        "ownWaiting": "You recorded this advance, so another super admin must approve it.",
+        "waitingForSuper": "A super admin needs to approve this advance.",
+        "cancelAdvance": "Cancel this advance",
+        "cancelAdvanceReason": "Why is this advance being cancelled?",
+        "cancellingAdvance": "Cancelling…",
+        "changeHeading": "Change details or pay",
+        "stopHeading": "Leaving or returning",
+        "stop": "Mark as no longer working here",
+        "restart": "Mark as working here again",
+        "stopping": "Saving…"
+      },
+      "pay": {
+        "heading": "Record a salary",
+        "title": "{name}: salary for {month}",
+        "intro": "Monthly salary {amount}. Fill in only what applies: a blank box means nothing.",
+        "fromLast": "The deductions are filled in from their last salary. Please check them against what your accountant gave.",
+        "approvalNote": "If overtime makes the pay more than the monthly salary, a super admin must approve it.",
+        "earningsHeading": "Added",
+        "deductionsHeading": "Taken off",
+        "amountHint": "In rupees. Leave blank if none.",
+        "overtime": "Overtime or extra pay",
+        "leaveDeduction": "Leave without pay",
+        "pf": "PF",
+        "esi": "ESI",
+        "professionalTax": "Professional tax",
+        "tds": "TDS (income tax)",
+        "advanceRecovery": "Advance recovered",
+        "advanceRecoveryHint": "Still to recover: {amount}.",
+        "otherDeduction": "Other deduction",
+        "note": "Note",
+        "noteHint": "For example \"2 days leave without pay\".",
+        "paymentHeading": "How it was paid",
+        "paidOn": "Date paid",
+        "account": "Paid from",
+        "method": "How was it paid?",
+        "methods": {
+          "bank": "Bank transfer",
+          "upi": "UPI",
+          "cash": "Cash",
+          "cheque": "Cheque"
+        },
+        "reference": "Payment reference",
+        "referenceHint": "For a bank transfer, the UTR; for UPI, the transaction number; for a cheque, its number.",
+        "optional": "(optional)",
+        "choose": "Choose…",
+        "checkFirst": "Please check the amounts: a saved salary cannot be changed, only cancelled and recorded again.",
+        "save": "Save the salary",
+        "saving": "Saving…",
+        "notFound": "This employee could not be found, or is no longer working here."
+      },
+      "payslip": {
+        "title": "Payslip",
+        "notFound": "This payslip could not be found.",
+        "back": "Back to salaries",
+        "heading": "Payslip for {month}",
+        "employee": "Employee",
+        "job": "Job",
+        "month": "Month",
+        "earnings": "Earnings",
+        "deductions": "Deductions",
+        "base": "Monthly salary",
+        "overtime": "Overtime or extra pay",
+        "leaveDeduction": "Leave without pay",
+        "pf": "PF",
+        "esi": "ESI",
+        "professionalTax": "Professional tax",
+        "tds": "TDS (income tax)",
+        "advanceRecovery": "Advance recovered",
+        "otherDeduction": "Other deduction",
+        "totalEarnings": "Total earnings",
+        "totalDeductions": "Total deductions",
+        "net": "Net pay",
+        "inWords": "In words",
+        "paid": "Paid on {date} by {method}",
+        "note": "Note: {note}",
+        "methods": {
+          "bank": "Bank transfer",
+          "upi": "UPI",
+          "cash": "Cash",
+          "cheque": "Cheque"
+        },
+        "cancelledStamp": "CANCELLED",
+        "print": "Print or save as PDF",
+        "states": {
+          "waiting_approval": "Waiting for approval",
+          "paid": "Paid",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled"
+        },
+        "stateLine": "Status: {state}",
+        "reason": "Reason: {reason}",
+        "recordedBy": "Recorded by {email}",
+        "decidedBy": "Decided by {email}",
+        "savedWaiting": "Saved. Overtime makes it more than the monthly salary, so it waits for a super admin.",
+        "approve": "Approve the salary",
+        "approving": "Approving…",
+        "rejectReason": "Why is it being rejected?",
+        "reject": "Reject the salary",
+        "rejecting": "Rejecting…",
+        "ownWaiting": "You recorded this salary, so another super admin must approve it.",
+        "waitingForSuper": "A super admin needs to approve this salary.",
+        "cancelHeading": "Cancel this salary",
+        "cancelHint": "Only if it is wrong. It stays in the records, marked cancelled, and the month can then be recorded again.",
+        "cancelReason": "Why is the salary being cancelled?",
+        "cancel": "Cancel the salary",
+        "cancelling": "Cancelling…"
       }
     }
   },

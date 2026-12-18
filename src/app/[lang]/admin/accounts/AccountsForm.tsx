@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CheckboxField } from "@/components/forms/CheckboxField";
+import { CheckboxGroup } from "@/components/forms/CheckboxGroup";
 import { ChoiceGroup } from "@/components/forms/ChoiceGroup";
 import { ErrorSummary } from "@/components/forms/ErrorSummary";
 import { describedBy, fieldId, optionId } from "@/components/forms/fieldIds";
@@ -32,6 +33,8 @@ export type FormField = (
     }
   | { kind: "select"; name: string; label: string; hint?: string; options: Option[] }
   | { kind: "choice"; name: string; label: string; options: Option[] }
+  /** Tick boxes; the ticked values come back joined with commas. */
+  | { kind: "ticks"; name: string; label: string; hint?: string; options: Option[] }
   | { kind: "hidden"; name: string }
   | { kind: "photo"; name: string; label: string; hint?: string; optional?: boolean }
   | { kind: "heading"; name: string; label: string }
@@ -91,7 +94,7 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
   const items = fields.flatMap((f) => {
     if (f.kind === "hidden" || f.kind === "heading" || f.kind === "confirm" || !shown(f)) return [];
     const message = error(f.name);
-    const anchor = f.kind === "choice" ? optionId(f.name, f.options[0]?.value ?? "") : fieldId(f.name);
+    const anchor = f.kind === "choice" || f.kind === "ticks" ? optionId(f.name, f.options[0]?.value ?? "") : fieldId(f.name);
     return message ? [{ anchor, label: f.label, message }] : [];
   });
   const v = state.status === "saved" && Object.keys(state.values).length === 0 ? start : state.values;
@@ -175,6 +178,19 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
               options={f.options}
               placeholder={text.choose}
               defaultValue={v[f.name]}
+              error={error(f.name)}
+            />
+          );
+        }
+        if (f.kind === "ticks") {
+          return (
+            <CheckboxGroup
+              key={f.name}
+              name={f.name}
+              legend={f.label}
+              hint={f.hint}
+              options={f.options}
+              checked={(v[f.name] ?? "").split(",")}
               error={error(f.name)}
             />
           );

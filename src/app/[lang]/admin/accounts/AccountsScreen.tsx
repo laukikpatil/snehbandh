@@ -28,14 +28,15 @@ export function AccountsScreen({
   const allowed = superAdminOnly ? canManageStaff(me.role) : canSeeAccounts(me);
   return (
     <StaffShell lang={lang} dict={dict} staff={me} current="accounts">
+      {/* Printing (a payslip) shows only the page's own content. */}
       {back ? (
-        <p>
+        <p className="print:hidden">
           <Link href={`/${lang}/admin/accounts`} className={linkClass}>
             {text.backToAccounts}
           </Link>
         </p>
       ) : null}
-      <h1 className="mt-2 text-3xl font-bold text-leaf-dark">{heading}</h1>
+      <h1 className="mt-2 text-3xl font-bold text-leaf-dark print:hidden">{heading}</h1>
       {allowed ? children : <p className="mt-3 text-lg">{superAdminOnly ? text.settings.onlySuperAdmins : text.onlyAccounts}</p>}
     </StaffShell>
   );

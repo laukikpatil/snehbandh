@@ -221,7 +221,12 @@ them accommodation for short and long stays.
   unpaid bills and part payments, payments above the limit approved by another
   super admin, "Send a bill" for other staff into the Accounts inbox, a warning
   for a bill recorded twice, bill payments in the cash book) is built; its
-  database change is live.
+  database change is live. Step 5 (salaries: employees whose pay only a super
+  admin sets, the month's salaries with deductions from the accountant,
+  advances recovered from later salaries, printable payslips, overtime above
+  the set pay approved by another super admin) is built; its database change
+  is live. Steps 3 (receipt reading) and 4 (donations) wait for the reading
+  service account and the 80G details and Razorpay.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health

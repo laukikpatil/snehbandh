@@ -1,6 +1,6 @@
 # Accounts: product requirements (PRD)
 
-Status: approved by the owner on 18 December 2026. Steps 1 (foundations) and 2 (bills and expenses) are built, starting with placeholder accounts (a cash box and a bank account) and a ₹10,000 approval limit, which a super admin can change.
+Status: approved by the owner on 18 December 2026. Steps 1 (foundations), 2 (bills and expenses) and 5 (salaries) are built, starting with placeholder accounts (a cash box and a bank account) and a ₹10,000 approval limit, which a super admin can change.
 
 This document describes the **Accounts** part of the staff screens: how the
 Snehabandh team records every rupee that comes in and goes out (stay
@@ -255,7 +255,7 @@ width, and a Help page topic.
 4. **Donations:** offline donations with 80G receipts and the receipt series,
    then the public Donate page with Razorpay, the Form 10BD download, and the
    privacy notice update.
-5. **Salaries:** employee list, monthly salary run, advances, payslip PDFs.
+5. **Salaries** (built 18 December 2026; only super admins add employees or change pay, and a salary above the set pay because of overtime waits for another super admin): employee list, monthly salary run, advances, payslip PDFs.
 6. **Balances and hand-over:** cash counts, bank statement matching, closing a
    month, accounts reports, and the accountant's spreadsheet and photo zip.
 

@@ -5,6 +5,8 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { listAccounts, readBalances } from "@/lib/accounts/accountsData";
 import { listSubmissions, listWaitingPayments } from "@/lib/accounts/billsData";
+import { listWaitingStaffPayments } from "@/lib/accounts/salariesData";
+import { monthName } from "@/lib/reports/report";
 import { plainDate, todayInIndia } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 import { requireStaff } from "@/lib/staff/requireStaff";
@@ -35,12 +37,14 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
     return <AccountsScreen lang={lang} dict={dict} me={me} heading={text.heading} back={false}>{null}</AccountsScreen>;
   }
   const today = todayInIndia(new Date());
-  const [accounts, balances, waiting, inbox] = await Promise.all([
+  const [accounts, balances, waiting, inbox, staffWaiting] = await Promise.all([
     listAccounts(),
     readBalances(today),
     listWaitingPayments(),
     listSubmissions({ status: "new" }),
+    listWaitingStaffPayments(),
   ]);
+  const nothingWaiting = waiting.length + staffWaiting.salaries.length + staffWaiting.advances.length === 0;
   const shown = accounts.filter((a) => a.active || (balances.get(a.id) ?? 0) !== 0);
 
   return (
@@ -64,6 +68,11 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
           </Link>
         </li>
         <li>
+          <Link href={`/${lang}/admin/accounts/salaries`} className={linkClass}>
+            {text.salariesLink}
+          </Link>
+        </li>
+        <li>
           <Link href={`/${lang}/admin/accounts/inbox`} className={linkClass}>
             {text.inboxLink}
             {inbox.length > 0 ? ` (${text.inboxCount.replace("{count}", String(inbox.length))})` : ""}
@@ -72,7 +81,7 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
       </ul>
 
       <h2 className="mt-8 text-2xl font-bold text-leaf-dark">{text.waitingHeading}</h2>
-      {waiting.length === 0 ? (
+      {nothingWaiting ? (
         <p className="mt-3 text-lg">{text.waitingNone}</p>
       ) : (
         <ul className="mt-3 space-y-3">
@@ -88,6 +97,42 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
               <Link
                 href={`/${lang}/admin/accounts/bills/${p.bill_id}#payment-${p.id}`}
                 aria-label={text.openToDecideLabel.replace("{amount}", formatRupees(p.amount)).replace("{vendor}", p.bills.vendor)}
+                className={linkClass}
+              >
+                {text.openToDecide}
+              </Link>
+            </li>
+          ))}
+          {staffWaiting.salaries.map((s) => (
+            <li key={s.id} className="rounded-xl border-2 border-saffron bg-white p-4">
+              <p className="text-lg">
+                {text.waitingSalaryRow
+                  .replace("{amount}", formatRupees(s.net))
+                  .replace("{name}", s.employees.name)
+                  .replace("{month}", monthName(s.month.slice(0, 7)))
+                  .replace("{email}", s.created_by)}
+              </p>
+              <Link
+                href={`/${lang}/admin/accounts/salaries/payslip/${s.id}`}
+                aria-label={text.openSalaryLabel.replace("{amount}", formatRupees(s.net)).replace("{name}", s.employees.name)}
+                className={linkClass}
+              >
+                {text.openToDecide}
+              </Link>
+            </li>
+          ))}
+          {staffWaiting.advances.map((a) => (
+            <li key={a.id} className="rounded-xl border-2 border-saffron bg-white p-4">
+              <p className="text-lg">
+                {text.waitingAdvanceRow
+                  .replace("{amount}", formatRupees(a.amount))
+                  .replace("{name}", a.employees.name)
+                  .replace("{date}", plainDate(a.given_on))
+                  .replace("{email}", a.created_by)}
+              </p>
+              <Link
+                href={`/${lang}/admin/accounts/salaries/employees/${a.employee_id}#advance-${a.id}`}
+                aria-label={text.openSalaryLabel.replace("{amount}", formatRupees(a.amount)).replace("{name}", a.employees.name)}
                 className={linkClass}
               >
                 {text.openToDecide}

@@ -11,9 +11,9 @@ import { requireStaff } from "@/lib/staff/requireStaff";
 import { canManageStaff, canSeeAccounts } from "@/lib/staff/roles";
 import { AccountsForm } from "../../AccountsForm";
 import { AccountsScreen, linkClass } from "../../AccountsScreen";
-import { cancelPayment, cancelWholeBill, payBill, rejectPayment } from "../../billActions";
+import { ActionButton } from "../../ActionButton";
+import { approvePayment, cancelPayment, cancelWholeBill, payBill, rejectPayment } from "../../billActions";
 import { accountLabel, formText } from "../../formText";
-import { ApproveButton } from "./ApproveButton";
 
 const sectionHeading = "text-2xl font-bold text-leaf-dark";
 
@@ -148,9 +148,8 @@ export default async function BillPage({ params, searchParams }: PageProps<"/[la
                   {p.decided_by ? <p className="text-ink-soft">{text.decidedBy.replace("{email}", p.decided_by)}</p> : null}
                   {waiting && superAdmin && p.created_by !== me.email ? (
                     <div className="mt-3 space-y-4">
-                      <ApproveButton
-                        lang={lang}
-                        id={p.id}
+                      <ActionButton
+                        action={approvePayment.bind(null, lang, p.id)}
                         label={text.approve}
                         pendingLabel={text.approving}
                         results={admin.accounts.results}

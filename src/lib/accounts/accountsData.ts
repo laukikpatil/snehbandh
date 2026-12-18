@@ -21,6 +21,12 @@ export type AccountsResult =
   | "ownPayment"
   | "billHasPayments"
   | "submissionClosed"
+  | "employee"
+  | "month"
+  | "salaryRecorded"
+  | "tooMuchLeave"
+  | "advanceTooMuch"
+  | "advanceRecovered"
   | "notAllowed"
   | "failed";
 
@@ -36,6 +42,12 @@ const hints: Record<string, AccountsResult> = {
   own_payment: "ownPayment",
   bill_has_payments: "billHasPayments",
   submission_closed: "submissionClosed",
+  employee: "employee",
+  month: "month",
+  salary_recorded: "salaryRecorded",
+  too_much_leave: "tooMuchLeave",
+  advance_too_much: "advanceTooMuch",
+  advance_recovered: "advanceRecovered",
 };
 
 export function accountsResult(error: { code?: string; hint?: string | null } | null): AccountsResult {
@@ -97,7 +109,7 @@ export type MoneyEntry = z.infer<typeof entrySchema>;
 const lineSchema = z.object({
   line_date: z.string(),
   amount: z.number(),
-  source: z.enum(["entry", "stay_payment", "bill_payment"]),
+  source: z.enum(["entry", "stay_payment", "bill_payment", "salary", "advance"]),
   source_id: z.string(),
   description: z.string().nullable(),
   party: z.string().nullable(),

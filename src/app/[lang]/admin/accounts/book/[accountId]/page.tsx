@@ -58,33 +58,54 @@ async function CashBook({
   const lines = book?.lines ?? [];
   const closing = lines.length ? lines[lines.length - 1].balance : opening;
   const label = accountLabel(dict, account);
-  const shown = lines.map((line, i) => {
-    const stay = line.source === "stay_payment";
-    const bill = line.source === "bill_payment";
-    return {
-      ...line,
-      key: `${line.source_id}-${i}`,
-      stay,
-      what: stay
-        ? text.stayPayment.replace("{number}", line.description ?? "")
-        : (line.category ?? (line.amount > 0 ? text.transferIn : text.transferOut)),
-      href: stay
-        ? `/${lang}/admin/payments/${line.source_id}`
-        : bill
-          ? `/${lang}/admin/accounts/bills/${line.source_id}`
-          : `/${lang}/admin/accounts/entries/${line.source_id}`,
-      openLabel: stay
-        ? text.openReceiptLabel.replace("{number}", line.description ?? "")
-        : bill
-          ? text.openBillLabel.replace("{vendor}", line.party ?? "")
-          : text.openEntryLabel.replace("{date}", shortDate(line.line_date)).replace("{amount}", formatRupees(Math.abs(line.amount))),
-    };
-  });
+  const link = (line: (typeof lines)[number]) => {
+    switch (line.source) {
+      case "stay_payment":
+        return {
+          what: text.stayPayment.replace("{number}", line.description ?? ""),
+          href: `/${lang}/admin/payments/${line.source_id}`,
+          openLabel: text.openReceiptLabel.replace("{number}", line.description ?? ""),
+        };
+      case "bill_payment":
+        return {
+          what: line.category ?? "",
+          href: `/${lang}/admin/accounts/bills/${line.source_id}`,
+          openLabel: text.openBillLabel.replace("{vendor}", line.party ?? ""),
+        };
+      case "salary":
+        return {
+          what: text.salaryLine.replace("{month}", monthName(line.description ?? month)),
+          href: `/${lang}/admin/accounts/salaries/payslip/${line.source_id}`,
+          openLabel: text.openSalaryLabel.replace("{name}", line.party ?? ""),
+        };
+      case "advance":
+        return {
+          what: text.advanceLine,
+          href: `/${lang}/admin/accounts/salaries/employees/${line.source_id}`,
+          openLabel: text.openEmployeeLabel.replace("{name}", line.party ?? ""),
+        };
+      default:
+        return {
+          what: line.category ?? (line.amount > 0 ? text.transferIn : text.transferOut),
+          href: `/${lang}/admin/accounts/entries/${line.source_id}`,
+          openLabel: text.openEntryLabel
+            .replace("{date}", shortDate(line.line_date))
+            .replace("{amount}", formatRupees(Math.abs(line.amount))),
+        };
+    }
+  };
+  const shown = lines.map((line, i) => ({
+    ...line,
+    ...link(line),
+    key: `${line.source_id}-${i}`,
+    // Lines whose details say nothing more than the label above them.
+    plain: line.source === "stay_payment" || line.source === "salary",
+  }));
   const Details = ({ line }: { line: (typeof shown)[number] }) => (
     <>
       <span className="block font-semibold">{line.what}</span>
       {line.party ? <span className="block">{line.party}</span> : null}
-      {!line.stay && line.description ? <span className="block text-ink-soft">{line.description}</span> : null}
+      {!line.plain && line.description ? <span className="block text-ink-soft">{line.description}</span> : null}
       <Link href={line.href} aria-label={line.openLabel} className={linkClass}>
         {text.open}
       </Link>
