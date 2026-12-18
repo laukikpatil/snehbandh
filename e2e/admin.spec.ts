@@ -134,6 +134,9 @@ test("staff find short step-by-step help from the staff menu", async ({ page }) 
   await expect(page).toHaveURL(/#dates$/);
   const topic = page.getByRole("region", { name: "Change dates or cancel a booking" });
   await expect(topic.getByRole("listitem").first()).toContainText("Change dates");
+  const photos = page.getByRole("region", { name: "Add an event or its photographs" });
+  await expect(photos).toContainText("Only show residents' or visitors' faces if they have agreed.");
+  await expect(page.getByRole("region", { name: "Answer a volunteer sign-up" })).toContainText("Mark as active volunteer");
   await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(results.violations).toEqual([]);

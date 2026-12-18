@@ -1,6 +1,6 @@
 # Phase 4 plan, part 1: events and volunteers
 
-Status: approved by the owner on 16 December 2026; steps 1 and 2 built, step 3 next.
+Status: approved by the owner on 16 December 2026; all three steps built (17 December 2026).
 
 Phase 4 ("Engagement" in `docs/ROADMAP.md`) is planned in parts. This first
 part adds a public Events page and a volunteer sign-up form. Both are free to

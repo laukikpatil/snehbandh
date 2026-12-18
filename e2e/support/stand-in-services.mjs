@@ -8,6 +8,7 @@
 // - /auth/v1/..., /rest/v1/staff, /rest/v1/change_log: sign-in and the
 //   staff list (see stand-in-auth.mjs)
 // - /rest/v1/room_types, rooms, rpc/save_room: rooms (stand-in-rooms.mjs)
+// - /rest/v1/rpc/monthly_report: reports for super admins (stand-in-reports.mjs)
 // - staff reading and handling enquiries, visits and notes (stand-in-inbox.mjs)
 // - bookings, check-in and check-out, free beds (stand-in-bookings.mjs)
 // - payments and receipts (stand-in-payments.mjs)
@@ -23,6 +24,7 @@ import { handleLinks } from "./stand-in-links.mjs";
 import { handlePayments } from "./stand-in-payments.mjs";
 import { handleHealthNotes } from "./stand-in-health.mjs";
 import { handleResidents } from "./stand-in-residents.mjs";
+import { handleReports } from "./stand-in-reports.mjs";
 import { handleRights } from "./stand-in-rights.mjs";
 import { handleRooms } from "./stand-in-rooms.mjs";
 
@@ -63,6 +65,7 @@ createServer((request, response) => {
     if (handleResidents(req, reply) !== false) return;
     if (handleHealthNotes(req, reply) !== false) return;
     if (handleRights(req, reply) !== false) return;
+    if (handleReports(req, reply) !== false) return;
     if (handleContent(req, reply, send) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);
     if (body.includes("Service Down")) return reply(503, { message: "unavailable" });
