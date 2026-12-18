@@ -318,8 +318,11 @@ test("a super admin gives a resident a copy of their data and removes their deta
   // The change log says what was removed, never the details.
   await admin.goto("/en/admin/changes");
   await expect(admin.getByRole("listitem").filter({ hasText: "Removed" }).first()).toBeVisible();
+  // Lines name some records by their random ID ("#3f9c…"), which can contain
+  // any 4 digits by chance, so IDs are blanked out before looking for details.
+  const logText = (await admin.getByRole("main").innerText()).replace(/#[0-9a-f-]{36}/g, "#…");
   for (const secret of ["4321", "Meena", "33333", "Sulpha", "22222"]) {
-    await expect(admin.getByRole("main")).not.toContainText(secret);
+    expect(logText).not.toContain(secret);
   }
 
   // Nobody here is past the one-year keeping period yet.

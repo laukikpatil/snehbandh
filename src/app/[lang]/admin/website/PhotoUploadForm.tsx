@@ -6,25 +6,10 @@ import { ErrorSummary } from "@/components/forms/ErrorSummary";
 import { FieldMessages } from "@/components/forms/FieldMessages";
 import { describedBy, fieldId, optionId } from "@/components/forms/fieldIds";
 import { SubmitButton } from "@/components/forms/SubmitButton";
+import { shrink } from "@/components/forms/shrinkPhoto";
 import { TextField } from "@/components/forms/TextField";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { uploadPhotoForm, type ContentFormState } from "./actions";
-
-const LONGEST_SIDE = 1600;
-
-/** Makes a phone photo smaller (at most 1600 pixels across) and turns it into a JPEG. */
-async function shrink(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, LONGEST_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("toBlob"))), "image/jpeg", 0.85),
-  );
-}
 
 type Props = {
   lang: string;

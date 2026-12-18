@@ -23,7 +23,7 @@ export async function listStaff(): Promise<StaffMember[]> {
   const supabase = await createStaffClient();
   const { data, error } = await supabase
     .from("staff")
-    .select("id, email, name, role, active, care")
+    .select("id, email, name, role, active, care, accounts")
     .order("active", { ascending: false })
     .order("name");
   if (error) throw new Error(`Could not read the staff list (${error.code})`);
@@ -38,7 +38,7 @@ export async function addStaff(staff: NewStaff): Promise<SaveResult> {
 
 export async function updateStaff(
   id: string,
-  change: { role: StaffRole } | { active: boolean } | { care: boolean },
+  change: { role: StaffRole } | { active: boolean } | { care: boolean } | { accounts: boolean },
 ): Promise<SaveResult> {
   const supabase = await createStaffClient();
   const { data, error } = await supabase.from("staff").update(change).eq("id", id).select("id");

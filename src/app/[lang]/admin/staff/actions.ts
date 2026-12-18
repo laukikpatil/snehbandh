@@ -43,6 +43,8 @@ const changes = {
   giveAccessBack: { active: true },
   makeCare: { care: true },
   removeCare: { care: false },
+  makeAccounts: { accounts: true },
+  removeAccounts: { accounts: false },
 } as const;
 
 export type StaffChange = keyof typeof changes;

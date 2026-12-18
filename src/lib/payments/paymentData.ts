@@ -8,12 +8,13 @@ import type { Payment } from "./paymentForm";
 // gives each payment its receipt number, refuses edits, and lets only super
 // admins cancel a receipt.
 
-export type PaymentResult = "saved" | "locked" | "bookingCancelled" | "notAllowed" | "failed";
+export type PaymentResult = "saved" | "locked" | "bookingCancelled" | "monthClosed" | "notAllowed" | "failed";
 
 function paymentResult(error: { code?: string; hint?: string | null } | null): PaymentResult {
   if (!error) return "saved";
   if (error.hint === "receipt_locked") return "locked";
   if (error.hint === "booking_cancelled") return "bookingCancelled";
+  if (error.hint === "month_closed") return "monthClosed";
   if (error.code === "42501") return "notAllowed";
   return "failed";
 }

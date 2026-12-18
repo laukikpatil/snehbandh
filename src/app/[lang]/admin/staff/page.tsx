@@ -87,6 +87,9 @@ function StaffCard({
       <p className="break-all text-ink-soft">{person.email}</p>
       <p className="mt-1 font-semibold">{person.active ? dict.roles[person.role] : text.noAccess}</p>
       {person.active && person.role === "staff" && person.care ? <p className="text-ink-soft">{text.careLabel}</p> : null}
+      {person.active && person.role === "staff" && person.accounts ? (
+        <p className="text-ink-soft">{text.accountsLabel}</p>
+      ) : null}
       {/* No buttons on your own card, so nobody locks themselves out by accident. */}
       {isMe ? null : (
         <div className="mt-3 flex flex-wrap gap-3">
@@ -94,6 +97,7 @@ function StaffCard({
             <>
               {button(person.role === "staff" ? "makeSuperAdmin" : "makeStaff")}
               {person.role === "staff" ? button(person.care ? "removeCare" : "makeCare") : null}
+              {person.role === "staff" ? button(person.accounts ? "removeAccounts" : "makeAccounts") : null}
               {button("removeAccess")}
             </>
           ) : (

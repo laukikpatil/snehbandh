@@ -209,6 +209,28 @@ them accommodation for short and long stays.
   enquiries to stays, volunteers and events, 12-month chart, spreadsheet
   download) is planned in `docs/PHASE-4-REPORTS-PLAN.md`, approved and built on
   17 December 2026; its database change is live.
+- Accounts (donations with 80G receipts, vendor bills and expenses with
+  receipt scanning, salaries and payslips, cash book and bank matching, hand-over
+  to the accountant) are described in `docs/ACCOUNTS-PRD.md`, drafted on
+  18 December 2026 and approved the same day. Step 1 (cash boxes and bank
+  accounts, kinds of money, the Accounts staff mark, cash books with running
+  balances, money in, moving money between accounts, stay payments flowing in)
+  is built; its database change is live. It starts with an example cash box
+  and bank account and a ₹10,000 approval limit, which a super admin changes in
+  Accounts settings. Step 2 (bills and expenses with a private bill photo,
+  unpaid bills and part payments, payments above the limit approved by another
+  super admin, "Send a bill" for other staff into the Accounts inbox, a warning
+  for a bill recorded twice, bill payments in the cash book) is built; its
+  database change is live. Step 5 (salaries: employees whose pay only a super
+  admin sets, the month's salaries with deductions from the accountant,
+  advances recovered from later salaries, printable payslips, overtime above
+  the set pay approved by another super admin) is built; its database change
+  is live. Step 6 (balances and hand-over: cash counts with a note for any
+  difference, bank statements added as CSV files and paired with recorded
+  lines, closing a month so nothing in it can change, and a zip for the
+  accountant with the spreadsheets and bill photos) is built; its database
+  change is live. Steps 3 (receipt reading) and 4 (donations) wait for the
+  reading service account and the 80G details and Razorpay.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health

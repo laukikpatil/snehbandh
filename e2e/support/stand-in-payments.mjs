@@ -8,7 +8,7 @@ import { activeStaff, isSuperAdmin, log, signedInEmail } from "./stand-in-auth.m
 import { bookings } from "./stand-in-bookings.mjs";
 import { beds, rooms } from "./stand-in-rooms.mjs";
 
-const payments = [];
+export const payments = [];
 const counters = new Map();
 const todayInIndia = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 const financialYear = (day) => {

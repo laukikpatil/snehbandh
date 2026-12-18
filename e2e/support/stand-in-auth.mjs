@@ -5,13 +5,21 @@
 // database (supabase/migrations/*_staff_and_change_log.sql).
 import { createHash, randomUUID } from "node:crypto";
 
-/** Accounts the pretend Google offers. All but the stranger are staff; the carer is care staff. */
-export const testAccounts = ["super@example.org", "staff@example.org", "carer@example.org", "stranger@example.org"];
+/** Accounts the pretend Google offers. All but the stranger are staff; the carer is care staff;
+ * the accountant is accounts staff. */
+export const testAccounts = [
+  "super@example.org",
+  "staff@example.org",
+  "carer@example.org",
+  "accountant@example.org",
+  "stranger@example.org",
+];
 
 const staff = [
-  { id: randomUUID(), email: "super@example.org", name: "Sunita Super", role: "super_admin", active: true, care: false },
-  { id: randomUUID(), email: "staff@example.org", name: "Sanjay Staff", role: "staff", active: true, care: false },
-  { id: randomUUID(), email: "carer@example.org", name: "Kavita Carer", role: "staff", active: true, care: true },
+  { id: randomUUID(), email: "super@example.org", name: "Sunita Super", role: "super_admin", active: true, care: false, accounts: false },
+  { id: randomUUID(), email: "staff@example.org", name: "Sanjay Staff", role: "staff", active: true, care: false, accounts: false },
+  { id: randomUUID(), email: "carer@example.org", name: "Kavita Carer", role: "staff", active: true, care: true, accounts: false },
+  { id: randomUUID(), email: "accountant@example.org", name: "Anil Accountant", role: "staff", active: true, care: false, accounts: true },
 ];
 const changeLog = [];
 const codes = new Map(); // one-time code -> { email, challenge }
@@ -41,6 +49,7 @@ function session(email) {
 export const activeStaff = (email) => staff.find((s) => s.active && s.email === email);
 export const isSuperAdmin = (email) => activeStaff(email)?.role === "super_admin";
 export const isCareStaff = (email) => isSuperAdmin(email) || activeStaff(email)?.care === true;
+export const isAccountsStaff = (email) => isSuperAdmin(email) || activeStaff(email)?.accounts === true;
 
 /** The signed-in email for a request, if any. */
 export const signedInEmail = (headers) => tokens.get((headers.authorization ?? "").replace(/^Bearer /, ""));
@@ -124,7 +133,7 @@ export function handleAuth({ method, url, body, headers }, reply, redirect, html
       if (!isSuperAdmin(me)) return reply(403, { code: "42501", message: "row-level security" });
       const row = JSON.parse(body);
       if (staff.some((s) => s.email === row.email)) return reply(409, { code: "23505", message: "duplicate" });
-      const added = { id: randomUUID(), active: true, role: "staff", care: false, ...row };
+      const added = { id: randomUUID(), active: true, role: "staff", care: false, accounts: false, ...row };
       staff.push(added);
       log(me, "added", added, { name: added.name, email: added.email, role: added.role, active: true });
       return reply(201);
