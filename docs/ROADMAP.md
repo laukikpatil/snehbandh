@@ -209,6 +209,10 @@ them accommodation for short and long stays.
   enquiries to stays, volunteers and events, 12-month chart, spreadsheet
   download) is planned in `docs/PHASE-4-REPORTS-PLAN.md`, approved and built on
   17 December 2026; its database change is live.
+- Accounts (donations with 80G receipts, vendor bills and expenses with
+  receipt scanning, salaries and payslips, cash book and bank matching, hand-over
+  to the accountant) are described in `docs/ACCOUNTS-PRD.md`, drafted on
+  18 December 2026 and waiting for the owner's approval.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health
