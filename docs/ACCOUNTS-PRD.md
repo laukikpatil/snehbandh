@@ -1,6 +1,6 @@
 # Accounts: product requirements (PRD)
 
-Status: approved by the owner on 18 December 2026; step 1 under way with placeholder accounts (a cash box and a bank account) and a ₹10,000 approval limit, which a super admin can change.
+Status: approved by the owner on 18 December 2026. Step 1 (foundations) is built, starting with placeholder accounts (a cash box and a bank account) and a ₹10,000 approval limit, which a super admin can change.
 
 This document describes the **Accounts** part of the staff screens: how the
 Snehabandh team records every rupee that comes in and goes out (stay
