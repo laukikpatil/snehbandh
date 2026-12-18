@@ -521,7 +521,9 @@
         "bill_submissions": "sent bill",
         "employees": "employee",
         "salaries": "salary",
-        "staff_advances": "salary advance"
+        "staff_advances": "salary advance",
+        "cash_counts": "cash count",
+        "bank_statement_lines": "bank statement line"
       },
       "fields": {
         "name": "Name",
@@ -623,7 +625,22 @@
         "month": "Month",
         "salaries.status": "Status",
         "staff_advances.status": "Status",
-        "given_on": "Date given"
+        "given_on": "Date given",
+        "closed_until": "books closed up to",
+        "counted_on": "day counted",
+        "counted": "cash counted",
+        "book_balance": "book balance",
+        "difference": "difference",
+        "matched_source": "paired with",
+        "matched_id": "paired line",
+        "matched_by": "paired by",
+        "matched_at": "paired at",
+        "line_date": "date",
+        "amount_paise": "amount (paise)",
+        "balance_paise": "balance (paise)",
+        "uploaded_by": "added by",
+        "uploaded_at": "added at",
+        "set_aside_reason": "set aside reason"
       },
       "values": {
         "role": {
@@ -816,6 +833,13 @@
           "upi": "UPI",
           "cash": "Cash",
           "cheque": "Cheque"
+        },
+        "bank_statement_lines.matched_source": {
+          "entry": "money in or move",
+          "stay_payment": "stay payment",
+          "bill_payment": "bill payment",
+          "salary": "salary",
+          "advance": "salary advance"
         }
       },
       "hidden": "changed (personal details not shown)",
@@ -870,7 +894,13 @@
       "monthInvalid": "Please choose a month that has started.",
       "leaveTooMuch": "Leave without pay cannot be more than the monthly salary.",
       "recoveryTooMuch": "That is more than the advance still to recover.",
-      "deductionsTooMuch": "The deductions add up to more than the pay. Please check them."
+      "deductionsTooMuch": "The deductions add up to more than the pay. Please check them.",
+      "confirmClose": "Tick the box to say you have checked this month.",
+      "statementColumns": "This file has no columns for the date, the description and the amounts. Download the statement from your bank's website as a CSV file and try again.",
+      "statementEmpty": "No money lines were found in this file. Check it is the right statement.",
+      "statementExcel": "This is an Excel file. Open it in Excel or Google Sheets, choose \"Save as\" or \"Download\", pick CSV, and add that file.",
+      "fileMissing": "Choose the statement file.",
+      "fileTooBig": "This file is too big. Choose a statement of one or two months at a time."
     },
     "problem": {
       "heading": "This screen could not load",
@@ -1215,7 +1245,8 @@
         "locked": "An issued receipt cannot be changed, only cancelled.",
         "notAllowed": "Only a super admin can do this.",
         "failed": "That did not save. Please try again.",
-        "bookingCancelled": "This booking was cancelled, so no payment can be recorded for it."
+        "bookingCancelled": "This booking was cancelled, so no payment can be recorded for it.",
+        "monthClosed": "The accounts for that month are closed, so this payment cannot be recorded or cancelled there. Use a day in a month that is still open, or ask a super admin."
       },
       "notFound": "This receipt could not be found.",
       "backToPayments": "Back to payments",
@@ -1811,6 +1842,17 @@
             "Give an advance from the employee's page, and take it back later under \"Advance recovered\" when recording a salary.",
             "A wrong salary is cancelled with a reason, never deleted, and the month can then be recorded again."
           ]
+        },
+        {
+          "id": "balances",
+          "heading": "Check balances and hand over to the accountant",
+          "steps": [
+            "Count the cash: under Accounts, tap \"Count the cash\" at least once a month, count the notes and coins, and enter the total. If it is not the same as the cash book, say why in the note, then record what is missing.",
+            "Bank statement: each month, download the statement from your bank's website as a CSV file, then under Accounts tap \"Bank statements\", open the bank account and add the file.",
+            "The website pairs each statement line with what was recorded. Record any line left unpaired (for example bank charges), then tap \"Pair again\". Check anything recorded here that is not on the statement.",
+            "Hand-over: tap \"Hand-over to the accountant\", choose the month (or the financial year), and download the zip file. It has the spreadsheets and every bill photo. Send it to your accountant.",
+            "Close the month: once the accountant has it, a super admin taps \"Close a month\". Nothing dated in a closed month can then change; a mistake is corrected with a new entry in an open month."
+          ]
         }
       ],
       "stuck": "Stuck? Ask a super admin. Every change is recorded in the change log, so mistakes can be found and put right."
@@ -1992,7 +2034,15 @@
         "salaryRecorded": "That month's salary is already recorded for this employee.",
         "tooMuchLeave": "Leave without pay cannot be more than the monthly salary.",
         "advanceTooMuch": "That is more than the advance still to recover.",
-        "advanceRecovered": "Part of this advance was already recovered from a salary, so it cannot be cancelled."
+        "advanceRecovered": "Part of this advance was already recovered from a salary, so it cannot be cancelled.",
+        "monthClosed": "The accounts for that month are closed, so nothing dated in it can be recorded, cancelled, approved or rejected. Use a day in a month that is still open.",
+        "countNote": "The cash counted is not the same as the book. Add a note saying why (for example, a payment not yet recorded).",
+        "closeBackwards": "A closed month cannot be opened again.",
+        "closeMonthEnd": "The books close at the end of a month.",
+        "closeTooSoon": "A month can be closed only once it is over.",
+        "closeWaiting": "Some payments in this month still wait for approval. Approve or reject them first.",
+        "matchAmount": "That recorded line is not in this account with this amount. Please choose another.",
+        "statementTooLong": "That is too many lines at once. Add one or two months of the statement at a time."
       },
       "entry": {
         "incomeTitle": "Money in",
@@ -2071,7 +2121,13 @@
       "salariesLink": "Salaries",
       "waitingSalaryRow": "{amount} salary for {name}, {month} · recorded by {email}",
       "waitingAdvanceRow": "{amount} advance to {name} · {date} · recorded by {email}",
-      "openSalaryLabel": "Open to approve or reject: {amount} for {name}"
+      "openSalaryLabel": "Open to approve or reject: {amount} for {name}",
+      "balancesLinksHeading": "Checking and handing over",
+      "cashCountLink": "Count the cash",
+      "bankLink": "Bank statements",
+      "closeLink": "Close a month",
+      "handoverLink": "Hand-over to the accountant",
+      "closedUntil": "Books closed up to {date}."
     },
     "bills": {
       "heading": "Bills and expenses",
@@ -2434,6 +2490,179 @@
         "cancelReason": "Why is the salary being cancelled?",
         "cancel": "Cancel the salary",
         "cancelling": "Cancelling…"
+      }
+    },
+    "balances": {
+      "cashCount": {
+        "heading": "Count the cash",
+        "intro": "Count the notes and coins in the cash box and enter the total. The website compares it with the cash book on that day. Do this at least once a month.",
+        "noCashBox": "There is no cash box in use. A super admin can add one in Settings.",
+        "account": "Cash box",
+        "date": "Day counted",
+        "counted": "Cash counted (₹)",
+        "countedHint": "The total of all notes and coins, in whole rupees.",
+        "note": "Note",
+        "noteHint": "Needed if the cash is not the same as the book: say why, for example \"₹500 for milk not yet recorded\".",
+        "save": "Save the count",
+        "saving": "Saving…",
+        "saved": "The count is saved. See the result below.",
+        "historyHeading": "Counts so far",
+        "noCounts": "No counts yet.",
+        "row": "{date} · {account}",
+        "counts": "Counted {counted}; the book said {book}.",
+        "matches": "Matches the book.",
+        "short": "{amount} short.",
+        "over": "{amount} over.",
+        "by": "Counted by {email}",
+        "noteLabel": "Note: {note}"
+      },
+      "bank": {
+        "listHeading": "Bank statements",
+        "listIntro": "Add each month's bank statement. The website pairs each line on the statement with what was recorded here, so a missing or doubled payment stands out.",
+        "noBank": "There is no bank account in use. A super admin can add one in Settings.",
+        "openLabel": "Open the statement for {account}",
+        "open": "Open",
+        "heading": "Bank statement: {account}",
+        "addHeading": "Add a statement",
+        "addIntro": "On your bank's website, download the statement as a CSV file (if it only offers Excel, open it and save it as CSV). Lines already added are skipped, so a statement can be added again safely.",
+        "file": "Statement file (CSV)",
+        "fileHint": "Up to 1 MB. One or two months at a time.",
+        "upload": "Add the statement",
+        "uploading": "Adding…",
+        "added": "New lines added: {added}. Already there: {skipped}. Paired with recorded lines: {paired}.",
+        "month": "Month",
+        "show": "Show",
+        "summary": "{paired} of {total} lines this month are paired.",
+        "unpairedHeading": "On the statement, not paired",
+        "unpairedIntro": "Record each of these (for example bank charges or interest), then tap \"Pair again\". Or pair it by hand with a recorded line of the same amount.",
+        "unpairedNone": "Every line on the statement this month is paired.",
+        "notOnStatementHeading": "Recorded here, not on the statement",
+        "notOnStatementIntro": "Check these: a cheque not yet cleared is fine; anything else may be recorded twice or in the wrong account.",
+        "notOnStatementNone": "Everything recorded this month is on the statement.",
+        "pairedHeading": "Paired",
+        "pairedNone": "Nothing paired yet.",
+        "moneyIn": "{amount} in",
+        "moneyOut": "{amount} out",
+        "pairWith": "Recorded line with this amount",
+        "noCandidates": "No recorded line in this account has this amount. Record it first, then tap \"Pair again\".",
+        "pair": "Pair",
+        "pairing": "Pairing…",
+        "pairLabel": "Pair the line of {date}, {amount}",
+        "setAsideReason": "Or set it aside: reason",
+        "setAsideHint": "Only for a line that needs no record, for example a payment the bank sent back the same day.",
+        "setAside": "Set aside",
+        "settingAside": "Saving…",
+        "setAsideLabel": "Set aside: {reason}",
+        "unpair": "Unpair",
+        "unpairLabel": "Unpair the line of {date}, {amount}",
+        "undoSetAside": "Undo set aside",
+        "undoSetAsideLabel": "Undo setting aside the line of {date}, {amount}",
+        "pairAgain": "Pair again",
+        "pairAgainHint": "After recording missing lines, tap this to pair them.",
+        "pairedWith": "Paired with: {what}",
+        "candidate": "{date} · {what}",
+        "recordIn": "Record money in",
+        "recordOut": "Record a bill or expense",
+        "sources": {
+          "entry": "Money in or move",
+          "stay_payment": "Stay payment",
+          "bill_payment": "Bill payment",
+          "salary": "Salary",
+          "advance": "Salary advance"
+        }
+      },
+      "close": {
+        "heading": "Close a month",
+        "intro": "Once a month is checked and handed to the accountant, a super admin closes it. Nothing dated in a closed month can then be recorded, cancelled, approved or rejected; a mistake is corrected with a new entry in an open month. Months close in order and cannot be opened again.",
+        "closedUntil": "Closed up to the end of {month}.",
+        "noneClosed": "No month is closed yet.",
+        "nextHeading": "Close {month}",
+        "notYet": "{month} can be closed once it is over, from {date}.",
+        "checksHeading": "Before closing",
+        "waiting": "{count} payments in {month} or before wait for approval. Approve or reject them first.",
+        "waitingNone": "Nothing waits for approval.",
+        "unpaired": "{account}: {count} bank statement lines up to the end of {month} are not paired.",
+        "noStatement": "{account}: no bank statement added for {month}.",
+        "bankDone": "{account}: every statement line is paired.",
+        "counted": "{account}: last counted on {date}. {result}",
+        "notCounted": "{account}: no cash count in {month}.",
+        "handover": "Download the hand-over for {month} and send it to the accountant.",
+        "confirm": "I have checked {month} and handed it to the accountant. I understand nothing dated in it can be changed afterwards.",
+        "close": "Close {month}",
+        "closing": "Closing…",
+        "closed": "The month is closed.",
+        "onlySuperAdmins": "Only a super admin can close a month."
+      },
+      "handover": {
+        "heading": "Hand-over to the accountant",
+        "intro": "Choose a month or a financial year, check the totals, then download one zip file for your accountant: the spreadsheets and every bill photo.",
+        "period": "Month or year",
+        "show": "Show",
+        "year": "Financial year {from}–{to}",
+        "summaryHeading": "Money in and out by kind",
+        "noLines": "Nothing was recorded in this period.",
+        "category": "Kind of money",
+        "moneyIn": "Money in (₹)",
+        "moneyOut": "Money out (₹)",
+        "total": "Total",
+        "balancesHeading": "Balances on {date}",
+        "photos": "{count} bill photos.",
+        "download": "Download for the accountant (zip)",
+        "preparing": "Preparing… {done} of {total} bill photos",
+        "downloaded": "Downloaded. Send the zip file to your accountant.",
+        "failed": "The download did not finish. Check the internet connection and try again.",
+        "missingPhotos": "{count} bill photos could not be fetched and are left out; they are named in the spreadsheet.",
+        "contents": "The zip holds: entries.csv (every line, with the bill photo's file name), summary.csv (totals by kind of money), salaries.csv (salaries paid) and the bill photos in a \"bills\" folder.",
+        "transfer": "Moved between accounts",
+        "sources": {
+          "entry": "Money in",
+          "stay_payment": "Stay payments",
+          "bill_payment": "Bill or expense",
+          "salary": "Salaries",
+          "advance": "Salary advances"
+        },
+        "columns": {
+          "date": "Date",
+          "account": "Account",
+          "kind": "Kind",
+          "category": "Category",
+          "party": "Paid by or to",
+          "description": "Description",
+          "moneyIn": "Money in (₹)",
+          "moneyOut": "Money out (₹)",
+          "method": "Method",
+          "reference": "Reference",
+          "billNumber": "Bill number",
+          "gst": "GST (₹)",
+          "vendorGstin": "Vendor GSTIN",
+          "photo": "Bill photo file",
+          "recordedBy": "Recorded by"
+        },
+        "salaryColumns": {
+          "employee": "Employee",
+          "month": "Month",
+          "base": "Monthly salary (₹)",
+          "overtime": "Overtime (₹)",
+          "leave": "Leave without pay (₹)",
+          "pf": "PF (₹)",
+          "esi": "ESI (₹)",
+          "professionalTax": "Professional tax (₹)",
+          "tds": "TDS (₹)",
+          "advanceRecovery": "Advance recovered (₹)",
+          "otherDeduction": "Other deduction (₹)",
+          "net": "Paid (₹)",
+          "paidOn": "Paid on",
+          "method": "Method",
+          "reference": "Reference"
+        },
+        "methods": {
+          "cash": "Cash",
+          "upi": "UPI",
+          "bank": "Bank transfer",
+          "cheque": "Cheque",
+          "card": "Card",
+          "online": "Online"
+        }
       }
     }
   },

@@ -225,8 +225,12 @@ them accommodation for short and long stays.
   admin sets, the month's salaries with deductions from the accountant,
   advances recovered from later salaries, printable payslips, overtime above
   the set pay approved by another super admin) is built; its database change
-  is live. Steps 3 (receipt reading) and 4 (donations) wait for the reading
-  service account and the 80G details and Razorpay.
+  is live. Step 6 (balances and hand-over: cash counts with a note for any
+  difference, bank statements added as CSV files and paired with recorded
+  lines, closing a month so nothing in it can change, and a zip for the
+  accountant with the spreadsheets and bill photos) is built; its database
+  change is live. Steps 3 (receipt reading) and 4 (donations) wait for the
+  reading service account and the 80G details and Razorpay.
 - Phase 3 (residents and money) is planned in `docs/PHASE-3-PLAN.md`,
   approved on 14 December 2026. Step 1 (resident records: list, page,
   emergency contacts, consent, stays, care staff mark) and step 2 (health

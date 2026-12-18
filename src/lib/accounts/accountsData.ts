@@ -27,6 +27,14 @@ export type AccountsResult =
   | "tooMuchLeave"
   | "advanceTooMuch"
   | "advanceRecovered"
+  | "monthClosed"
+  | "countNote"
+  | "closeBackwards"
+  | "closeMonthEnd"
+  | "closeTooSoon"
+  | "closeWaiting"
+  | "matchAmount"
+  | "statementTooLong"
   | "notAllowed"
   | "failed";
 
@@ -48,6 +56,14 @@ const hints: Record<string, AccountsResult> = {
   too_much_leave: "tooMuchLeave",
   advance_too_much: "advanceTooMuch",
   advance_recovered: "advanceRecovered",
+  month_closed: "monthClosed",
+  count_note: "countNote",
+  close_backwards: "closeBackwards",
+  close_month_end: "closeMonthEnd",
+  close_too_soon: "closeTooSoon",
+  close_waiting: "closeWaiting",
+  match_amount: "matchAmount",
+  statement_too_long: "statementTooLong",
 };
 
 export function accountsResult(error: { code?: string; hint?: string | null } | null): AccountsResult {
@@ -111,6 +127,7 @@ const lineSchema = z.object({
   amount: z.number(),
   source: z.enum(["entry", "stay_payment", "bill_payment", "salary", "advance"]),
   source_id: z.string(),
+  line_id: z.string().optional(),
   description: z.string().nullable(),
   party: z.string().nullable(),
   category: z.string().nullable(),

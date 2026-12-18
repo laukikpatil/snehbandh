@@ -12,6 +12,7 @@
 // - /rest/v1/money_*, accounts_settings, rpc/cash_book, rpc/account_balances: the accounts (stand-in-accounts.mjs)
 // - /rest/v1/bills, bill_payments, bill_submissions, rpc/record_bill, the bills bucket: bills (stand-in-bills.mjs)
 // - /rest/v1/employees, salaries, staff_advances: salaries (stand-in-salaries.mjs)
+// - /rest/v1/cash_counts, bank_statement_lines, closing the books, rpc/handover_lines: balances (stand-in-balances.mjs)
 // - staff reading and handling enquiries, visits and notes (stand-in-inbox.mjs)
 // - bookings, check-in and check-out, free beds (stand-in-bookings.mjs)
 // - payments and receipts (stand-in-payments.mjs)
@@ -21,6 +22,7 @@ import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { handleAccounts } from "./stand-in-accounts.mjs";
 import { handleAuth } from "./stand-in-auth.mjs";
+import { handleBalances } from "./stand-in-balances.mjs";
 import { handleBills } from "./stand-in-bills.mjs";
 import { handleBookings } from "./stand-in-bookings.mjs";
 import { handleContent } from "./stand-in-content.mjs";
@@ -74,6 +76,7 @@ createServer((request, response) => {
     if (handleReports(req, reply) !== false) return;
     if (handleBills(req, reply, send) !== false) return;
     if (handleSalaries(req, reply) !== false) return;
+    if (handleBalances(req, reply) !== false) return;
     if (handleAccounts(req, reply) !== false) return;
     if (handleContent(req, reply, send) !== false) return;
     if (method === "GET" && url === "/records") return reply(200, records);

@@ -17,7 +17,12 @@ export const accounts = [
   { id: randomUUID(), name: "Cash box", kind: "cash", last_digits: null, opening_balance: 5000, opening_date: firstOfMonth(), active: true },
   { id: randomUUID(), name: "Bank account (to be named)", kind: "bank", last_digits: null, opening_balance: 0, opening_date: firstOfMonth(), active: true },
 ];
-export const settings = { approval_limit: 10000, stay_cash_account: accounts[0].id, stay_bank_account: accounts[1].id };
+export const settings = {
+  approval_limit: 10000,
+  stay_cash_account: accounts[0].id,
+  stay_bank_account: accounts[1].id,
+  closed_until: null,
+};
 export const categories = [
   ["Donations received", "in"],
   ["Grants", "in"],
@@ -35,11 +40,21 @@ const denied = (reply) => reply(403, { code: "42501", message: "row-level securi
 const refuse = (reply, hint, message) => reply(400, { code: "23514", hint, message });
 
 /** Every line in and out of each account, like money_lines() in the database. */
-function lines() {
+export function lines() {
   const out = [];
   for (const e of entries.filter((x) => x.status === "recorded")) {
     const category = categories.find((c) => c.id === e.category_id)?.name ?? null;
-    const base = { line_date: e.entry_date, source: "entry", source_id: e.id, description: e.description, party: e.party, category, recorded_at: e.created_at };
+    const base = {
+      line_date: e.entry_date,
+      source: "entry",
+      source_id: e.id,
+      line_id: e.id,
+      description: e.description,
+      party: e.party,
+      category,
+      recorded_at: e.created_at,
+      details: { method: e.method, reference: e.reference, recorded_by: e.created_by },
+    };
     if (e.kind === "income") out.push({ ...base, account_id: e.account_id, amount: e.amount });
     else {
       out.push({ ...base, account_id: e.account_id, amount: -e.amount });
@@ -53,6 +68,8 @@ function lines() {
       amount: p.amount,
       source: "stay_payment",
       source_id: p.id,
+      line_id: p.id,
+      details: { method: p.method, reference: p.reference ?? null, recorded_by: p.created_by ?? null },
       description: p.receipt_number,
       party: p.payer_name,
       category: null,
@@ -66,7 +83,7 @@ function lines() {
   });
 }
 
-const balanceOn = (account, day) =>
+export const balanceOn = (account, day) =>
   account.opening_balance + lines().filter((l) => l.account_id === account.id && l.line_date <= day).reduce((s, l) => s + l.amount, 0);
 
 const tables = {
@@ -149,6 +166,7 @@ export function handleAccounts({ method, url, body, headers }, reply) {
       if (!allowed) return denied(reply);
       const { facility_id, ...input } = JSON.parse(body); // eslint-disable-line no-unused-vars
       if (input.entry_date > todayInIndia()) return refuse(reply, "future", "The day cannot be in the future");
+      if (settings.closed_until && input.entry_date <= settings.closed_until) return refuse(reply, "month_closed", "That month is closed");
       for (const id of [input.account_id, input.to_account_id].filter(Boolean)) {
         const account = accounts.find((a) => a.id === id);
         if (!account || !account.active || input.entry_date < account.opening_date) {

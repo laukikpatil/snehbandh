@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatRupees, rupeesInWords } from "./money";
+import { formatPaise, formatRupees, rupeesInWords } from "./money";
 
 describe("formatRupees", () => {
   it("groups digits the Indian way", () => {
@@ -32,5 +32,13 @@ describe("rupeesInWords", () => {
     expect(rupeesInWords(23456789)).toBe(
       "Rupees Two Crore Thirty Four Lakh Fifty Six Thousand Seven Hundred Eighty Nine only",
     );
+  });
+});
+
+describe("formatPaise", () => {
+  it("shows paise only when there are some", () => {
+    expect(formatPaise(1770)).toBe("₹17.70");
+    expect(formatPaise(250000)).toBe("₹2,500");
+    expect(formatPaise(-1234505)).toBe("−₹12,345.05");
   });
 });

@@ -24,6 +24,9 @@ const counts = (x) => x.status === "paid" || x.status === "waiting_approval";
 const advanceLeft = (id) =>
   advances.filter((a) => a.employee_id === id && a.status === "paid").reduce((s, a) => s + a.amount, 0) -
   salaries.filter((s) => s.employee_id === id && counts(s)).reduce((s, x) => s + x.advance_recovery, 0);
+/** Whether a day passes filters like ["gte.2026-11-01", "lte.2026-11-30"]. */
+const inRange = (filters, day) =>
+  filters.every((f) => (f.startsWith("gte.") ? day >= f.slice(4) : f.startsWith("lte.") ? day <= f.slice(4) : true));
 const nameOf = (id) => employees.find((e) => e.id === id)?.name ?? "";
 
 extraLines.push(() => [
@@ -35,6 +38,8 @@ extraLines.push(() => [
       amount: -s.net,
       source: "salary",
       source_id: s.id,
+      line_id: s.id,
+      details: { method: s.method, reference: s.reference ?? null, recorded_by: s.created_by },
       description: s.month.slice(0, 7),
       party: nameOf(s.employee_id),
       category: null,
@@ -48,6 +53,8 @@ extraLines.push(() => [
       amount: -a.amount,
       source: "advance",
       source_id: a.employee_id,
+      line_id: a.id,
+      details: { method: a.method, reference: null, recorded_by: a.created_by },
       description: a.note,
       party: nameOf(a.employee_id),
       category: null,
@@ -130,7 +137,10 @@ export function handleSalaries({ method, url, body, headers }, reply) {
       const status = eq(q, "status");
       return reply(
         200,
-        salaries.filter((s) => (!id || s.id === id) && (!month || s.month === month) && (!status || s.status === status)).map(withName),
+        salaries
+          .filter((s) => (!id || s.id === id) && (!month || s.month === month) && (!status || s.status === status))
+          .filter((s) => inRange(q.getAll("paid_on"), s.paid_on))
+          .map(withName),
       );
     }
     if (method === "POST") {

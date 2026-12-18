@@ -36,6 +36,8 @@ export type AccountsFormState = {
   result?: Exclude<AccountsResult, "saved">;
   /** A question to settle before saving, with links to look at (e.g. a bill that may be recorded already). */
   warning?: { heading: string; text: string; links: { href: string; label: string }[] };
+  /** What was done, when it says more than the form's usual "saved" line (e.g. how many lines were added). */
+  savedText?: string;
 };
 
 type Who = "accounts" | "superAdmin";

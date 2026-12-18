@@ -88,7 +88,7 @@ export function monthName(month: string): string {
 }
 
 /** One spreadsheet cell, quoted when it holds a comma, quote or line break. */
-function cell(value: string | number | null): string {
+export function cell(value: string | number | null): string {
   const text = value === null ? "" : String(value);
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
@@ -139,4 +139,9 @@ function csvValue(m: MonthSummary, c: CsvColumn): string | number | null {
     case "volunteersNew": return m.volunteers_new;
     case "eventsHeld": return m.events_held;
   }
+}
+
+/** Rows of cells as a spreadsheet file (CSV), Windows line ends as Excel expects. */
+export function csvText(rows: (string | number | null)[][]): string {
+  return rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 }

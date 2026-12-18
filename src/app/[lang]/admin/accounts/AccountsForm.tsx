@@ -37,6 +37,8 @@ export type FormField = (
   | { kind: "ticks"; name: string; label: string; hint?: string; options: Option[] }
   | { kind: "hidden"; name: string }
   | { kind: "photo"; name: string; label: string; hint?: string; optional?: boolean }
+  /** Any other file, sent as it is (e.g. a bank statement). */
+  | { kind: "file"; name: string; label: string; hint?: string; accept: string }
   | { kind: "heading"; name: string; label: string }
   /** A tick box shown only when the form comes back with a warning (e.g. "record it anyway"). */
   | { kind: "confirm"; name: string; label: string }
@@ -65,16 +67,17 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
   const [state, formAction, pending] = useActionState(action, { status: "idle", errors: {}, values: start, attempt: 0 });
   const form = useRef<HTMLFormElement>(null);
   const hasPhoto = fields.some((f) => f.kind === "photo");
+  const hasFile = hasPhoto || fields.some((f) => f.kind === "file");
   const watched = new Set(fields.flatMap((f) => (f.showWhen ? [f.showWhen.field] : [])));
   const [choices, setChoices] = useState<Record<string, string>>(() =>
     Object.fromEntries([...watched].map((name) => [name, start[name] ?? ""])),
   );
-  // A form with a photo is not rebuilt after each try (that would lose the chosen
-  // file), so it is emptied here once saved. (Photo forms that stay on the page
+  // A form with a file is not rebuilt after each try (that would lose the chosen
+  // file), so it is emptied here once saved. (File forms that stay on the page
   // after saving have no show-when fields.)
   useEffect(() => {
-    if (hasPhoto && state.status === "saved") form.current?.reset();
-  }, [hasPhoto, state.status, state.attempt]);
+    if (hasFile && state.status === "saved") form.current?.reset();
+  }, [hasFile, state.status, state.attempt]);
   const shown = (f: FormField) => !f.showWhen || choices[f.showWhen.field] === f.showWhen.value;
 
   function watch(event: FormEvent<HTMLFormElement>) {
@@ -102,7 +105,7 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
   return (
     <form
       ref={form}
-      key={hasPhoto ? "photo" : state.attempt}
+      key={hasFile ? "file" : state.attempt}
       action={hasPhoto ? undefined : formAction}
       onSubmit={hasPhoto ? sendWithPhoto : undefined}
       onChange={watch}
@@ -115,9 +118,9 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
           {text.results[state.result]}
         </p>
       ) : null}
-      {state.status === "saved" && text.saved ? (
+      {state.status === "saved" && (state.savedText ?? text.saved) ? (
         <p role="status" className="rounded-xl border-2 border-leaf bg-white p-4 font-semibold">
-          {text.saved}
+          {state.savedText ?? text.saved}
         </p>
       ) : null}
       {state.warning ? (
@@ -147,19 +150,19 @@ export function AccountsForm({ action, fields, start = {}, submit, text }: Props
         if (f.kind === "confirm") {
           return state.warning ? <CheckboxField key={f.name} name={f.name} label={f.label} defaultChecked={false} /> : null;
         }
-        if (f.kind === "photo") {
+        if (f.kind === "photo" || f.kind === "file") {
           const message = error(f.name);
           return (
             <div key={f.name}>
               <label htmlFor={fieldId(f.name)} className="block text-lg font-semibold">
-                {f.label} {f.optional ? <span className="font-normal text-ink-soft">{text.optional}</span> : null}
+                {f.label} {f.kind === "photo" && f.optional ? <span className="font-normal text-ink-soft">{text.optional}</span> : null}
               </label>
               <FieldMessages name={f.name} hint={f.hint} error={message} />
               <input
                 id={fieldId(f.name)}
                 name={f.name}
                 type="file"
-                accept="image/*"
+                accept={f.kind === "file" ? f.accept : "image/*"}
                 aria-invalid={message ? true : undefined}
                 aria-describedby={describedBy(f.name, f.hint, message)}
                 className="mt-2 block min-h-12 w-full rounded-lg border-2 border-ink-soft bg-white p-2 text-lg file:mr-3 file:min-h-10 file:rounded file:border-0 file:bg-leaf file:px-4 file:font-semibold file:text-white"

@@ -231,7 +231,7 @@ export const decideStaffPayment = (table: "salaries" | "staff_advances", id: str
 export const cancelStaffPayment = (table: "salaries" | "staff_advances", id: string, reason: string) =>
   update(table, id, { status: "cancelled", reason });
 
-const waitingSalary = salarySchema.pick({ id: true, employee_id: true, month: true, net: true, created_by: true }).extend({
+const waitingSalary = salarySchema.pick({ id: true, employee_id: true, month: true, net: true, paid_on: true, created_by: true }).extend({
   employees: z.object({ name: z.string() }),
 });
 const waitingAdvance = advanceSchema.pick({ id: true, employee_id: true, amount: true, given_on: true, created_by: true }).extend({
@@ -244,7 +244,7 @@ export async function listWaitingStaffPayments() {
   const [salaries, advances] = await Promise.all([
     supabase
       .from("salaries")
-      .select("id, employee_id, month, net, created_by, employees(name)")
+      .select("id, employee_id, month, net, paid_on, created_by, employees(name)")
       .eq("facility_id", facility)
       .eq("status", "waiting_approval")
       .order("created_at"),

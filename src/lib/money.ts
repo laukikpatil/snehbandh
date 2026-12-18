@@ -4,6 +4,14 @@ export function formatRupees(amount: number): string {
   return `${n < 0 ? "−" : ""}₹${Math.abs(n).toLocaleString("en-IN")}`;
 }
 
+/** An amount in paise, as banks show it: 1770 becomes "₹17.70", 250000 becomes "₹2,500". */
+export function formatPaise(paise: number): string {
+  const whole = Math.trunc(Math.abs(paise) / 100);
+  const rest = Math.abs(paise) % 100;
+  const sign = paise < 0 ? "−" : "";
+  return `${sign}₹${whole.toLocaleString("en-IN")}${rest ? `.${String(rest).padStart(2, "0")}` : ""}`;
+}
+
 const ones = [
   "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
   "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen",

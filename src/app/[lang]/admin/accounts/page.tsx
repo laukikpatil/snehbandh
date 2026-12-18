@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { listAccounts, readBalances } from "@/lib/accounts/accountsData";
+import { getClosedUntil } from "@/lib/accounts/balancesData";
 import { listSubmissions, listWaitingPayments } from "@/lib/accounts/billsData";
 import { listWaitingStaffPayments } from "@/lib/accounts/salariesData";
 import { monthName } from "@/lib/reports/report";
@@ -37,12 +38,13 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
     return <AccountsScreen lang={lang} dict={dict} me={me} heading={text.heading} back={false}>{null}</AccountsScreen>;
   }
   const today = todayInIndia(new Date());
-  const [accounts, balances, waiting, inbox, staffWaiting] = await Promise.all([
+  const [accounts, balances, waiting, inbox, staffWaiting, closedUntil] = await Promise.all([
     listAccounts(),
     readBalances(today),
     listWaitingPayments(),
     listSubmissions({ status: "new" }),
     listWaitingStaffPayments(),
+    getClosedUntil(),
   ]);
   const nothingWaiting = waiting.length + staffWaiting.salaries.length + staffWaiting.advances.length === 0;
   const shown = accounts.filter((a) => a.active || (balances.get(a.id) ?? 0) !== 0);
@@ -79,6 +81,25 @@ async function Overview({ lang, dict }: { lang: string; dict: Dictionary["admin"
           </Link>
         </li>
       </ul>
+
+      <h2 className="mt-8 text-2xl font-bold text-leaf-dark">{text.balancesLinksHeading}</h2>
+      <ul className="mt-2 flex flex-wrap gap-x-6">
+        {(
+          [
+            ["cash-count", text.cashCountLink],
+            ["bank", text.bankLink],
+            ["handover", text.handoverLink],
+            ["close", text.closeLink],
+          ] as const
+        ).map(([path, label]) => (
+          <li key={path}>
+            <Link href={`/${lang}/admin/accounts/${path}`} className={linkClass}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {closedUntil ? <p className="mt-2 text-lg">{text.closedUntil.replace("{date}", plainDate(closedUntil))}</p> : null}
 
       <h2 className="mt-8 text-2xl font-bold text-leaf-dark">{text.waitingHeading}</h2>
       {nothingWaiting ? (
